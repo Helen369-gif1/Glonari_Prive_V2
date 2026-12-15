@@ -1,0 +1,1821 @@
+{
+  "release": "PRV-WEB-2.0",
+  "date": "2026-12-11",
+  "classification": "Internal implementation copy; approval before publication",
+  "pages": [
+    {
+      "id": "home",
+      "route": "/",
+      "title": "Discover Privé",
+      "access": "Public",
+      "primary_cta": "Request a Private Consultation",
+      "cta_target": "/consultation",
+      "gia_questions": "What is Privé? Which opportunity is right for me?",
+      "sections": [
+        {
+          "id": "HOME-01",
+          "component": "hero",
+          "image": "coastal.jpg",
+          "headline": "Exceptional Living. Intelligent Wealth.",
+          "body": [
+            "Enjoy the extraordinary Home you want without concentrating all of your wealth in owning it.",
+            "The specialized luxury experience from Glonari Homes™."
+          ],
+          "links": [
+            {
+              "label": "Explore the Owner Opportunity",
+              "target": "/owner"
+            },
+            {
+              "label": "Explore the Member Experience",
+              "target": "/member"
+            }
+          ],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "HOME-02",
+          "component": "split",
+          "image": "arrival.jpg",
+          "headline": "One Program. Two Distinct Opportunities.",
+          "body": [
+            "For property owners — Reposition Your Wealth. Exchange qualifying property ownership for an investment in Glonari Properties. Move from wealth concentrated in a single address to divisible corporate equity with potential for growth and financial flexibility.",
+            "For prospective members — Own Your Wealth. Experience Your Home. Enjoy an exceptional Home through a residential subscription while keeping your investment capital positioned separately in GPA (Glonari Properties Class A shares)."
+          ],
+          "links": [
+            {
+              "label": "Property Owners",
+              "target": "/owner"
+            },
+            {
+              "label": "Members",
+              "target": "/member"
+            }
+          ],
+          "design": "Two equally weighted editorial columns on desktop; stack in source order on mobile. Keep complete paragraphs; no truncation.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-02 with full approved headline and copy; split component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "HOME-03",
+          "component": "capital",
+          "image": null,
+          "headline": "Why Commit Everything to One Address?",
+          "body": [
+            "An exceptional residence can be a remarkable place to live without being the only place to invest your wealth. For a hypothetical $20 million Home, a 40% GPA qualification would involve an $8 million investment, rather than a $20 million outright purchase. That leaves $12 million of starting capital available for other objectives. The Home fee remains payable; qualification and investment eligibility apply."
+          ],
+          "links": [
+            {
+              "label": "Explore Your Financial Experience",
+              "target": "/finance"
+            }
+          ],
+          "design": "Side-by-side capital bars and labeled figures $20M / $8M / $12M; mobile stacked; fee and eligibility adjacent.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-03 with full approved headline and copy; capital component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "HOME-04",
+          "component": "market",
+          "image": null,
+          "headline": "The Property May Not Be the Problem. The Financial Commitment May Be.",
+          "body": [
+            "Exceptional properties can remain unsold for years, even when many people would love to live in them. An asking price may exceed what prospective purchasers are willing to pay or commit to owning a single asset. By changing the resident's initial capital requirement, Privé may reach people who would not pursue an outright purchase. This can expand the pool of prospective residents, without guaranteeing an acquisition, a placement or a price."
+          ],
+          "links": [
+            {
+              "label": "Explore the Owner Opportunity",
+              "target": "/owner"
+            }
+          ],
+          "design": "Conceptual nested audience diagram, explicitly not measured market size; copy remains visible.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-04 with full approved headline and copy; market component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "HOME-05",
+          "component": "economics",
+          "image": null,
+          "headline": "A More Intelligent Financial Experience.",
+          "body": [
+            "A lower initial commitment is only part of the story. Compare the initial investment, ongoing Home fee, ownership expenses, potential change in investment value and remaining net wealth together. Privé's starting annual Home fee reference is 8.5% of the agreed starting Home value, paid monthly. The exact quote reflects the property, services and commercial participation; the investment is separate. Actual fee adjustments follow the agreement."
+          ],
+          "links": [
+            {
+              "label": "Explore the Financial Experience",
+              "target": "/finance"
+            }
+          ],
+          "design": "Ivory financial block; relevant costs and investment shown together; controlled projection content gated before release. Include an inline editable quick estimate for Home value and GPA qualification; compute 8.5% starting monthly fee and link to full calculator with prefilled inputs.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-05 with full approved headline and copy; economics component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable. Quick estimator updates immediately and carries user-selected values into the full comparison."
+        },
+        {
+          "id": "HOME-06",
+          "component": "cycle",
+          "image": null,
+          "headline": "Assets Generate Income. Income Acquires Assets.",
+          "body": [
+            "GPA represents ownership in Glonari Properties, a pooled property business, not a deed to one Home. The intended strategy combines real estate assets, contracted Home income, operating efficiencies and reinvestment. NAV+ is an economic valuation methodology, not an executable share price. Per-share value depends on liabilities, operating results and the capitalization structure."
+          ],
+          "links": [
+            {
+              "label": "Understand Your Wealth",
+              "target": "/wealth"
+            }
+          ],
+          "design": "Six-stage economic cycle with labeled arrows; mobile vertical sequence, no implied guaranteed growth.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-06 with full approved headline and copy; cycle component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "HOME-07",
+          "component": "steps",
+          "image": null,
+          "headline": "Your Home. Your Subscription.",
+          "body": [
+            "Choose an eligible Home already in the Collection, a property you introduce, or explore converting an existing Home. Establish the qualifying GPA investment and enter a separate Home agreement. Pay the agreed monthly Home fee for occupancy and the housing essentials specified in that agreement. Ending the subscription does not automatically redeem GPA."
+          ],
+          "links": [
+            {
+              "label": "Discover the Member Experience",
+              "target": "/member"
+            }
+          ],
+          "design": "Numbered horizontal sequence on desktop; ordered list on mobile; text remains readable.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-07 with full approved headline and copy; steps component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "HOME-08",
+          "component": "reserve",
+          "image": null,
+          "headline": "Your Wealth, In View.",
+          "body": [
+            "Digital Banker is the member application. Global Reserve is the section within Digital Banker that holds your GPA shares. See the share position and applicable valuation information in one place as capabilities become available. Eligible transfers and lender-approved borrowing are separate processes, not automatic cash access."
+          ],
+          "links": [
+            {
+              "label": "Discover Global Reserve",
+              "target": "/digital-banker"
+            }
+          ],
+          "design": "Dark Digital Banker / Global Reserve concept card, share count, dated indicative valuation, debt and net equity; labeled example.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-08 with full approved headline and copy; reserve component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "HOME-09",
+          "component": "gia",
+          "image": "gia.jpg",
+          "headline": "Enjoy Your Estate. Leave the Management to Us.",
+          "body": [
+            "A remarkable Home should be a source of enjoyment, not another business to manage. Gia, the Glonari Intelligent Agent, is designed to serve as your AI-powered Home and Estate Manager, supported by human estate management professionals. She can coordinate the agreed people, systems, service schedules, records and follow-up that keep a complex residence running, subject to available integrations and permissions."
+          ],
+          "links": [
+            {
+              "label": "Meet Your Estate Manager",
+              "target": "/estate-management"
+            }
+          ],
+          "design": "Approved Gia image on one side with detailed text and launch-assistant action; mobile image precedes copy.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-09 with full approved headline and copy; gia component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "HOME-10",
+          "component": "gallery",
+          "image": "penthouse.jpg",
+          "headline": "The Private Estates Collection",
+          "body": [
+            "Exceptional coastal residences, city penthouses, waterfront estates and private retreats are the types of Homes envisioned for Privé. You may also introduce a Home you wish to enjoy. Images are illustrative until an individual property is approved for publication."
+          ],
+          "links": [
+            {
+              "label": "Discover the Collection",
+              "target": "/collection"
+            }
+          ],
+          "design": "Four curated estate images with descriptive category labels; always distinguish concept from available inventory.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-10 with full approved headline and copy; gallery component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "HOME-11",
+          "component": "cards",
+          "image": null,
+          "headline": "The Intelligence Behind Your Home.",
+          "body": [
+            "Coordinated portfolio services, Gia-enabled property care and optional permission-based commercial participation through Global Connections inform the Home fee. These are not automatic rewards or separate payments to the member. Participation is optional and declining it results in a higher quoted fee."
+          ],
+          "links": [
+            {
+              "label": "How Privé Works",
+              "target": "/discover"
+            }
+          ],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-11 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "HOME-12",
+          "component": "closing",
+          "image": "coastal.jpg",
+          "headline": "Your Next Chapter Begins With a Conversation.",
+          "body": [
+            "Whether you own an extraordinary property or have found the Home you want, explore a different approach to your residence and wealth in a private discussion."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–3; approved homepage and user decisions 11 Dec",
+          "acceptance": "Visible HOME-12 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "discover",
+      "route": "/discover",
+      "title": "Discover Privé",
+      "access": "Public",
+      "primary_cta": "Request a Private Consultation",
+      "cta_target": "/consultation",
+      "gia_questions": "How do the investment and Home subscription fit together?",
+      "sections": [
+        {
+          "id": "DISCOVER-01",
+          "component": "hero",
+          "image": "estate.jpg",
+          "headline": "Where You Live. Where You Invest.",
+          "body": [
+            "Glonari Privé brings together the enjoyment of exceptional real estate, a separate investment in Glonari Properties and a more coordinated Home experience. The two relationships are designed to work together without being the same asset."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Master Presentation; Legend pp. 1–3",
+          "acceptance": "Visible DISCOVER-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "DISCOVER-02",
+          "component": "split",
+          "image": null,
+          "headline": "Two Ways to Participate.",
+          "body": [
+            "Existing property owners may contribute qualifying real estate for agreed GPA consideration. Prospective residents establish the qualifying GPA position and subscribe to an eligible Home. An owner may also seek to continue living in the same Home after a qualifying acquisition. Each transaction requires evaluation and agreements."
+          ],
+          "links": [
+            {
+              "label": "Owner opportunity",
+              "target": "/owner"
+            },
+            {
+              "label": "Member experience",
+              "target": "/member"
+            }
+          ],
+          "design": "Two equally weighted editorial columns on desktop; stack in source order on mobile. Keep complete paragraphs; no truncation.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Master Presentation; Legend pp. 1–3",
+          "acceptance": "Visible DISCOVER-02 with full approved headline and copy; split component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "DISCOVER-03",
+          "component": "steps",
+          "image": null,
+          "headline": "From Your Home to Your Experience.",
+          "body": [
+            "Identify a property and your objectives. Glonari evaluates acquisition and operating economics, confirms property-specific terms and applicable eligibility, then coordinates the GPA investment and Home agreement separately. Once approved and completed, the Home experience and investment relationship continue under their respective documents."
+          ],
+          "links": [],
+          "design": "Numbered horizontal sequence on desktop; ordered list on mobile; text remains readable.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Master Presentation; Legend pp. 1–3",
+          "acceptance": "Visible DISCOVER-03 with full approved headline and copy; steps component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "DISCOVER-04",
+          "component": "cards",
+          "image": null,
+          "headline": "The Business Behind the Home.",
+          "body": [
+            "Glonari Properties acquires and operates eligible properties. Glonari Homes™ is the residential product; Privé is the specialized luxury experience. Gia helps coordinate care, Digital Banker provides the member application and Global Reserve holds GPA shares. Global Connections may earn commercial revenue from permitted introductions and property insights."
+          ],
+          "links": [],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Master Presentation; Legend pp. 1–3",
+          "acceptance": "Visible DISCOVER-04 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "DISCOVER-05",
+          "component": "cycle",
+          "image": null,
+          "headline": "Better Operations. A Broader Economic Foundation.",
+          "body": [
+            "Portfolio efficiencies and coordinated property care seek to improve operating economics. Expected commercial revenues and cost efficiencies inform the quoted Home fee; no automatic reward or income is credited to the member. Commercial participation is optional; the alternative quote is higher, without a fixed published premium."
+          ],
+          "links": [],
+          "design": "Six-stage economic cycle with labeled arrows; mobile vertical sequence, no implied guaranteed growth.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Master Presentation; Legend pp. 1–3",
+          "acceptance": "Visible DISCOVER-05 with full approved headline and copy; cycle component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "DISCOVER-06",
+          "component": "closing",
+          "image": null,
+          "headline": "Discover the Relationship That Fits You.",
+          "body": [
+            "Explore the detailed Experience Guide or speak with Gia. The Home agreement, offering documents and individual arrangements establish the actual rights and obligations."
+          ],
+          "links": [
+            {
+              "label": "Read the Experience Guide",
+              "target": "/guide"
+            }
+          ],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Master Presentation; Legend pp. 1–3",
+          "acceptance": "Visible DISCOVER-06 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "route": "/owner",
+      "title": "Property Owners",
+      "access": "Public",
+      "primary_cta": "Request a Confidential Property Evaluation",
+      "cta_target": "/consultation?interest=owner",
+      "gia_questions": "Why would someone enjoy my property if it has not sold? Can I transfer my property for GPA?",
+      "sections": [
+        {
+          "id": "OWNER-01",
+          "component": "hero",
+          "image": "arrival.jpg",
+          "headline": "Reposition Your Wealth.",
+          "body": [
+            "Your exceptional property may be a remarkable asset. It may also represent a substantial concentration of capital, carrying expenses and a limited market of purchasers. Glonari Privé introduces an alternative: transfer qualifying property ownership for GPA shares in Glonari Properties."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Owner Presentation; Financial Model v2; expanded-market argument; current Legend",
+          "acceptance": "Visible OWNER-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "OWNER-02",
+          "component": "economics",
+          "image": null,
+          "headline": "The Cost of Waiting.",
+          "body": [
+            "Taxes, insurance, maintenance, management and periodic capital improvements continue whether your property sells or not. An illustrative $20 million debt-free estate at a normalized 3% annual expense assumption costs $600,000 each year, or $50,000 per month. Actual expenses depend on the estate. A completed acquisition transfers agreed ownership responsibilities; it does not eliminate expenses unrelated to that property or a subsequent Home subscription."
+          ],
+          "links": [],
+          "design": "Ivory financial block; relevant costs and investment shown together; controlled projection content gated before release.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Owner Presentation; Financial Model v2; expanded-market argument; current Legend",
+          "acceptance": "Visible OWNER-02 with full approved headline and copy; economics component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "OWNER-03",
+          "component": "market",
+          "image": null,
+          "headline": "An Exceptional Property Deserves a Larger Audience.",
+          "body": [
+            "A property can remain unsold because the asking price or the capital commitment required exceeds what willing buyers will accept. Privé may attract residents who want the property but prefer to keep capital invested differently. In the $20 million reference example, $8 million of GPA at an illustrative 40% qualification changes the initial capital commitment. Separate Home fees and qualifying requirements still apply. This does not establish the acquisition price or guarantee resident demand."
+          ],
+          "links": [],
+          "design": "Conceptual nested audience diagram, explicitly not measured market size; copy remains visible.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Owner Presentation; Financial Model v2; expanded-market argument; current Legend",
+          "acceptance": "Visible OWNER-03 with full approved headline and copy; market component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "OWNER-04",
+          "component": "equity",
+          "image": null,
+          "headline": "From One Title to Divisible Equity.",
+          "body": [
+            "Glonari Properties may acquire an independently evaluated, qualifying property for agreed GPA consideration rather than a conventional cash purchase. At an illustrative $100 initial issuance price, $20 million of agreed consideration corresponds to 200,000 GPA shares. Those shares represent corporate equity, not ownership of your former property. The actual agreed value, issuance price, eligibility and holding period are established before closing."
+          ],
+          "links": [],
+          "design": "Visual comparison of property title and GPA share position / NAV+ components, text explanation and conditional language.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Owner Presentation; Financial Model v2; expanded-market argument; current Legend",
+          "acceptance": "Visible OWNER-04 with full approved headline and copy; equity component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "OWNER-05",
+          "component": "cycle",
+          "image": null,
+          "headline": "How Your Wealth May Grow.",
+          "body": [
+            "Your GPA position participates in the economic value attributable to Class A. The company seeks to build that value through property assets, contracted Home revenue, operating performance and reinvestment. Appreciation is not assured and shares may lose value. NAV+, primary issuance price and actual sale price are distinct."
+          ],
+          "links": [
+            {
+              "label": "Understand GPA and NAV+",
+              "target": "/wealth"
+            }
+          ],
+          "design": "Six-stage economic cycle with labeled arrows; mobile vertical sequence, no implied guaranteed growth.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Owner Presentation; Financial Model v2; expanded-market argument; current Legend",
+          "acceptance": "Visible OWNER-05 with full approved headline and copy; cycle component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "OWNER-06",
+          "component": "cards",
+          "image": null,
+          "headline": "Access Portions Rather Than Sell Everything.",
+          "body": [
+            "A single deed is not readily divisible. Eligible GPA transfers may allow portions of a holding to be sold when buyers and legal permissions are available. Optional GPA-backed borrowing may provide cash if approved by a lender. Loans create debt and require repayment. A 12-month seller hold is the current planning reference, not a promise of resale at month 12."
+          ],
+          "links": [],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Owner Presentation; Financial Model v2; expanded-market argument; current Legend",
+          "acceptance": "Visible OWNER-06 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "OWNER-07",
+          "component": "economics",
+          "image": null,
+          "headline": "See Your Complete Financial Picture.",
+          "body": [
+            "Compare conventional property retention against a GPA-based acquisition using the same agreed property value, projected asset changes and actual expenses. For a debt-free $20 million estate, 5% annual property appreciation and 3% carrying expenses imply $20.4 million modeled net wealth after one year. A hypothetical 50% GPA value increase on $20 million would imply $30 million of modeled GPA value, assuming agreed property costs are transferred. Neither scenario is a forecast or guarantee; taxes, transaction expenses and liquidity conditions affect actual results. Investment illustrations require publication approval."
+          ],
+          "links": [
+            {
+              "label": "Compare Your Property",
+              "target": "/finance?mode=owner"
+            }
+          ],
+          "design": "Ivory financial block; relevant costs and investment shown together; controlled projection content gated before release.",
+          "access": "Controlled projection block",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Owner Presentation; Financial Model v2; expanded-market argument; current Legend",
+          "acceptance": "Visible OWNER-07 with full approved headline and copy; economics component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "OWNER-08",
+          "component": "steps",
+          "image": null,
+          "headline": "Your Owner Journey.",
+          "body": [
+            "Confidential introduction → independent valuation and property review → agreed acquisition and GPA terms → eligible closing and title transfer → ongoing GPA reporting through Global Reserve when available. Owners wishing to remain in their Home can separately explore a subscription. No obligation arises from an inquiry."
+          ],
+          "links": [],
+          "design": "Numbered horizontal sequence on desktop; ordered list on mobile; text remains readable.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Owner Presentation; Financial Model v2; expanded-market argument; current Legend",
+          "acceptance": "Visible OWNER-08 with full approved headline and copy; steps component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "OWNER-09",
+          "component": "closing",
+          "image": "arrival.jpg",
+          "headline": "A Different Way to Move Forward.",
+          "body": [
+            "We welcome a private discussion whether the property has been on the market for years, is no longer listed, or is simply an asset you would like to reposition."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Owner Presentation; Financial Model v2; expanded-market argument; current Legend",
+          "acceptance": "Visible OWNER-09 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "member",
+      "route": "/member",
+      "title": "Members",
+      "access": "Public",
+      "primary_cta": "Request a Private Member Consultation",
+      "cta_target": "/consultation?interest=member",
+      "gia_questions": "What does Gia do for my estate? How much do I commit and pay?",
+      "sections": [
+        {
+          "id": "MEMBER-01",
+          "component": "hero",
+          "image": "penthouse.jpg",
+          "headline": "Own Your Wealth. Experience Your Home.",
+          "body": [
+            "Enjoy an extraordinary Home without necessarily committing its entire purchase price to ownership. Keep your investment and residential experience separate, and make the care of your Home a coordinated experience rather than another responsibility."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "MEMBER-02",
+          "component": "capital",
+          "image": null,
+          "headline": "The Home You Want. A Different Capital Decision.",
+          "body": [
+            "Identify an eligible Home you already own, want to acquire or find through the Collection. On a $20 million Home, an illustrative 40% GPA position is $8 million, leaving $12 million of the original $20 million available for other purposes. A larger GPA investment can be considered separately. Property qualification and investor eligibility apply; there is no guarantee of access or liquidity."
+          ],
+          "links": [],
+          "design": "Side-by-side capital bars and labeled figures $20M / $8M / $12M; mobile stacked; fee and eligibility adjacent.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-02 with full approved headline and copy; capital component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "MEMBER-03",
+          "component": "split",
+          "image": null,
+          "headline": "Two Relationships. One Experience.",
+          "body": [
+            "Your investment is GPA, Glonari Properties Class A shares, held in Global Reserve within Digital Banker. Your residential relationship is a Home subscription governed by your Home agreement, not a title to the Home. Your separate investment remains invested, subject to restrictions and your individual agreements. Ending your subscription does not automatically sell or redeem GPA."
+          ],
+          "links": [],
+          "design": "Two equally weighted editorial columns on desktop; stack in source order on mobile. Keep complete paragraphs; no truncation.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-03 with full approved headline and copy; split component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "MEMBER-04",
+          "component": "economics",
+          "image": null,
+          "headline": "Know What You Pay. Know What You Own.",
+          "body": [
+            "The starting Privé Home fee reference is 8.5% annually of the agreed starting Home value, paid monthly. At $20 million this is $1.7 million a year or approximately $141,667 per month, before any property-specific adjustment. Luxury Homes have different staffing, maintenance, building systems and management needs. Your final quote is based on the property, agreed services and participation choice. The fee is separate from your GPA investment. Annual adjustments follow your agreement."
+          ],
+          "links": [
+            {
+              "label": "Explore Your Financial Experience",
+              "target": "/finance?mode=member"
+            }
+          ],
+          "design": "Ivory financial block; relevant costs and investment shown together; controlled projection content gated before release. Include an inline editable quick estimate for Home value and GPA qualification; compute 8.5% starting monthly fee and link to full calculator with prefilled inputs.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-04 with full approved headline and copy; economics component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable. Quick estimator updates immediately and carries user-selected values into the full comparison."
+        },
+        {
+          "id": "MEMBER-05",
+          "component": "gia",
+          "image": "gia.jpg",
+          "headline": "A Home of This Caliber Deserves More Than a Concierge.",
+          "body": [
+            "Exceptional residences can require multiple professionals to manage household staff, contractors, maintenance, security coordination, appliances, warranties, inventories and ongoing expenses. You should not have to run that operation yourself. Meet Gia — your Glonari Intelligent Agent, designed as an AI-powered Home and Estate Manager working alongside a dedicated human Estate Management team."
+          ],
+          "links": [],
+          "design": "Approved Gia image on one side with detailed text and launch-assistant action; mobile image precedes copy.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-05 with full approved headline and copy; gia component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "MEMBER-06",
+          "component": "cards",
+          "image": null,
+          "headline": "One Intelligent Point of Coordination.",
+          "body": [
+            "Tell Gia what you need in natural conversation. Rather than calling several people, you can ask her to coordinate an agreed task, identify the appropriate approved provider, request a schedule, follow up and keep you informed. Staff and specialists retain responsibility for physical work and professional decisions. Gia does not replace the people who care for your Home; she helps their work fit together."
+          ],
+          "links": [],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-06 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "MEMBER-07",
+          "component": "scenario",
+          "image": "penthouse.jpg",
+          "headline": "Imagine a Week Without the Administrative Burden.",
+          "body": [
+            "Illustrative experience: before your family arrives, Gia reviews the authorized arrival checklist, coordinates cleaning and approved household preparations, checks scheduled HVAC and pool servicing, and flags any exceptions to the human Estate Manager. If an appliance fails, she can retrieve its warranty and authorized service history, prepare a service request, obtain your approval where required and track resolution. These are intended workflows, not a claim that every integration is available today."
+          ],
+          "links": [],
+          "design": "Illustrative scenario in tinted editorial panel, clearly marked; show member request, Gia coordination and human handoff.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-07 with full approved headline and copy; scenario component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "MEMBER-08",
+          "component": "cards",
+          "image": null,
+          "headline": "A Management Experience Built Around Your Preferences.",
+          "body": [
+            "Gia can maintain authorized schedules, vendor contacts, property records and service history; prepare reminders and an estate briefing; coordinate approved household requests; and route problems to human staff. You control access, spending approvals and preferences. Sensitive staff, security and family information is protected by role-based permissions. Emergency services remain separate; do not rely on Gia for emergency response."
+          ],
+          "links": [],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-08 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "MEMBER-09",
+          "component": "split",
+          "image": null,
+          "headline": "Your Home Fee Reflects a Higher Level of Care.",
+          "body": [
+            "The Privé edition of Gia and the supporting estate management team are part of the reason for the higher 8.5% base reference compared with the general Glonari Homes illustration. The Home agreement identifies covered occupancy, property taxes, property insurance, routine maintenance, repairs and management. Staff payroll, specialist work, renovations and other services must be explicitly included or separately priced. Food, utilities and other personal expenses remain separate."
+          ],
+          "links": [
+            {
+              "label": "Explore Estate Management",
+              "target": "/estate-management"
+            }
+          ],
+          "design": "Two equally weighted editorial columns on desktop; stack in source order on mobile. Keep complete paragraphs; no truncation.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-09 with full approved headline and copy; split component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "MEMBER-10",
+          "component": "reserve",
+          "image": null,
+          "headline": "Your Global Reserve. Your Investment Position.",
+          "body": [
+            "Digital Banker is the member application. Global Reserve is the section that holds your GPA shares. Review your holdings and applicable valuation information, and explore eligible transfer or borrowing options as they become available. Share valuation is not cash and a loan is not income."
+          ],
+          "links": [
+            {
+              "label": "Discover Digital Banker",
+              "target": "/digital-banker"
+            }
+          ],
+          "design": "Dark Digital Banker / Global Reserve concept card, share count, dated indicative valuation, debt and net equity; labeled example.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-10 with full approved headline and copy; reserve component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "MEMBER-11",
+          "component": "economics",
+          "image": null,
+          "headline": "Choose How You Fund Your Lifestyle.",
+          "body": [
+            "Pay the full fee personally; explore partial eligible share sales to reduce other-cash payments; or consider an approved loan against eligible holdings. The full Home fee is still due. Funding may be unavailable or subject to minimum holdings, restrictions, collateral capacity, interest and repayment. Compare actual cash outflow and ending net wealth, not just projected share value."
+          ],
+          "links": [
+            {
+              "label": "Compare Funding Approaches",
+              "target": "/finance?mode=financing"
+            }
+          ],
+          "design": "Ivory financial block; relevant costs and investment shown together; controlled projection content gated before release.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-11 with full approved headline and copy; economics component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "MEMBER-12",
+          "component": "steps",
+          "image": null,
+          "headline": "Your Privé Member Journey.",
+          "body": [
+            "Choose a Home → confidential property and member evaluation → confirm qualifying GPA position, service scope and quote → complete separate investment and Home agreements → move in and establish estate preferences → use Gia and the human team to coordinate your ongoing experience. Long-term occupancy, renewal, purchase option and 90-day notice are governed by the Home agreement and applicable law."
+          ],
+          "links": [],
+          "design": "Numbered horizontal sequence on desktop; ordered list on mobile; text remains readable.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-12 with full approved headline and copy; steps component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "MEMBER-13",
+          "component": "closing",
+          "image": "coastal.jpg",
+          "headline": "Enjoy the Home. Keep the Bigger Picture in View.",
+          "body": [
+            "Start with the Home and the lifestyle you want. We will evaluate the residence, your financial illustration and the scope of service together."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Member Presentation; current Legend pp. 2–3; user 11 Dec specialized Gia and 8.5%",
+          "acceptance": "Visible MEMBER-13 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "wealth",
+      "route": "/wealth",
+      "title": "Your Wealth",
+      "access": "Public",
+      "primary_cta": "Explore the Financial Experience",
+      "cta_target": "/finance",
+      "gia_questions": "What is GPA and what does NAV+ represent?",
+      "sections": [
+        {
+          "id": "WEALTH-01",
+          "component": "hero",
+          "image": "estate.jpg",
+          "headline": "More Than Property Appreciation.",
+          "body": [
+            "Glonari Properties seeks to create value through a pooled property business, contracted revenue, intelligent operations and disciplined reinvestment. GPA is the Class A economic interest in that business, not a deed to a single Home."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "GP Structure NAV+ 8 Nov 2026; Legend p. 2",
+          "acceptance": "Visible WEALTH-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "WEALTH-02",
+          "component": "split",
+          "image": null,
+          "headline": "The Investment You Actually Own.",
+          "body": [
+            "The proposed corporate framework provides non-voting Class A economic participation and Class B ordinary voting control, subject to governing documents. Class A receives its adjusted contributed-capital economic preference and a share of qualifying gains; the current structural memorandum describes a 50/50 allocation of qualifying cumulative gains above the adjusted Class A base. Actual rights follow the offering and corporate documents."
+          ],
+          "links": [],
+          "design": "Two equally weighted editorial columns on desktop; stack in source order on mobile. Keep complete paragraphs; no truncation.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "GP Structure NAV+ 8 Nov 2026; Legend p. 2",
+          "acceptance": "Visible WEALTH-02 with full approved headline and copy; split component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "WEALTH-03",
+          "component": "cycle",
+          "image": null,
+          "headline": "Assets Generate Income. Income Acquires Assets.",
+          "body": [
+            "The intended growth cycle: acquire properties, establish Home agreements, generate operating revenue, retain available earnings, acquire additional assets and review valuation. Retained earnings can fund acquisitions without requiring new shares for those specific purchases. New subscriptions and GPA-funded acquisitions may increase share count. More assets alone do not establish higher NAV+ per share."
+          ],
+          "links": [],
+          "design": "Six-stage economic cycle with labeled arrows; mobile vertical sequence, no implied guaranteed growth.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "GP Structure NAV+ 8 Nov 2026; Legend p. 2",
+          "acceptance": "Visible WEALTH-03 with full approved headline and copy; cycle component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "WEALTH-04",
+          "component": "equity",
+          "image": null,
+          "headline": "Understanding NAV+.",
+          "body": [
+            "NAV+ estimates underlying net property-related value and net corporate assets, plus qualifying incremental operating value not already reflected in asset valuations. Discounted future net cash flows may contribute subject to assumptions, costs, liabilities and share-class economic allocation. Avoid double counting property cash flows or parent-owned intellectual property. NAV+ is an estimate, not a cash balance."
+          ],
+          "links": [],
+          "design": "Visual comparison of property title and GPA share position / NAV+ components, text explanation and conditional language.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "GP Structure NAV+ 8 Nov 2026; Legend p. 2",
+          "acceptance": "Visible WEALTH-04 with full approved headline and copy; equity component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "WEALTH-05",
+          "component": "cards",
+          "image": null,
+          "headline": "Three Values. Three Different Meanings.",
+          "body": [
+            "NAV+ per Class A share: estimated economic value after class allocation. Primary issuance price: the price established for newly issued GPA under authorized offerings. Secondary transaction price: what an eligible buyer and seller actually agree. Glonari intends to review valuation and issuance reference prices monthly; an issuer-set price is not a guaranteed resale price or minimum economic value."
+          ],
+          "links": [],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "GP Structure NAV+ 8 Nov 2026; Legend p. 2",
+          "acceptance": "Visible WEALTH-05 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "WEALTH-06",
+          "component": "reserve",
+          "image": null,
+          "headline": "A View of Your Investment.",
+          "body": [
+            "Global Reserve is the section within Digital Banker that holds GPA shares. View verified holdings and valuation history where implemented. A member may continue holding shares after ending a Home subscription, subject to governing agreements and transfer rules."
+          ],
+          "links": [
+            {
+              "label": "Explore Digital Banker",
+              "target": "/digital-banker"
+            }
+          ],
+          "design": "Dark Digital Banker / Global Reserve concept card, share count, dated indicative valuation, debt and net equity; labeled example.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "GP Structure NAV+ 8 Nov 2026; Legend p. 2",
+          "acceptance": "Visible WEALTH-06 with full approved headline and copy; reserve component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "WEALTH-07",
+          "component": "closing",
+          "image": null,
+          "headline": "Make the Financial Picture Personal.",
+          "body": [
+            "Use the approved illustrations to compare property value, fees, retained capital, valuation changes and debt. Initial investment access is for eligible accredited investors under authorized offerings. Loss of capital, limited transferability and unavailable financing are possible."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "GP Structure NAV+ 8 Nov 2026; Legend p. 2",
+          "acceptance": "Visible WEALTH-07 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "digital-banker",
+      "route": "/digital-banker",
+      "title": "Digital Banker & Global Reserve",
+      "access": "Public",
+      "primary_cta": "Explore the Member Experience",
+      "cta_target": "/member",
+      "gia_questions": "Where are my shares held? Is Global Reserve spendable cash?",
+      "sections": [
+        {
+          "id": "DIGITAL-BANKER-01",
+          "component": "hero",
+          "image": null,
+          "headline": "Your Wealth, Organized Around Your Life.",
+          "body": [
+            "Digital Banker is the member application. Global Reserve is the section within Digital Banker that holds a member’s GPA shares. It connects the investment experience to the Home experience without treating the two as one balance."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–2, 4; approved V2 audit",
+          "acceptance": "Visible DIGITAL-BANKER-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "DIGITAL-BANKER-02",
+          "component": "reserve",
+          "image": null,
+          "headline": "See What You Hold.",
+          "body": [
+            "A Global Reserve view should show the verified GPA share count, applicable valuation per share, date and estimated holding value, and separately show any outstanding approved loan balance and net equity. The displayed valuation is not a guaranteed executable price. The illustration on this page is a concept, not a live account."
+          ],
+          "links": [],
+          "design": "Dark Digital Banker / Global Reserve concept card, share count, dated indicative valuation, debt and net equity; labeled example.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–2, 4; approved V2 audit",
+          "acceptance": "Visible DIGITAL-BANKER-02 with full approved headline and copy; reserve component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "DIGITAL-BANKER-03",
+          "component": "cards",
+          "image": null,
+          "headline": "Understand Your Available Options.",
+          "body": [
+            "Eligible share transfers may be requested subject to restrictions, qualification and buyers. Optional financing may allow eligible shares to remain held while a lender provides cash. The loan is owed, interest is payable and collateral rules apply. No account balance is represented as automatically spendable."
+          ],
+          "links": [],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–2, 4; approved V2 audit",
+          "acceptance": "Visible DIGITAL-BANKER-03 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "DIGITAL-BANKER-04",
+          "component": "split",
+          "image": null,
+          "headline": "Your Residence Is a Separate Relationship.",
+          "body": [
+            "The Home subscription view should display the agreed fee, due dates, actual payment history and service requests, subject to available integrations. Never describe Global Reserve as prepaid housing, a separate share class or guaranteed emergency cash. Actual payment requires available funds and authorized action."
+          ],
+          "links": [],
+          "design": "Two equally weighted editorial columns on desktop; stack in source order on mobile. Keep complete paragraphs; no truncation.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–2, 4; approved V2 audit",
+          "acceptance": "Visible DIGITAL-BANKER-04 with full approved headline and copy; split component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "DIGITAL-BANKER-05",
+          "component": "gia",
+          "image": "gia.jpg",
+          "headline": "Ask Gia to Help You Understand.",
+          "body": [
+            "With authorized access, Gia can explain the holdings, retrieve relevant agreement information and display a financial illustration. She must not execute transfers, pledge shares, change terms or make investment decisions without the appropriate authorized workflow. General visitors receive general information only."
+          ],
+          "links": [
+            {
+              "label": "Explore Financing",
+              "target": "/finance?mode=financing"
+            }
+          ],
+          "design": "Approved Gia image on one side with detailed text and launch-assistant action; mobile image precedes copy.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Legend pp. 1–2, 4; approved V2 audit",
+          "acceptance": "Visible DIGITAL-BANKER-05 with full approved headline and copy; gia component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "estate-management",
+      "route": "/estate-management",
+      "title": "Estate Management",
+      "access": "Public",
+      "primary_cta": "Request a Private Estate Consultation",
+      "cta_target": "/consultation?interest=estate",
+      "gia_questions": "Can Gia coordinate my staff, maintenance and guest preparations?",
+      "sections": [
+        {
+          "id": "ESTATE-MANAGEMENT-01",
+          "component": "hero",
+          "image": "villa2.jpg",
+          "headline": "Enjoy Your Estate. Leave the Management to Us.",
+          "body": [
+            "Your Home may have a considerable operational life of its own. Privé's specialized Gia experience is designed to bring the people, systems and information needed to manage it together, with dedicated human estate management professionals."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Gia Experience Guide; Privé Member presentation; 11 Dec decision",
+          "acceptance": "Visible ESTATE-MANAGEMENT-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "ESTATE-MANAGEMENT-02",
+          "component": "gia",
+          "image": "gia.jpg",
+          "headline": "Meet Your AI-Powered Home and Estate Manager.",
+          "body": [
+            "Gia is the Glonari Intelligent Agent, powered by Glonari's proprietary AI technology. She helps you communicate what matters without requiring you to manage a list of separate tools. She can organize approved requests, schedules, documents and follow-up, subject to permissions and deployed services."
+          ],
+          "links": [],
+          "design": "Approved Gia image on one side with detailed text and launch-assistant action; mobile image precedes copy.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Gia Experience Guide; Privé Member presentation; 11 Dec decision",
+          "acceptance": "Visible ESTATE-MANAGEMENT-02 with full approved headline and copy; gia component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "ESTATE-MANAGEMENT-03",
+          "component": "cards",
+          "image": null,
+          "headline": "The Work Behind Exceptional Living.",
+          "body": [
+            "Household staff coordination: authorized rosters, schedules, coverage and task follow-up. Property systems: maintenance calendar, HVAC, pools, elevators and smart systems where present. Contractors: service history, approved estimates and scheduling. Records: inventories, warranties, policies and maintenance logs. Estate administration: expense visibility, approvals and reporting. Security: coordination of approved providers, not autonomous security response."
+          ],
+          "links": [],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Gia Experience Guide; Privé Member presentation; 11 Dec decision",
+          "acceptance": "Visible ESTATE-MANAGEMENT-03 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "ESTATE-MANAGEMENT-04",
+          "component": "scenario",
+          "image": "villa3.jpg",
+          "headline": "One Request. A Coordinated Response.",
+          "body": [
+            "Illustrative scenario: “Gia, we are hosting family this weekend.” Gia confirms the objective, reviews the permitted calendar, identifies required preparation, proposes a checklist and routes approved tasks to the appropriate people. She tracks responses and alerts the human manager to exceptions. No spending, staff changes or access to security systems occurs without authorized permissions and approvals."
+          ],
+          "links": [],
+          "design": "Illustrative scenario in tinted editorial panel, clearly marked; show member request, Gia coordination and human handoff.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Gia Experience Guide; Privé Member presentation; 11 Dec decision",
+          "acceptance": "Visible ESTATE-MANAGEMENT-04 with full approved headline and copy; scenario component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "ESTATE-MANAGEMENT-05",
+          "component": "steps",
+          "image": null,
+          "headline": "A Human Team When It Matters.",
+          "body": [
+            "Gia organizes and communicates; the human Estate Manager supervises exceptions, vendors and physical operations. Member authorizes scope and expenditure thresholds. Providers perform work; completion and invoices are verified. A complex issue, safety concern or sensitive decision escalates to a qualified person. Emergency situations require direct emergency assistance."
+          ],
+          "links": [],
+          "design": "Numbered horizontal sequence on desktop; ordered list on mobile; text remains readable.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Gia Experience Guide; Privé Member presentation; 11 Dec decision",
+          "acceptance": "Visible ESTATE-MANAGEMENT-05 with full approved headline and copy; steps component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "ESTATE-MANAGEMENT-06",
+          "component": "split",
+          "image": null,
+          "headline": "A Fee That Reflects the Estate.",
+          "body": [
+            "The 8.5% starting annual Privé reference reflects a more specialized Home and Estate Manager experience. Actual scope and fee depend on property systems, staffing, grounds, management complexity and commercial participation. Included housing essentials follow the agreement; utilities, personal expenses and any separately quoted specialist or staffing charges are not automatically included."
+          ],
+          "links": [],
+          "design": "Two equally weighted editorial columns on desktop; stack in source order on mobile. Keep complete paragraphs; no truncation.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Gia Experience Guide; Privé Member presentation; 11 Dec decision",
+          "acceptance": "Visible ESTATE-MANAGEMENT-06 with full approved headline and copy; split component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "ESTATE-MANAGEMENT-07",
+          "component": "closing",
+          "image": null,
+          "headline": "More Time to Enjoy What You Have Built.",
+          "body": [
+            "A private estate consultation identifies your property needs, current staff, preferences and approval rules before a tailored service scope is agreed."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Gia Experience Guide; Privé Member presentation; 11 Dec decision",
+          "acceptance": "Visible ESTATE-MANAGEMENT-07 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "collection",
+      "route": "/collection",
+      "title": "The Private Estates Collection",
+      "access": "Public",
+      "primary_cta": "Introduce a Home",
+      "cta_target": "/consultation?interest=collection",
+      "gia_questions": "Can I introduce a Home I have found?",
+      "sections": [
+        {
+          "id": "COLLECTION-01",
+          "component": "hero",
+          "image": "coastal.jpg",
+          "headline": "Exceptional Places. Exceptional Possibilities.",
+          "body": [
+            "Explore the types of Homes that belong in The Private Estates Collection. Each is intended to be a distinct residential experience, not a conventional real estate listing."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Master Presentation; V1 design; current Legend",
+          "acceptance": "Visible COLLECTION-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "COLLECTION-02",
+          "component": "gallery",
+          "image": "penthouse.jpg",
+          "headline": "A Collection of Possibilities.",
+          "body": [
+            "Coastal estates, urban residences, waterfront properties and private retreats each offer a different way to enjoy extraordinary living. The imagery illustrates architectural categories, not verified available inventory. Once approved Homes are available, their pages will identify actual location, availability, agreed valuation, qualification and service terms."
+          ],
+          "links": [],
+          "design": "Four curated estate images with descriptive category labels; always distinguish concept from available inventory.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Master Presentation; V1 design; current Legend",
+          "acceptance": "Visible COLLECTION-02 with full approved headline and copy; gallery component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "COLLECTION-03",
+          "component": "split",
+          "image": null,
+          "headline": "The Home You Want May Not Be Here Yet.",
+          "body": [
+            "You can introduce a Home you have identified or an existing Home you own. Glonari evaluates the property, its acquisition and operating economics, and whether a qualifying member experience can be established. Neither an introduction nor a listing guarantees acceptance."
+          ],
+          "links": [],
+          "design": "Two equally weighted editorial columns on desktop; stack in source order on mobile. Keep complete paragraphs; no truncation.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Master Presentation; V1 design; current Legend",
+          "acceptance": "Visible COLLECTION-03 with full approved headline and copy; split component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "COLLECTION-04",
+          "component": "closing",
+          "image": "arrival.jpg",
+          "headline": "Begin With the Residence You Want.",
+          "body": [
+            "Share what matters: location, architectural style, household needs, timing and financial objectives. We can discuss the next steps for evaluation."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Master Presentation; V1 design; current Legend",
+          "acceptance": "Visible COLLECTION-04 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "estate",
+      "route": "/collection/estate",
+      "title": "Individual Estate",
+      "access": "Conditional",
+      "primary_cta": "Request a Private Viewing",
+      "cta_target": "/consultation?interest=estate",
+      "gia_questions": "What are the property-specific terms and service scope?",
+      "sections": [
+        {
+          "id": "ESTATE-01",
+          "component": "hero",
+          "image": "penthouse.jpg",
+          "headline": "An Exceptional Residence, Presented Individually.",
+          "body": [
+            "Illustrative estate experience — not available inventory. A live page will use the approved property's actual name, verified location and authorized photography, with a bespoke narrative reflecting its architecture and residential experience."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Conditional",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "V1 route specification; privacy and property-specific terms",
+          "acceptance": "Visible ESTATE-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "ESTATE-02",
+          "component": "gallery",
+          "image": "coastal.jpg",
+          "headline": "Discover the Residence.",
+          "body": [
+            "For an approved property, this section introduces the verified rooms, views, amenities, systems, floor plan and architectural details. Do not publish synthetic specifications, pricing, availability or a client's identity."
+          ],
+          "links": [],
+          "design": "Four curated estate images with descriptive category labels; always distinguish concept from available inventory.",
+          "access": "Conditional",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "V1 route specification; privacy and property-specific terms",
+          "acceptance": "Visible ESTATE-02 with full approved headline and copy; gallery component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "ESTATE-03",
+          "component": "economics",
+          "image": null,
+          "headline": "Your Property-Specific Financial Experience.",
+          "body": [
+            "An approved estate page shows the agreed starting Home value, exact GPA qualification, monthly Home fee and included management scope. The 8.5% base reference is not a quote. Gia can open the corresponding approved financial illustration without substituting generic terms for a property-specific proposal."
+          ],
+          "links": [],
+          "design": "Ivory financial block; relevant costs and investment shown together; controlled projection content gated before release.",
+          "access": "Conditional",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "V1 route specification; privacy and property-specific terms",
+          "acceptance": "Visible ESTATE-03 with full approved headline and copy; economics component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "ESTATE-04",
+          "component": "gia",
+          "image": "gia.jpg",
+          "headline": "A Home and Estate Management Experience Tailored to the Property.",
+          "body": [
+            "The final scope reflects actual equipment, services, staff and management requirements. Request a confidential review for individual terms and access."
+          ],
+          "links": [],
+          "design": "Approved Gia image on one side with detailed text and launch-assistant action; mobile image precedes copy.",
+          "access": "Conditional",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "V1 route specification; privacy and property-specific terms",
+          "acceptance": "Visible ESTATE-04 with full approved headline and copy; gia component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "gia",
+      "route": "/gia",
+      "title": "Meet Gia",
+      "access": "Public",
+      "primary_cta": "Start a Conversation with Gia",
+      "cta_target": "#gia-launch",
+      "gia_questions": "Can you explain this page and take me to a calculator?",
+      "sections": [
+        {
+          "id": "GIA-01",
+          "component": "hero",
+          "image": "gia.jpg",
+          "headline": "A Personal Guide to Glonari Privé.",
+          "body": [
+            "Meet Gia, the Glonari Intelligent Agent. Explore the website through a conversation, ask her to explain an unfamiliar concept, or ask her to bring the relevant information and financial illustration onto the screen. Live capabilities depend on the approved integration."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Gia Experience Guide; V1 action architecture; user refinements",
+          "acceptance": "Visible GIA-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "GIA-02",
+          "component": "cards",
+          "image": null,
+          "headline": "Ask. Explore. Understand.",
+          "body": [
+            "“Explain how Privé works.” “I own a property that has not sold.” “Show me the figures for a $15 million Home.” “What does Global Reserve mean?” Gia should guide you to the relevant authorized content and continue the conversation as you move through the website."
+          ],
+          "links": [],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Gia Experience Guide; V1 action architecture; user refinements",
+          "acceptance": "Visible GIA-02 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "GIA-03",
+          "component": "split",
+          "image": null,
+          "headline": "Your Assistant, Wherever You Are.",
+          "body": [
+            "Gia stays available as a discreet floating portrait. Expand her for conversation, minimize her when you wish to browse, or use text, audio and video where implemented and explicitly enabled. She should not interrupt your browsing or start recording without your consent."
+          ],
+          "links": [],
+          "design": "Two equally weighted editorial columns on desktop; stack in source order on mobile. Keep complete paragraphs; no truncation.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Gia Experience Guide; V1 action architecture; user refinements",
+          "acceptance": "Visible GIA-03 with full approved headline and copy; split component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "GIA-04",
+          "component": "closing",
+          "image": null,
+          "headline": "Let Gia Help You Find the Right Next Step.",
+          "body": [
+            "General information is available without personal account access. Individual contracts, finances, private workspaces and actions require verified permissions. If Gia cannot resolve a question, she should offer an authorized human contact."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Gia Experience Guide; V1 action architecture; user refinements",
+          "acceptance": "Visible GIA-04 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "partner",
+      "route": "/partner",
+      "title": "Partner Network",
+      "access": "Public",
+      "primary_cta": "Request Consideration for the Partner Network",
+      "cta_target": "/consultation?interest=partner",
+      "gia_questions": "How can I serve my clients and apply for representation?",
+      "sections": [
+        {
+          "id": "PARTNER-01",
+          "component": "hero",
+          "image": "arrival.jpg",
+          "headline": "Exceptional Properties. Exceptional Clients. New Opportunities.",
+          "body": [
+            "The Glonari Privé Partner Network is designed for a select group of leading luxury real estate professionals. We seek limited representation in important markets and professionals whose relationships can bring exceptional opportunities to their clients."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Partner Opportunity; current Legend",
+          "acceptance": "Visible PARTNER-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "PARTNER-02",
+          "component": "split",
+          "image": null,
+          "headline": "One Partnership. Two Distinct Opportunities.",
+          "body": [
+            "Introduce property owners who want to reposition wealth and prospective residents who want to enjoy a Home without an outright purchase. The opportunity extends to clients who are not presently buying or selling, including those who want to remain in their existing Home while exploring a different asset structure."
+          ],
+          "links": [],
+          "design": "Two equally weighted editorial columns on desktop; stack in source order on mobile. Keep complete paragraphs; no truncation.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Partner Opportunity; current Legend",
+          "acceptance": "Visible PARTNER-02 with full approved headline and copy; split component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "PARTNER-03",
+          "component": "market",
+          "image": null,
+          "headline": "Expand the Opportunity Within Your Client Portfolio.",
+          "body": [
+            "A Home that has not sold may have a limited pool of purchasers willing to commit the asking price. Privé offers a different capital decision for a prospective resident and potentially expands the audience. No acquisition or placement is guaranteed. Your relationship and local expertise help identify appropriate clients and properties."
+          ],
+          "links": [],
+          "design": "Conceptual nested audience diagram, explicitly not measured market size; copy remains visible.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Partner Opportunity; current Legend",
+          "acceptance": "Visible PARTNER-03 with full approved headline and copy; market component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "PARTNER-04",
+          "component": "cards",
+          "image": null,
+          "headline": "Client Success Builds Your Business.",
+          "body": [
+            "Selected Partners may differentiate themselves by offering an additional route for exceptional properties and a more flexible financial experience for clients. Successful client outcomes can build trust, referrals and additional opportunities. The network's value is not simply compensation on a single transaction."
+          ],
+          "links": [],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Partner Opportunity; current Legend",
+          "acceptance": "Visible PARTNER-04 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "PARTNER-05",
+          "component": "steps",
+          "image": null,
+          "headline": "Your Relationships. Our Capabilities.",
+          "body": [
+            "Identify and introduce qualified prospects; Glonari coordinates property evaluation, approved financial illustrations, eligibility, agreements and estate services. Securities-related activities must be handled through appropriately authorized channels. Detailed market representation, professional terms and compensation are addressed only in approved Partner agreements and restricted materials."
+          ],
+          "links": [],
+          "design": "Numbered horizontal sequence on desktop; ordered list on mobile; text remains readable.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Partner Opportunity; current Legend",
+          "acceptance": "Visible PARTNER-05 with full approved headline and copy; steps component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "PARTNER-06",
+          "component": "closing",
+          "image": null,
+          "headline": "An Invitation to a Select Few.",
+          "body": [
+            "Request consideration for your market. Selection is not automatic and representation terms are individually agreed."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Partner Opportunity; current Legend",
+          "acceptance": "Visible PARTNER-06 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "route": "/guide",
+      "title": "Experience Guide",
+      "access": "Public",
+      "primary_cta": "Ask Gia About Privé",
+      "cta_target": "#gia-launch",
+      "gia_questions": "Where can I read about this topic in depth?",
+      "sections": [
+        {
+          "id": "GUIDE-01",
+          "component": "hero",
+          "image": null,
+          "headline": "The Privé Experience Guide.",
+          "body": [
+            "Understanding your wealth, your residence and your opportunities. Browse the current general program information, search by question or ask Gia to explain a topic. Individual agreements and governing offering documents control specific rights."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "General Experience Guide and Master Knowledge Base; current Legend",
+          "acceptance": "Visible GUIDE-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "GUIDE-02",
+          "component": "guide",
+          "image": null,
+          "headline": "Find the Answer You Need.",
+          "body": [
+            "The general guide is organized by program foundation, owners, members, the Home agreement, GPA and NAV+, financial experience, wealth utilization, Estate Management, Global Connections, Digital Banker and ongoing administration. Show record versions, last review date, related topics and applicable conditions. Restricted content never enters the public search index."
+          ],
+          "links": [],
+          "design": "Search field, topic filters, full article answers, version and related links; no restricted content.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "General Experience Guide and Master Knowledge Base; current Legend",
+          "acceptance": "Visible GUIDE-02 with full approved headline and copy; guide component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "GUIDE-03",
+          "component": "closing",
+          "image": null,
+          "headline": "Understand Before You Decide.",
+          "body": [
+            "Read the general information and explore an individual proposal when ready. Contact an authorized representative for contractual, investment or legal questions."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "General Experience Guide and Master Knowledge Base; current Legend",
+          "acceptance": "Visible GUIDE-03 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "route": "/finance",
+      "title": "Financial Experience",
+      "access": "Controlled",
+      "primary_cta": "Request a Private Financial Review",
+      "cta_target": "/consultation?interest=finance",
+      "gia_questions": "Show my own Home value and payment options; how is net equity calculated?",
+      "sections": [
+        {
+          "id": "FINANCE-01",
+          "component": "hero",
+          "image": null,
+          "headline": "Explore Your Financial Experience.",
+          "body": [
+            "Use the same assumptions to compare traditional ownership and Privé. Adjust the Home value, GPA commitment, mortgage, costs, Home fee and valuation scenario. The results are hypothetical illustrations, not a property quote, investment recommendation or promise of liquidity. Projections may be made available only under approved offering and publication policies."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Controlled",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Financial Model v2; GPA 36M workbook; Legend pp. 2–4; 11 Dec decision",
+          "acceptance": "Visible FINANCE-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "FINANCE-02",
+          "component": "calculator",
+          "image": null,
+          "headline": "Your Home. Your Numbers.",
+          "body": [
+            "Select Owner, Member or Financing. Show initial personal cash, monthly Home fee, expenses, payment source, valuation change, outstanding debt, net equity and comparable total wealth. The 8.5% initial annual base is adjustable; the final fee and escalation follow the property agreement. Financing interest and collateral capacity are calculated separately from share growth. Include flat and adverse scenarios."
+          ],
+          "links": [],
+          "design": "Interactive calculator tabs and complete financial outputs; on mobile summary + contained horizontal table scroll.",
+          "access": "Controlled",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Financial Model v2; GPA 36M workbook; Legend pp. 2–4; 11 Dec decision",
+          "acceptance": "Visible FINANCE-02 with full approved headline and copy; calculator component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "FINANCE-03",
+          "component": "cards",
+          "image": null,
+          "headline": "Read the Results Correctly.",
+          "body": [
+            "Projected valuation is not cash income. A sale requires eligible shares, buyers and permitted transfer; a loan requires approved credit, collateral and availability. If either fails, personal cash may be required to meet the Home fee. Compare like-for-like initial resources and expense coverage. Display assumptions, version, taxes and costs excluded, and any funding shortfall next to the output."
+          ],
+          "links": [],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Controlled",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Financial Model v2; GPA 36M workbook; Legend pp. 2–4; 11 Dec decision",
+          "acceptance": "Visible FINANCE-03 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "FINANCE-04",
+          "component": "closing",
+          "image": null,
+          "headline": "Explore an Individual Illustration.",
+          "body": [
+            "A financial review can use actual property expenses and your proposed terms. Do not use a generic illustration as a binding offer."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Controlled",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Financial Model v2; GPA 36M workbook; Legend pp. 2–4; 11 Dec decision",
+          "acceptance": "Visible FINANCE-04 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "route": "/access",
+      "title": "Private Access",
+      "access": "Public gateway",
+      "primary_cta": "Request Access Assistance",
+      "cta_target": "/consultation?interest=access",
+      "gia_questions": "How do I access my invitation or own agreement?",
+      "sections": [
+        {
+          "id": "ACCESS-01",
+          "component": "hero",
+          "image": null,
+          "headline": "Your Private Privé Experience.",
+          "body": [
+            "If you have received an invitation or are an authorized member or Partner, sign in to access the resources applicable to your relationship. General information is available in the Experience Guide."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public gateway",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Experience & Knowledge Package; V1 security specification",
+          "acceptance": "Visible ACCESS-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "ACCESS-02",
+          "component": "cards",
+          "image": null,
+          "headline": "A Discreet, Permission-Based Experience.",
+          "body": [
+            "Members may access their authorized Home and investment information. Invited property contributors may access the documents applicable to their individual arrangement. Approved Partners may access professional resources and their authorized cases. No private data is displayed until identity and access are verified."
+          ],
+          "links": [],
+          "design": "Editorial cards or grouped subsections; keep full text and all conditions; mobile stacked.",
+          "access": "Public gateway",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Experience & Knowledge Package; V1 security specification",
+          "acceptance": "Visible ACCESS-02 with full approved headline and copy; cards component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "ACCESS-03",
+          "component": "closing",
+          "image": null,
+          "headline": "Need Assistance With Your Invitation?",
+          "body": [
+            "Contact the authorized team if you have not received access or if an invitation has expired. A request does not confer eligibility or private permissions."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public gateway",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "Experience & Knowledge Package; V1 security specification",
+          "acceptance": "Visible ACCESS-03 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    },
+    {
+      "id": "consultation",
+      "route": "/consultation",
+      "title": "Private Consultation",
+      "access": "Public",
+      "primary_cta": "Request a Private Consultation",
+      "cta_target": "#consultation-form",
+      "gia_questions": "How do I request a private discussion?",
+      "sections": [
+        {
+          "id": "CONSULTATION-01",
+          "component": "hero",
+          "image": "arrival.jpg",
+          "headline": "Your Next Chapter Begins With a Conversation.",
+          "body": [
+            "Tell us what you would like to explore: an existing property, a Home you want to enjoy, an individual financial illustration or the Partner Network. We will use the details you choose to share to discuss evaluation and next steps."
+          ],
+          "links": [],
+          "design": "Cinematic 16:9 or 2-column editorial hero; one H1, copy visible on desktop and mobile; use dark overlay or plain ivory on non-image pages.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "V1 inquiry specification; Legend p. 3",
+          "acceptance": "Visible CONSULTATION-01 with full approved headline and copy; hero component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "CONSULTATION-02",
+          "component": "form",
+          "image": null,
+          "headline": "Request a Confidential Discussion.",
+          "body": [
+            "Provide your name, preferred contact method, interest and an optional brief description. Do not send sensitive financial documents, government identification or private account details through this initial form. Your information is handled according to the applicable privacy notice; separate consent is required for additional commercial participation."
+          ],
+          "links": [],
+          "design": "Accessible labeled minimal inquiry form, consent and status; actual submission only after verified integration.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "V1 inquiry specification; Legend p. 3",
+          "acceptance": "Visible CONSULTATION-02 with full approved headline and copy; form component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        },
+        {
+          "id": "CONSULTATION-03",
+          "component": "closing",
+          "image": null,
+          "headline": "A Personal Approach.",
+          "body": [
+            "Submission is an inquiry, not a commitment, confirmation of eligibility, investment order or property offer. A receipt is shown only after a real successful server submission."
+          ],
+          "links": [],
+          "design": "Restrained dark closing invitation, full principal CTA and supporting line.",
+          "access": "Public",
+          "version": "2.0",
+          "status": "Copy approved direction; publication review required",
+          "effective_date": "2026-12-11",
+          "source": "V1 inquiry specification; Legend p. 3",
+          "acceptance": "Visible CONSULTATION-03 with full approved headline and copy; closing component implemented; links valid; all conditions adjacent; mobile order preserved; permission enforced where applicable."
+        }
+      ]
+    }
+  ]
+}

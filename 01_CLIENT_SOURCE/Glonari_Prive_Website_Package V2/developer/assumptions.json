@@ -1,0 +1,6 @@
+{
+ "release":"PRV-WEB-2.0", "as_of":"2026-12-11", "status":"Internal reference pending publication/compliance approval",
+ "prive_fee_base":0.085,"prive_fee_status":"Approved starting annual reference; paid monthly; property and service-specific quote; optional commercial participation affects fee",
+ "annual_adjustment_reference":0.05,"annual_adjustment_status":"General Homes reference per Marketing Legend; illustrative toggle only for Privé until property agreement confirms; never a universal quote",
+ "general_homes_fee_reference":0.07,"property_appreciation":0.05,"traditional_ownership_cost":0.03,"gpa_hypothetical_growth":0.5,"gpa_entry_reference":100,"gpa_qualification_reference":0.4,"gpa_qualification_range":[0.35,0.5],"seller_hold_months_reference":12,"retained_capital_return":0,"credit_ltv_illustration":0.5,"credit_apr_illustration":0.08,"mortgage_rate_input_example":0.0734,"mortgage_years_example":30,"notes":"Reference planning figures from Privé Model v2 and Meltzer example, not universal terms. Mortgage input is historic illustrative not current quote. No member sale hold inferred; confirm actual eligibility and restrictions. 8.5% supersedes 10% and 9% general Privé illustrations. Separate utilities/personal expenses, taxes and transaction costs; add them symmetrically if included. No Global Connections rewards."
+}

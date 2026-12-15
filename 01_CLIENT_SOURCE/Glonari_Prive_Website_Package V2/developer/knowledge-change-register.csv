@@ -1,0 +1,11 @@
+﻿Legacy IDs,Topic,Required change,V2 source,Status
+PRV-MEM-006,Home fee,10% prior reference → 8.5% starting Privé; final property quote; adjustment not universal,PRV-WEB-G09,Pending KB merge and approval
+PRV-MEM-007,Included expenses,Housing essentials per agreement; utilities and personal expenses separate,PRV-WEB-G10,Pending KB merge and approval
+PRV-FIN-010/012/013/015,Illustrations,"Recalculate using 8.5%, separate actual cash/fees/debt and editable escalation; counsel gate",FINANCE-02,Pending KB merge and approval
+PRV-GC-001/002,Commercial revenue,Expected revenue informs quote; no automatic credits or separate payment; participation optional,PRV-WEB-G21,Pending KB merge and approval
+PRV-CORE-003,Ecosystem,Add Digital Banker and Global Reserve; GPA definition,PRV-WEB-G16,Pending KB merge and approval
+PRV-EST-001/002/003/004,Estate manager,Expand Gia/human workflow and service scope; actual integrations and approvals,PRV-WEB-G18–G20,Pending KB merge and approval
+PRV-ADM-004/005,Home subscription,Rights and 90-day notice per agreement; ending subscription does not sell GPA,PRV-WEB-G11/G27,Pending KB merge and approval
+PRV-LIQ-004/005/006,Liquidity,"Explicit interest funding, collateral availability, no guaranteed cash",PRV-WEB-G17/G28,Pending KB merge and approval
+PRV-FIN-004/005/007/008,NAV+,Distinguish value/issue/resale; per-share capital structure and no double count,PRV-WEB-G12–G15,Pending KB merge and approval
+PRV-OWN-WEB-001,Expanded demand,Retain lower initial capital argument; not lower purchase price or guaranteed placement,PRV-WEB-G03,Pending KB merge and approval

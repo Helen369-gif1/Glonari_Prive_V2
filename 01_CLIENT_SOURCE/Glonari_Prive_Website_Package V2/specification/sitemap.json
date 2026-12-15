@@ -1,0 +1,125 @@
+{
+  "release": "PRV-WEB-2.0",
+  "routes": [
+    {
+      "id": "home",
+      "route": "/",
+      "title": "Discover Privé",
+      "access": "Public",
+      "primary_cta": "Request a Private Consultation"
+    },
+    {
+      "id": "discover",
+      "route": "/discover",
+      "title": "Discover Privé",
+      "access": "Public",
+      "primary_cta": "Request a Private Consultation"
+    },
+    {
+      "id": "owner",
+      "route": "/owner",
+      "title": "Property Owners",
+      "access": "Public",
+      "primary_cta": "Request a Confidential Property Evaluation"
+    },
+    {
+      "id": "member",
+      "route": "/member",
+      "title": "Members",
+      "access": "Public",
+      "primary_cta": "Request a Private Member Consultation"
+    },
+    {
+      "id": "wealth",
+      "route": "/wealth",
+      "title": "Your Wealth",
+      "access": "Public",
+      "primary_cta": "Explore the Financial Experience"
+    },
+    {
+      "id": "digital-banker",
+      "route": "/digital-banker",
+      "title": "Digital Banker & Global Reserve",
+      "access": "Public",
+      "primary_cta": "Explore the Member Experience"
+    },
+    {
+      "id": "estate-management",
+      "route": "/estate-management",
+      "title": "Estate Management",
+      "access": "Public",
+      "primary_cta": "Request a Private Estate Consultation"
+    },
+    {
+      "id": "collection",
+      "route": "/collection",
+      "title": "The Private Estates Collection",
+      "access": "Public",
+      "primary_cta": "Introduce a Home"
+    },
+    {
+      "id": "estate",
+      "route": "/collection/estate",
+      "title": "Individual Estate",
+      "access": "Conditional",
+      "primary_cta": "Request a Private Viewing"
+    },
+    {
+      "id": "gia",
+      "route": "/gia",
+      "title": "Meet Gia",
+      "access": "Public",
+      "primary_cta": "Start a Conversation with Gia"
+    },
+    {
+      "id": "partner",
+      "route": "/partner",
+      "title": "Partner Network",
+      "access": "Public",
+      "primary_cta": "Request Consideration for the Partner Network"
+    },
+    {
+      "id": "guide",
+      "route": "/guide",
+      "title": "Experience Guide",
+      "access": "Public",
+      "primary_cta": "Ask Gia About Privé"
+    },
+    {
+      "id": "finance",
+      "route": "/finance",
+      "title": "Financial Experience",
+      "access": "Controlled",
+      "primary_cta": "Request a Private Financial Review"
+    },
+    {
+      "id": "access",
+      "route": "/access",
+      "title": "Private Access",
+      "access": "Public gateway",
+      "primary_cta": "Request Access Assistance"
+    },
+    {
+      "id": "consultation",
+      "route": "/consultation",
+      "title": "Private Consultation",
+      "access": "Public",
+      "primary_cta": "Request a Private Consultation"
+    },
+    {
+      "id": "private-member",
+      "route": "/private/member",
+      "access": "Verified member plus case grant"
+    },
+    {
+      "id": "private-founding",
+      "route": "/private/founding",
+      "access": "Verified founding role and case grant"
+    },
+    {
+      "id": "private-partner",
+      "route": "/private/partner",
+      "access": "Approved partner and case grant"
+    }
+  ]
+}

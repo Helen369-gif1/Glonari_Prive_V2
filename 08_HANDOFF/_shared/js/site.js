@@ -71,7 +71,7 @@
     var rv = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.copy, .figures, .paths .path, .reserve, .quick, .steps, .ring, .nested-wrap, .slide').forEach(function (el) {
+    document.querySelectorAll('.copy, .rows li, .reserve, .quick, .slide').forEach(function (el) {
       if (el.closest('.hero')) return;
       el.classList.add('reveal'); rv.observe(el);
     });
@@ -100,4 +100,41 @@
   }
   window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
   document.addEventListener('click', function () { setTimeout(upd, 0); }); upd();
+})();
+
+/* Home v0.7: pinned scene, scale bar, scroll-driven ring */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pin = document.querySelector('[data-pin]');
+  if (pin && 'IntersectionObserver' in window) {
+    var arts = pin.querySelectorAll('[data-pin-i]'), photos = pin.querySelectorAll('.pin-photos .ph');
+    var po = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var i = Number(en.target.getAttribute('data-pin-i'));
+        arts.forEach(function (a, k) { a.classList.toggle('on', k === i); });
+        photos.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    arts.forEach(function (a) { po.observe(a); });
+  }
+  var sc = document.querySelector('.scale');
+  if (sc && 'IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { sc.classList.add('in'); so.disconnect(); } }); }, { threshold: .4 });
+    so.observe(sc);
+  } else if (sc) { sc.classList.add('in'); }
+  var cyc = document.querySelector('.cycle');
+  if (cyc) {
+    var steps = cyc.querySelectorAll('li[data-step]'), arcs = cyc.querySelectorAll('[data-arc]');
+    function paint() {
+      var wide = window.innerWidth >= 1024;
+      if (!wide || reduce) { steps.forEach(function (s) { s.classList.add('on'); }); arcs.forEach(function (a) { a.classList.add('on'); }); return; }
+      var r = cyc.getBoundingClientRect(), total = r.height - window.innerHeight;
+      var p = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
+      var n = Math.min(6, Math.floor(p * 7) + (p > 0 ? 1 : 0));
+      steps.forEach(function (s, i) { s.classList.toggle('on', i < Math.max(1, n)); });
+      arcs.forEach(function (a, i) { a.classList.toggle('on', i < n - 1 + (p >= 1 ? 1 : 0)); });
+    }
+    window.addEventListener('scroll', paint, { passive: true }); window.addEventListener('resize', paint); paint();
+  }
 })();

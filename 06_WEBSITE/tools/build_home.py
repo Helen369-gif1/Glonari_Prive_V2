@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Build 06_WEBSITE/site (Home) from the approved prototype in 08_HANDOFF/.
 
 Run from the project root:  python 06_WEBSITE/tools/build_home.py
@@ -157,6 +157,7 @@ def main():
         if alt and infos.get(name):
             html = html.replace(f'data-media="{name}" aria-hidden="true"', f'data-media="{name}"')
 
+    html = html.replace('<meta name="robots"', '<link rel="icon" href="data:,">\n<meta name="robots"', 1)
     assert "../" not in html, "unresolved prototype paths remain"
     (SITE / "index.html").write_text(html, encoding="utf-8")
     print("found:", report["found"])
@@ -165,3 +166,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

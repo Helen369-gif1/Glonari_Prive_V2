@@ -53,3 +53,12 @@
 
 ## Следующий конкретный шаг
 Пользователь: прислать прозрачный логотип и ответить на оставшиеся вопросы в DECISIONS.md (P-03…P-10). Затем чат **01 — Design System & Components**: общие CSS-токены, компоненты и `design-preview.html`.
+
+---
+
+## Страница Home — сборка (15.12.2026, ветка main, коммитов нет)
+**Версия:** home-site-0.1 (из прототипа 08_HANDOFF/home v0.7). Файлы: `06_WEBSITE/site/` (index.html, css/site.css, js/site.js, assets/logo.png, assets/img/home/*, assets/video/home/home-01-hero-loop.mp4), генератор `06_WEBSITE/tools/build_home.py`, проверки `06_WEBSITE/tools/qa_home.mjs` (Node + Edge через CDP; Playwright не установлен, установка не разрешена средой). Отчёты: `07_QA/content-audit/home.md`, `07_QA/home-qa.md`, скриншоты `07_QA/screenshots/home/` (1440/1024/768/390/320).
+**Проверки:** Content Audit PASS (46/46); переполнение 0 px на всех 5 ширинах PASS; консоль 0 ошибок PASS; быстрый расчёт PASS; клавиатура/фокус PASS; контраст по стилям PASS (мин. 4.7:1); тёмных зон 2 PASS; reduced-motion PASS. **FAIL:** контраст текста hero на ярких кадрах видео (худший случай 2.74:1 для H1, 98-й перцентиль фона; порог 3:1) — нужно решение: более тёмное видео или усиление градиента hero-shade (CSS не менялся). NOT RUN: реальные Safari/Firefox, скринридер, Lighthouse.
+**Ждёт файлов:** `home-09-gia-scene` (слот HOME-09 пустой), `home-09-gia-portrait.jpg` (миниатюра Gia, круг остаётся заглушкой), `home-01-hero-poster.jpg` (постер сделан из 1-го кадра видео). Исходные фото меньше заданных размеров (1376×768 и т.п.) — на широких экранах возможна мягкость. Видео 23 с, 1344×768 (по заданию 8 с, 1920×1080).
+**Не собраны страницы-цели ссылок:** owner, member, finance, discover, collection, wealth, guide, partner, access, digital-banker, estate-management, gia, consultation (.html).
+**Следующий шаг пользователя:** посмотреть site/index.html (Live Server), утвердить alt-тексты и решение по контрасту hero, затем сделать commit через GitHub Desktop.

@@ -499,14 +499,14 @@ h1, h2 { text-wrap: balance; }
 @media (min-width: 1024px) { .team-grid { grid-template-columns: 5fr 6fr; gap: 80px; align-items: end; } }
 @media (max-width: 1023px) { .team { padding-block: 72px 0; } .team .film-stage { min-height: 100%; } .team-grid { padding-top: 260px; } .team .scene-bg .ph { height: 420px; bottom: auto; } }
 
-/* 06 fee: giant figure + heading, two ruled columns */
-.fee { min-height: min(100svh, 900px); display: flex; align-items: center; }
-.fee-top { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; margin-bottom: 64px; }
-.giant::before { font: 400 clamp(130px, 24vw, 360px)/.88 var(--font-heading); color: var(--ink); letter-spacing: -.02em; display: block; }
-.fee-top h2 { margin: 0; max-width: 360px; }
+/* 06 fee: a modest figure above the heading, then two ruled columns (figure reduced at the user's request; layout otherwise unchanged) */
+.fee { min-height: 0; display: flex; align-items: center; padding-block: clamp(72px, 9vw, 120px); }
+.fee-top { display: block; margin-bottom: 48px; }
+.giant::before { font: 400 clamp(48px, 5vw, 72px)/1 var(--font-body); font-variant-numeric: lining-nums; color: var(--rose); letter-spacing: -.02em; display: block; margin-bottom: 20px; }
+.fee-top h2 { margin: 0; max-width: 560px; }
 .fee-cols { display: grid; grid-template-columns: 1fr; gap: 28px; }
 .fee-cols p { border-top: 1px solid var(--ink); padding-top: 24px; font-size: var(--section-body); margin: 0; }
-@media (min-width: 900px) { .fee-top { grid-template-columns: 1fr 340px; gap: 40px; } .fee-top h2 { margin-top: 28px; } .fee-cols { grid-template-columns: 1fr 1fr; gap: 72px; } }
+@media (min-width: 900px) { .fee-cols { grid-template-columns: 1fr 1fr; gap: 72px; } }
 
 /* 07 closing (light) */
 .close-light { padding-bottom: 0; }

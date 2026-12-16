@@ -98,3 +98,5 @@
 **Следующий шаг пользователя:** открыть `site/discover.html` (Live Server), ответить на п. 1 и на вопрос про мобильную правку hero, положить фото в masters и сказать «пересобери Discover»; commit через GitHub Desktop.
 
 **Обновление 16.12.2026 (медиа Home):** по решению пользователя 7 слотов Home заменены кадрами из 04_ASSETS/placeholders/ (owner, member, property, closing, coastal, retreat, urban), прежние мастера в masters/home/_replaced/, добавлен мобильный постер HOME-01 (home-01-hero-mobile.jpg, ≤767 px); видео, постер и Gia не менялись; qa_home.mjs PASS (Content Audit 46/46, переполнение 0, консоль 0 ошибок); не коммичено, следующий шаг пользователя: посмотреть Home в браузере и сделать commit через GitHub Desktop.
+
+**Обновление 16.12.2026 (медиа Discover):** 5 слотов Discover пересобраны из актуальных кадров 08_HANDOFF/discover/media/ (owners-04, owners-02, members-03b, members-04c-leave, members-05c) через build_discover.py; hero и band теперь разные файлы, masters нет; band 2048 px меньше рекомендованных 2400; разметка и CSS не менялись; не коммичено.

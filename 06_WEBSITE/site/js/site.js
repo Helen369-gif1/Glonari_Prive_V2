@@ -394,23 +394,25 @@
 
 /* Discover Privé: staged reveals (B&W photographs turn to colour, numerals fill, ring draws, closing heading lights up word by word) */
 (function () {
-  if (document.body.getAttribute('data-page') !== 'discover') return;
+  if (['discover', 'home'].indexOf(document.body.getAttribute('data-page')) < 0) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var h = document.querySelector('.lit'), ws = [];
-  if (h) { var words = h.textContent.trim().split(/\s+/); h.innerHTML = words.map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' '); ws = q('.lit .w'); }
+  var hs = q('.lit'), ws = [];
+  hs.forEach(function (h) { var words = h.textContent.trim().split(/\s+/); h.innerHTML = words.map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' '); });
+  ws = q('.lit .w');
   function lightUp() {
-    if (!h) return;
-    var r = h.getBoundingClientRect(), vh = window.innerHeight, p = (vh * .9 - r.top) / (vh * .55);
-    var n = calm ? ws.length : Math.max(0, Math.min(ws.length, Math.ceil(p * ws.length)));
-    ws.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+    hs.forEach(function (h) {
+      var r = h.getBoundingClientRect(), vh = window.innerHeight, p = (vh * .9 - r.top) / (vh * .55), list = h.querySelectorAll('.w');
+      var n = calm ? list.length : Math.max(0, Math.min(list.length, Math.ceil(p * list.length)));
+      Array.prototype.forEach.call(list, function (w, i) { w.classList.toggle('on', i < n); });
+    });
   }
   if (calm || !('IntersectionObserver' in window)) {
     q('.bw').forEach(function (e) { e.classList.add('color'); }); q('.steps3 li, .cyc-r').forEach(function (e) { e.classList.add('in'); }); ws.forEach(function (w) { w.classList.add('on'); });
   } else {
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add(en.target.classList.contains('bw') ? 'color' : 'in'); io.unobserve(en.target); } }); }, { threshold: .3 });
     q('.bw, .steps3 li, .cyc-r').forEach(function (e) { io.observe(e); });
-    window.addEventListener('scroll', lightUp, { passive: true }); window.addEventListener('resize', lightUp); lightUp();
+    if (hs.length) { window.addEventListener('scroll', lightUp, { passive: true }); window.addEventListener('resize', lightUp); lightUp(); }
   }
   function hl(n, on) { q('[data-n-line="' + n + '"], [data-n-target="' + n + '"]').forEach(function (e) { e.classList.toggle('hl', on); }); }
   document.addEventListener('mouseover', function (e) { var t = e.target.closest('[data-n-line],[data-n-target]'); if (t) hl(t.getAttribute('data-n-line') || t.getAttribute('data-n-target'), true); });

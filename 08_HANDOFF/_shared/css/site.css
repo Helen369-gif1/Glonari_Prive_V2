@@ -774,3 +774,16 @@ thead .fx-c0 { background: var(--ivory); }
 [data-media="home-02-member"] img, [data-media="disc-02-member"] img { object-position: 50% 40%; }
 [data-media="home-05-lifestyle"] img { object-position: 50% 55%; }
 @media (max-width: 767px) { .home-hero .dis-photo { top: 0; } .home-hero .dis-photo img { object-position: 50% 60%; } }
+
+/* Estate Management 06 fee, calm version: a modest figure above the heading, two ruled paragraphs beside it, no oversized type */
+.fee { min-height: 0; display: block; padding-block: clamp(64px, 9vw, 112px); }
+.fee-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: start; }
+.fee-head { border-top: 2px solid var(--ink); padding-top: 20px; }
+.fee .giant::before { font: 400 clamp(48px, 5vw, 72px)/1 var(--font-body); font-variant-numeric: lining-nums; letter-spacing: -.02em; color: var(--rose); margin-bottom: 20px; }
+.fee-head h2 { margin: 0; max-width: 460px; }
+.fee-cols { display: grid; grid-template-columns: 1fr; gap: 0; }
+.fee-cols p { border-top: 1px solid var(--line); padding: 22px 0; max-width: 640px; }
+.fee-cols p:first-child { border-top: 2px solid var(--ink); }
+@media (min-width: 900px) { .fee-grid { grid-template-columns: 5fr 7fr; gap: 80px; } .fee-head { border-top: 0; padding-top: 0; } .fee-cols { grid-template-columns: 1fr; gap: 0; } }
+[data-media="em-07-band"] img { object-position: 50% 62%; }
+[data-media="em-05-team"] img { object-position: 50% 35%; }

@@ -1,4 +1,4 @@
-﻿# ASSET_REGISTER
+# ASSET_REGISTER
 
 Реестр ассетов сайта. Разделы по страницам пока не заполнены; ниже — только временные заглушки.
 
@@ -6,37 +6,15 @@
 
 Временные изображения из `04_ASSETS/placeholders/` (оригиналы не изменяются). Применяются только к слотам, у которых нет файла в `04_ASSETS/masters/<страница>/`. Когда настоящий файл слота появится в masters, повторный запуск `python 06_WEBSITE/tools/build_estate.py` автоматически подставит его вместо заглушки, разметка не меняется. Alt заглушек: "Temporary placeholder image". Производные файлы: `06_WEBSITE/site/assets/img/placeholders/` (WebP + JPG, до 2400 px).
 
-| Страница | Слот | Пропорции слота | Заглушка (04_ASSETS/placeholders/) | Мастер-файл слота (когда появится) |
-|---|---|---|---|---|
-| Estate Management | em-02-gia (EM-02, фото Gia) | вертикаль 3:5 | home-01-mobile.jpg (941×1672) | masters/estate-management/em-02-gia.jpg |
-| Estate Management | em-07-band (EM-07, панорама) | широкая 5:1 | members-04b-owns.png (2172×724) | masters/estate-management/em-07-band.jpg |
-| Home | — | — | заглушки не нужны: все слоты уже имеют мастер-файлы | — |
+| Слот | Файл | Откуда | Размер | Пропорция | Замечание |
+|---|---|---|---|---|---|
+| disc-01-hero (DISCOVER-01) | placeholders/disc-01-hero-{800…2400}.jpg/.webp | placeholders (owners-04.png через 08_HANDOFF/discover/media/) | 2400×1351 | 16:9, слот 5:2 (обрезка object-fit) | рекомендовано 2400×960: размер достаточен, небо вверху тёмное |
+| disc-02-owner (DISCOVER-02) | placeholders/disc-02-owner-{800…1600}.jpg/.webp | placeholders (owners-02.png) | 1600×1999 | 4:5 | рекомендовано 1200×1500: достаточно |
+| disc-02-member (DISCOVER-02) | placeholders/disc-02-member-{800…2400}.jpg/.webp | placeholders (members-03b.png) | 2400×1800 | 4:3, слот 5:4 | рекомендовано 1500×1200: достаточно |
+| disc-03-band (DISCOVER-03) | placeholders/disc-03-band-{800…2048}.jpg/.webp | placeholders (members-04c-leave.png) | 2048×768 | 8:3, слот 5:2 | рекомендовано 2400×960: МЕНЬШЕ (исходник 2048 px), на широких экранах слегка мягче |
+| disc-04-photo (DISCOVER-04) | placeholders/disc-04-photo-{800…2400}.jpg/.webp | placeholders (members-05c.png) | 2400×1351 | 16:9, слот 3:2 (обрезка) | рекомендовано 1500×1000: достаточно |
 
-Примечание: em-04-scene и em-05-team сначала получили заглушки (consultation-01.png, gia-return.png), но в masters уже лежат настоящие em-04-scene.jpeg и em-05-team.jpg, поэтому сайт использует их.
-
-### Financial Experience (временные, из 08_HANDOFF/finance/media/)
-Сборка: `python 06_WEBSITE/tools/build_finance.py`. Если мастер появится в `04_ASSETS/masters/finance/` (те же имена), он автоматически заменит заглушку. Alt заглушек "Temporary placeholder image" (обёртки фото остаются `aria-hidden`: фото декоративные; с настоящим мастером alt пустой).
-
-| Страница | Слот | Пропорции слота | Заглушка | Мастер-файл слота (когда появится) |
-|---|---|---|---|---|
-| Financial Experience | fin-01-hero (FINANCE-01, первый экран) | 16:9 | fin-01-hero.jpg (1269×675) | masters/finance/fin-01-hero.jpg (2400×1350) |
-| Financial Experience | fin-02-band (пауза после калькулятора) | 21:8 | fin-02-band.jpg (1137×675) | masters/finance/fin-02-band.jpg (2400×915) |
-| Financial Experience | fin-03-photo (FINANCE-03, рядом с выпиской) | 4:5 | fin-03-photo.jpg (1275×1077) | masters/finance/fin-03-photo.jpg (1200×1500) |
-
-Заглушки Financial Experience по содержанию совпадают с фото из `masters/_old_package/` (coastal, penthouse, villa3). Размеры меньше заданных, на широких экранах возможна мягкость.
-
-### Discover Privé (временные, из 08_HANDOFF/discover/media/)
-Сборка: `python 06_WEBSITE/tools/build_discover.py` (запускать после `build_finance.py`). Если мастер появится в `04_ASSETS/masters/discover/` (те же имена), он автоматически заменит заглушку. Фото декоративные: alt пустой, обёртки `aria-hidden`, подпись «Illustrative imagery». Производные: `06_WEBSITE/site/assets/img/placeholders/disc-*`.
-
-| Страница | Слот | Пропорции слота | Заглушка | Мастер-файл слота (когда появится) |
-|---|---|---|---|---|
-| Discover Privé | disc-01-hero (DISCOVER-01, низ тёмного экрана) | 5:2 | disc-01-hero.jpg (1203×483) | masters/discover/disc-01-hero.jpg (2400×960) |
-| Discover Privé | disc-02-owner (DISCOVER-02, владелец) | 4:5 | disc-02-owner.jpg (1119×675, пропорция 5:3, обрезка по высоте object-fit) | masters/discover/disc-02-owner.jpg (1200×1500) |
-| Discover Privé | disc-02-member (DISCOVER-02, участник) | 5:4 | disc-02-member.jpg (1056×675) | masters/discover/disc-02-member.jpg (1500×1200) |
-| Discover Privé | disc-03-band (DISCOVER-03, лента) | 5:2 | disc-03-band.jpg (1203×483, тот же файл, что disc-01-hero) | masters/discover/disc-03-band.jpg (2400×960) |
-| Discover Privé | disc-04-photo (DISCOVER-04) | 3:2 | disc-04-photo.jpg (1137×675) | masters/discover/disc-04-photo.jpg (1500×1000) |
-
-Замечания: все пять кадров меньше заданных размеров (на широких экранах мягкость); disc-01-hero и disc-03-band — один и тот же файл (байт в байт); disc-02-owner вытянут из 5:3 в 4:5 обрезкой.
+Masters для Discover отсутствуют (`04_ASSETS/masters/discover/` не существует). Все пять кадров разные (hero и band больше не один файл). Файлы собраны `build_discover.py` с суффиксами ширины (srcset); разметка и CSS не менялись. Устаревшие файлы прежней сборки (disc-01-hero-1203, disc-03-band-1203, disc-02-owner-1119, disc-02-member-1056, disc-04-photo-1137, *-1203/1119/1056/1137.webp) больше не используются страницей; удалять только с разрешения пользователя.
 
 ## Home — отчёт по подбору фото и видео (16.12.2026)
 

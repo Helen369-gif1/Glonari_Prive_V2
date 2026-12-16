@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Build 06_WEBSITE/site (Home) from the approved prototype in 08_HANDOFF/.
 
 Run from the project root:  python 06_WEBSITE/tools/build_home.py
@@ -25,14 +25,14 @@ WIDTHS = [800, 1200, 1600, 2400]
 SLOTS = {
     "home-02-owner":     ("Entrance and facade of a private limestone residence, with an olive-lined drive.", "(min-width:1024px) 58vw, 50vw"),
     "home-02-member":    ("Bright living room opening through glass to a terrace and the sea.", "(min-width:1024px) 58vw, 50vw"),
-    "home-04-property":  ("Large contemporary estate seen from across calm water.", "(min-width:900px) 50vw, 100vw"),
+    "home-04-property":  ("Terrace of a whitewashed seaside villa with a pool and a view of the sea.", "(min-width:900px) 50vw, 100vw"),
     "home-05-lifestyle": ("Breakfast table on a seaside terrace.", "(min-width:1024px) 45vw, 100vw"),
     "home-08-band":      ("Calm study with a wide window view of the sea.", "(min-width:1240px) 1240px, 90vw"),
     "home-09-gia-scene": ("Gia in a bright residence interior.", "100vw"),
-    "home-10-coastal":   ("Coastal residence of pale stone and glass facing the sea.", "(min-width:768px) 600px, 80vw"),
-    "home-10-urban":     ("City penthouse terrace with a skyline view.", "(min-width:768px) 400px, 80vw"),
+    "home-10-coastal":   ("Coastal residence of stone and glass above the sea at sunset, with an infinity pool.", "(min-width:768px) 600px, 80vw"),
+    "home-10-urban":     ("City residence with arched glass doors on a tree-lined street.", "(min-width:768px) 400px, 80vw"),
     "home-10-waterfront": ("Waterfront estate with a private dock.", "(min-width:768px) 360px, 80vw"),
-    "home-10-retreat":   ("Countryside retreat of stone and timber among trees.", "(min-width:768px) 640px, 80vw"),
+    "home-10-retreat":   ("Mountain retreat of stone and timber with a heated pool among snowy pines.", "(min-width:768px) 640px, 80vw"),
     "home-12-closing":   ("", "100vw"),
 }
 
@@ -110,6 +110,11 @@ def main():
     else:
         report["missing"].append("home-01-hero-poster")
 
+    mob = MASTERS / "home-01-hero-mobile.jpg"
+    if mob.exists():
+        shutil.copy2(mob, IMG / "home-01-hero-mobile.jpg")
+        report["found"].append("home-01-hero-mobile")
+
     logo_size = build_logo()
 
     # css / js: shared files, unchanged
@@ -121,6 +126,10 @@ def main():
   var v = document.querySelector('.hero-media video');
   if (v && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     v.removeAttribute('autoplay'); v.pause(); v.preload = 'none';
+  }
+  /* Mobile poster (max-width 767px): the video itself is unchanged */
+  if (v && v.dataset.posterMobile && window.matchMedia && matchMedia('(max-width: 767px)').matches) {
+    v.poster = v.dataset.posterMobile;
   }
 })();
 """
@@ -138,7 +147,7 @@ def main():
 
     # hero video
     html = re.sub(r'<video [^>]*>.*?</video>',
-                  '<video autoplay muted loop playsinline preload="metadata" poster="assets/img/home/home-01-hero-poster.jpg" '
+                  '<video autoplay muted loop playsinline preload="metadata" poster="assets/img/home/home-01-hero-poster.jpg" data-poster-mobile="assets/img/home/home-01-hero-mobile.jpg" '
                   'onerror="this.remove()"><source src="assets/video/home/home-01-hero-loop.mp4" type="video/mp4"></video>',
                   html, count=1, flags=re.S)
 

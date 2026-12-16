@@ -145,6 +145,10 @@
   if (v && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     v.removeAttribute('autoplay'); v.pause(); v.preload = 'none';
   }
+  /* Mobile poster (max-width 767px): the video itself is unchanged */
+  if (v && v.dataset.posterMobile && window.matchMedia && matchMedia('(max-width: 767px)').matches) {
+    v.poster = v.dataset.posterMobile;
+  }
 })();
 
 /* Film sections (.film): expose scroll progress as --p, switch [data-at] steps, colour the black-and-white photographs, count up the giant figure */
@@ -167,4 +171,248 @@
     var co = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('color'); co.unobserve(en.target); } }); }, { threshold: .35 });
     document.querySelectorAll('.tone-bw').forEach(function (el) { co.observe(el); });
   } else { document.querySelectorAll('.tone-bw').forEach(function (el) { el.classList.add('color'); }); }
+})();
+
+/* Financial Experience v0.3: one analytical tool on the deterministic reference calculator (_shared/js/calculator.js). Illustration only. */
+(function () {
+  var form = document.getElementById('calc-form');
+  if (!form || !window.PriveCalc) return;
+  var res = document.getElementById('results'), det = document.getElementById('detail'), spec = document.getElementById('specimen');
+  var fmt = function (n) { return (Math.round(n) || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }); };
+  var fmt2 = function (n) { return (Math.round(n * 100) / 100 || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var num = function (n) { return Math.round(n).toLocaleString('en-US'); };
+  var short = function (n) { return n === 0 ? '$0' : n >= 1e6 ? '$' + +(n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? '$' + +(n / 1e3).toFixed(0) + 'K' : '$' + n; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var pct = ['qualification', 'fee', 'escalation', 'ownership', 'propertyGrowth', 'gpaGrowth', 'apr', 'ltv', 'mortgageRate'];
+  var params = new URLSearchParams(location.search);
+  var mode = ['owner', 'member', 'financing'].indexOf(params.get('mode')) > -1 ? params.get('mode') : 'member';
+  ['value', 'personal', 'qualification'].forEach(function (k) { if (params.has(k) && Number(params.get(k)) > 0) form.elements[k].value = params.get(k); });
+  if (params.has('personal')) form.elements.down.value = params.get('personal');
+  if (params.get('hero') === 'text') { var fi = document.querySelector('.fin-intro'); if (fi) fi.classList.add('no-photo'); }
+
+  var metric = 'wealth', selName = null, monthSel = null, periodSel = 'first';
+  var METRICS = [
+    { k: 'wealth', label: 'Comparable Wealth', f: function (r) { return r.wealth; }, def: 'Hypothetical total wealth after costs and debt, including funds not invested in the model. Not cash income.' },
+    { k: 'cash', label: 'Total Cash', f: function (r) { return r.initial + r.cash; }, def: 'Initial personal contribution plus all later personal payments. It includes buying the asset, not only costs that are not recovered.' },
+    { k: 'net', label: 'Net Equity', f: function (r) { return r.net; }, def: 'Ending asset value less debt. It leaves out remaining uninvested capital, so it differs from Comparable Wealth.' },
+    { k: 'debt', label: 'Debt', f: function (r) { return r.debt; }, def: 'Outstanding debt. Zero means no debt in that approach, not the absence of Home fees or other costs.' }
+  ];
+  var DESC = [
+    'Buy the Home with a mortgage; personal costs and the remaining debt are counted.',
+    'Buy the Home outright with personal funds; ownership costs are counted.',
+    'GPA participation with the full Home fee paid from personal cash.',
+    'Personal payment up to the level of comparable traditional costs; the rest from eligible share sales, if a buyer and permission exist.',
+    'Aims to cover the Home fee from eligible share sales; any shortfall needs personal cash. Not free residence.',
+    'GPA participation and the full Home fee, with an approved GPA-backed loan; interest, debt and collateral capacity apply.',
+    'Matched costs with an approved GPA-backed loan; interest, debt and collateral capacity apply.',
+    'Zero target with an approved GPA-backed loan; interest, debt and collateral capacity apply.'
+  ];
+  var cur = null;
+
+  function inputs() {
+    var x = {}, bad = false;
+    Object.keys(form.elements).forEach(function (k) { var el = form.elements[k]; if (!el || !el.name) return; var v = Number(String(el.value).replace(/,/g, '')); if (el.value === '' || !isFinite(v)) bad = true; x[el.name] = v / (pct.indexOf(el.name) > -1 ? 100 : 1); });
+    return { x: x, bad: bad };
+  }
+  function F(n) { return String(form.elements[n].value).replace(/,/g, ''); }
+
+  /* --- one comparison chart: five approaches, one scale from zero --- */
+  function niceMax(m) {
+    if (m <= 0) return 1;
+    var p = Math.pow(10, Math.floor(Math.log(m) / Math.LN10)), best = p;
+    [1, 2, 5, 10].some(function (s) { best = s * p; return m / best <= 5; });
+    return Math.ceil(m / best) * best;
+  }
+  function chart(rows, z) {
+    var M = METRICS.filter(function (m) { return m.k === metric; })[0];
+    var vals = rows.map(function (r) { return M.f(r); });
+    var mx = Math.max.apply(null, vals.concat(metric === 'wealth' ? [z.startWealth] : [0]));
+    var top = niceMax(mx), step = top / (top / niceMax(mx) * 1) ;
+    var ticks = []; var ts = niceMax(mx) / 5 >= 1 ? 0 : 0;
+    var stepv = (function () { var p = Math.pow(10, Math.floor(Math.log(top) / Math.LN10)); var c = [p, 2 * p, 5 * p, 10 * p].filter(function (s) { return top / s <= 6; })[0] || p; return c; })();
+    for (var v = 0; v <= top + 1; v += stepv) ticks.push(v);
+    var P = function (v) { return (v / top * 100).toFixed(2); };
+    var cls = function (r) { return r.name.indexOf('Traditional') === 0 ? 't' : (r.name.indexOf('LTV') > -1 ? 'l' : 'p'); };
+    var head = metric === 'wealth' ? '<div class="fx-brow hd"><span></span><span class="fx-trk"><span class="fx-startlbl" style="left:' + P(z.startWealth) + '%">Starting capital ' + fmt(z.startWealth) + '</span></span><span></span></div>' : '';
+    var body = rows.map(function (r, i) {
+      var v = vals[i];
+      return '<button type="button" class="fx-brow' + (r.name === selName ? ' sel' : '') + '" data-pick="' + esc(r.name) + '" aria-pressed="' + (r.name === selName) + '"><span class="fx-bn">' + esc(r.name) + '</span>'
+        + '<span class="fx-trk"><span class="fx-fill ' + cls(r) + '" style="width:' + P(v) + '%"></span>' + (metric === 'wealth' ? '<span class="fx-start" style="left:' + P(z.startWealth) + '%"></span>' : '') + '</span><b class="fx-bv">' + fmt(v) + '</b></button>';
+    }).join('');
+    var axis = '<div class="fx-brow ax"><span></span><span class="fx-trk">' + ticks.map(function (t, k) { return '<span class="fx-tick" style="left:' + P(t) + '%' + (k === 0 ? ';transform:none' : k === ticks.length - 1 ? ';transform:translateX(-100%)' : '') + '">' + short(t) + '</span>'; }).join('') + '</span><span></span></div>';
+    var tabs = METRICS.map(function (m) { return '<button type="button" data-metric="' + m.k + '" aria-pressed="' + (m.k === metric) + '">' + m.label + '</button>'; }).join('');
+    var allZero = mx === 0 ? '<p class="fx-zero">All approaches show $0 for this measure.</p>' : '';
+    var legend = '<details class="fx-legend" open><summary>What is being compared <i class="fx-prop">Proposed wording, for approval</i></summary><dl>'
+      + rows.map(function (r) { var gi = z.rows.indexOf(r); return '<div><dt>' + esc(r.name) + '</dt><dd>' + esc(DESC[gi]) + '</dd></div>'; }).join('') + '</dl></details>';
+    return '<div class="fx-chart"><div class="fx-metrics" role="group" aria-label="Measure shown in the chart">' + tabs + '</div>'
+      + '<p class="fx-def"><b>' + M.label + '.</b> ' + esc(M.def) + ' <i class="fx-prop">Proposed wording, for approval</i></p>'
+      + '<div class="fx-bars" role="group" aria-label="' + M.label + ' by approach, one scale from zero">' + head + body + axis + '</div>' + allZero
+      + '<p class="fx-hint">Select a bar to read that approach in the detailed views below. All values USD, one scale starting at zero.</p>' + legend + '</div>';
+  }
+
+  /* --- key assumptions, always visible --- */
+  function assumptions(x, z) {
+    var g = Number(F('gpaGrowth')), sc = g === 0 ? 'Flat' : g < 0 ? 'Adverse' : 'Hypothetical growth';
+    var items = [['Home fee', F('fee') + '% a year'], ['Adjustment', F('escalation') + '% a year'], ['Ownership cost', F('ownership') + '% a year'], ['Property value', (Number(F('propertyGrowth')) >= 0 ? '+' : '') + F('propertyGrowth') + '% a year'],
+      ['GPA value (' + sc + ')', (g >= 0 ? '+' : '') + g + '% a year'], ['Initial GPA price', '$' + F('entry')], ['Share sale restriction', F('holdMonths') + ' months'], ['Minimum holding', fmt(Number(F('minHolding')))],
+      ['Mortgage', F('mortgageRate') + '% / ' + F('mortgageYears') + ' years']];
+    if (mode === 'financing') items.push(['GPA loan APR', F('apr') + '%'], ['Combined LTV', F('ltv') + '%']);
+    return '<div class="fx-assume" role="note"><p><b>Hypothetical illustration, not a quote, offer or promise of liquidity.</b> Assumption set PRV-WEB-2.0, as of December 11, 2026. Excludes tax, transaction costs and personal expenses.</p><ul>'
+      + items.map(function (i) { return '<li><span>' + esc(i[0]) + '</span><b>' + esc(i[1]) + '</b></li>'; }).join('') + '</ul></div>';
+  }
+
+  /* --- one detailed table: measures in rows, approaches in columns --- */
+  function ledger(rows) {
+    var defs = [['Initial cash', function (r) { return r.initial; }], ['Month 1 cash*', function (r) { return r.month1; }], ['Ongoing cash', function (r) { return r.cash; }], ['Total cash', function (r) { return r.initial + r.cash; }],
+      ['Recurring fees/costs', function (r) { return r.fees; }], ['Loan interest', function (r) { return r.interest; }], ['Gross asset', function (r) { return r.gross; }], ['Debt', function (r) { return r.debt; }], ['Net equity', function (r) { return r.net; }], ['Comparable wealth', function (r) { return r.wealth; }]];
+    var th = '<tr><th scope="col" class="fx-c0">USD</th>' + rows.map(function (r) { return '<th scope="col" class="' + (r.name === selName ? 'sel' : '') + '"><button type="button" data-pick="' + esc(r.name) + '" aria-pressed="' + (r.name === selName) + '">' + esc(r.name) + '</button></th>'; }).join('') + '</tr>';
+    var tb = defs.map(function (d, i) { return '<tr' + (i === 9 ? ' class="tot"' : '') + '><th scope="row" class="fx-c0">' + d[0] + '</th>' + rows.map(function (r) { return '<td' + (r.name === selName ? ' class="sel"' : '') + '>' + fmt(d[1](r)) + '</td>'; }).join('') + '</tr>'; }).join('');
+    return '<div class="fx-twrap" tabindex="0" role="region" aria-label="Detailed financial comparison table, scrolls sideways on small screens"><table class="fx-ledger"><thead>' + th + '</thead><tbody>' + tb + '</tbody></table></div>'
+      + '<p class="fx-note">*Actual modeled cash including funding shortfalls. Later monthly cash can change with escalation, funding capacity and costs. Hypothetical eligible sales are assumed available only for the illustration. Excludes tax, transaction costs and personal expenses.</p>'
+      + rows.filter(function (r) { return r.flags.length; }).map(function (r) { return '<p class="fx-warn"><b>' + esc(r.name) + ':</b> ' + esc(r.flags.join('; ')) + '.</p>'; }).join('');
+  }
+
+  /* --- monthly detail: approach and period selectors, all months available --- */
+  function monthly(rows) {
+    var withM = rows.filter(function (r) { return r.monthly && r.monthly.length; });
+    if (!withM.length) return '';
+    var r = withM.filter(function (x) { return x.name === (monthSel || selName); })[0] || withM[withM.length - 1];
+    var ms = r.monthly, years = Math.ceil(ms.length / 12), shown;
+    if (periodSel === 'all') shown = ms;
+    else if (periodSel.indexOf('y') === 0) { var y = Number(periodSel.slice(1)); shown = ms.slice((y - 1) * 12, y * 12); }
+    else shown = ms.slice(0, 3).concat(ms.length > 3 ? [ms[ms.length - 1]] : []);
+    var opts = '<option value="first"' + (periodSel === 'first' ? ' selected' : '') + '>First months and final month</option>';
+    for (var k = 1; k <= years; k++) opts += '<option value="y' + k + '"' + (periodSel === 'y' + k ? ' selected' : '') + '>Year ' + k + '</option>';
+    opts += '<option value="all"' + (periodSel === 'all' ? ' selected' : '') + '>All ' + ms.length + ' months</option>';
+    var sopts = withM.map(function (x) { return '<option value="' + esc(x.name) + '"' + (x === r ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('');
+    var mh = ['Month', 'Price', 'Fee', 'Personal cash', 'Interest', 'Draw', 'Shares', 'Debt', 'Net equity'];
+    var mb = shown.map(function (v) { return '<tr><th scope="row">' + v.month + '</th>' + [fmt2(v.price), fmt(v.fee), fmt(v.personal), fmt(v.interest), fmt(v.draw), num(v.shares), fmt(v.debt), fmt(v.net)].map(function (s) { return '<td>' + s + '</td>'; }).join('') + '</tr>'; }).join('');
+    return '<div class="fx-mctl"><label>Approach<select id="fx-msel">' + sopts + '</select></label><label>Period<select id="fx-psel">' + opts + '</select></label></div>'
+      + '<div class="fx-twrap" tabindex="0" role="region" aria-label="Monthly detail table"><table class="fx-month"><thead><tr>' + mh.map(function (h, i) { return '<th scope="col"' + (i === 0 ? ' class="fx-c0"' : '') + '>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + mb + '</tbody></table></div>';
+  }
+
+  /* --- reading the selected result (FINANCE-03 companion) --- */
+  function sheet(z, x, rows) {
+    var line = function (n, lb, v, sub) { return '<div class="sl"' + (n ? ' data-n-line="' + n + '"' : '') + '><span class="lb">' + esc(lb) + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="dots"></span><span class="vv">' + v + '</span>' + (n ? '<span class="mk" aria-hidden="true">' + n + '</span>' : '') + '</div>'; };
+    var pick = rows.length ? '<div class="fx-pick" role="group" aria-label="Approach to read">' + rows.map(function (r) { return '<button type="button" data-pick="' + esc(r.name) + '" aria-pressed="' + (r.name === selName) + '">' + esc(r.name) + '</button>'; }).join('') + '</div>' : '';
+    var foot = '<p class="foot"><span class="mk" aria-hidden="true">5</span><span data-n-line="5">Assumption set PRV-WEB-2.0, as of December 11, 2026. Excludes tax, transaction costs and personal expenses.</span></p>';
+    if (mode === 'owner') {
+      spec.innerHTML = '<h3>Debt-free owner, ' + x.years + ' years</h3><p class="sub">Illustrative statement calculated from your inputs, same Home value.</p>'
+        + line(0, 'Initial GPA shares', num(z.owner.shares)) + line(1, 'Hypothetical ending GPA value', fmt(z.owner.gpaNet)) + line(4, 'Traditional ending net wealth', fmt(z.owner.traditionalNet), 'Traditional monthly expense ' + fmt(z.owner.monthlyCost)) + foot;
+      return;
+    }
+    var r = rows.filter(function (q) { return q.name === selName; })[0] || rows[rows.length - 1];
+    var t = z.rows[0], sold = (r.monthly || []).reduce(function (a, m) { return a + m.sharesSold * m.price; }, 0), isP = !!(r.monthly && r.monthly.length);
+    var remain = z.startWealth - r.initial - r.cash;
+    var s = '<h3>' + esc(r.name) + ', ' + x.years + ' years</h3><p class="sub">' + (mode === 'financing' ? 'Financing' : 'Member') + ' mode. Illustrative statement calculated from your inputs; select another approach to read it.</p>' + pick
+      + line(0, 'Starting capital (equal for every approach)', fmt(z.startWealth))
+      + line(0, 'Initial personal cash', fmt(r.initial))
+      + (r.cash ? line(0, 'Later personal cash', fmt(r.cash)) : '')
+      + line(0, 'Remaining funds (not invested in the model)', fmt(remain))
+      + line(1, isP ? 'Hypothetical ending GPA value (net equity)' : 'Ending asset value (net equity)', fmt(r.net), r.debt ? 'Gross ' + fmt(r.gross) + ' less debt ' + fmt(r.debt) : '')
+      + (isP ? line(2, 'Home fees funded by share sales or loan draws', fmt(sold + (r.drawn || 0)), 'Recurring fees/costs ' + fmt(r.fees)) : '')
+      + (isP ? line(3, 'Personal cash required beyond that', fmt(r.shortfall)) : '')
+      + line(4, 'Comparable wealth', fmt(r.wealth), '= ' + fmt(remain) + ' + ' + fmt(r.net))
+      + (r !== t ? line(4, 'Traditional mortgage comparable wealth', fmt(t.wealth)) : '') + foot;
+    spec.innerHTML = s;
+  }
+
+  function calc() {
+    var q = inputs(), x = q.x;
+    document.querySelectorAll('.fx-tabs [data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode); });
+    var g = Number(form.elements.gpaGrowth.value);
+    document.querySelectorAll('.fx-scen [data-g]').forEach(function (b) { b.setAttribute('aria-pressed', Number(b.dataset.g) === g); });
+    var z; try { if (q.bad) throw Error('Check inputs and ranges.'); z = PriveCalc.calculate(x); } catch (err) { res.innerHTML = '<p class="fx-err" role="alert">' + esc(err.message) + '</p>'; det.innerHTML = ''; if (spec) spec.innerHTML = ''; return; }
+    cur = z;
+    var hz = '<p class="fx-sub">' + x.years + '-year horizon · hypothetical annual GPA value change ' + (x.gpaGrowth * 100).toFixed(0) + '% · all values USD</p>';
+    if (mode === 'owner') {
+      var rowsO = [{ name: 'Traditional ending net wealth', v: z.owner.traditionalNet, c: 't' }, { name: 'Hypothetical ending GPA value', v: z.owner.gpaNet, c: 'p' }];
+      var top = niceMax(Math.max(z.owner.traditionalNet, z.owner.gpaNet));
+      res.innerHTML = '<h3>Debt-free owner comparison</h3>' + hz + '<div class="fx-kpis k4"><div class="fx-kpi"><small>Traditional monthly expense</small><strong>' + fmt2(z.owner.monthlyCost) + '</strong></div>'
+        + '<div class="fx-kpi"><small>Traditional ending net wealth</small><strong>' + fmt(z.owner.traditionalNet) + '</strong></div><div class="fx-kpi"><small>Initial GPA shares</small><strong>' + num(z.owner.shares) + '</strong></div>'
+        + '<div class="fx-kpi acc"><small>Hypothetical ending GPA value</small><strong>' + fmt(z.owner.gpaNet) + '</strong></div></div>'
+        + '<div class="fx-bars" role="img" aria-label="Traditional ending net wealth and hypothetical ending GPA value on one scale from zero">' + rowsO.map(function (r) { return '<div class="fx-brow"><span class="fx-bn">' + r.name + '</span><span class="fx-trk"><span class="fx-fill ' + r.c + '" style="width:' + (r.v / top * 100).toFixed(2) + '%"></span></span><b class="fx-bv">' + fmt(r.v) + '</b></div>'; }).join('') + '</div>'
+        + '<div class="fx-assume" role="note"><p><b>Hypothetical illustration.</b> ' + esc(z.owner.assumption) + ' Valuation is not cash or guaranteed resale. Assumption set PRV-WEB-2.0, as of December 11, 2026.</p></div>';
+      det.innerHTML = ''; sheet(z, x, []); return;
+    }
+    var rows = mode === 'financing' ? z.rows.slice(0, 2).concat(z.rows.slice(5)) : z.rows.slice(0, 5);
+    if (!selName || !rows.some(function (r) { return r.name === selName; })) selName = rows[rows.length - 1].name;
+    res.innerHTML = '<h3>' + (mode === 'financing' ? 'Global Reserve and financing comparison' : 'Member comparison') + '</h3>' + hz
+      + '<div class="fx-kpis"><div class="fx-kpi"><small>Starting Home fee per month</small><strong>' + fmt2(z.initialFee) + '</strong></div><div class="fx-kpi"><small>Equal starting wealth</small><strong>' + fmt(z.startWealth) + '</strong></div><div class="fx-kpi acc"><small>Hypothetical ending GPA price</small><strong>' + fmt(z.priceEnd) + '</strong></div></div>'
+      + assumptions(x, z) + chart(rows, z);
+    det.innerHTML = '<details class="fx-det" open><summary>Detailed financial comparison</summary>' + ledger(rows) + '</details>'
+      + '<details class="fx-det" open><summary>Monthly detail</summary><div id="fx-monthly">' + monthly(rows) + '</div></details>';
+    sheet(z, x, rows);
+  }
+  function rowsNow() { return cur ? (mode === 'financing' ? cur.rows.slice(0, 2).concat(cur.rows.slice(5)) : cur.rows.slice(0, 5)) : []; }
+
+  form.addEventListener('input', calc);
+  form.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button,a'); if (!b) return;
+    var sig = null;
+    if (b.dataset.mode && b.closest('.fx-tabs')) { mode = b.dataset.mode; selName = null; monthSel = null; calc(); return; }
+    else if (b.dataset.g !== undefined && b.closest('.fx-scen')) { form.elements.gpaGrowth.value = b.dataset.g; calc(); return; }
+    else if (b.dataset.metric) { metric = b.dataset.metric; sig = '[data-metric="' + b.dataset.metric + '"]'; }
+    else if (b.dataset.pick) { selName = b.dataset.pick; monthSel = null; var c = b.closest('.fx-bars,.fx-ledger,.fx-pick'); sig = (c ? '.' + c.className.split(' ')[0] + ' ' : '') + '[data-pick="' + b.dataset.pick.replace(/"/g, '\\"') + '"]'; }
+    else return;
+    calc();
+    var el = sig && document.querySelector(sig); if (el) el.focus();
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'fx-msel') { monthSel = e.target.value; document.getElementById('fx-monthly').innerHTML = monthly(rowsNow()); var s = document.getElementById('fx-msel'); if (s) s.focus(); }
+    if (e.target.id === 'fx-psel') { periodSel = e.target.value; document.getElementById('fx-monthly').innerHTML = monthly(rowsNow()); var p = document.getElementById('fx-psel'); if (p) p.focus(); }
+  });
+  function hl(n, on) { document.querySelectorAll('[data-n-line="' + n + '"], [data-n-target="' + n + '"]').forEach(function (el) { el.classList.toggle('hl', on); }); }
+  document.addEventListener('mouseover', function (e) { var t = e.target.closest('[data-n-line],[data-n-target]'); if (t) hl(t.getAttribute('data-n-line') || t.getAttribute('data-n-target'), true); });
+  document.addEventListener('mouseout', function (e) { var t = e.target.closest('[data-n-line],[data-n-target]'); if (t) hl(t.getAttribute('data-n-line') || t.getAttribute('data-n-target'), false); });
+  calc();
+})();
+/* Financial Experience: thousands separators in dollar fields (US format). Display only; the calculator receives plain numbers. */
+(function () {
+  var form = document.getElementById('calc-form');
+  if (!form) return;
+  var els = [].slice.call(form.querySelectorAll('input[data-group]'));
+  function group(raw) {
+    var s = raw.replace(/[^0-9.]/g, ''), i = s.indexOf('.');
+    var ip = i < 0 ? s : s.slice(0, i), fp = i < 0 ? '' : '.' + s.slice(i + 1).replace(/\./g, '');
+    ip = ip.replace(/^0+(?=\d)/, '');
+    return ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + fp;
+  }
+  function reformat(el) {
+    var before = el.value, pos = el.selectionStart == null ? before.length : el.selectionStart;
+    var keep = before.slice(0, pos).replace(/[^0-9.]/g, '').length, out = group(before);
+    if (out === before) return;
+    el.value = out;
+    var n = 0, p = 0;
+    while (p < out.length && n < keep) { if (/[0-9.]/.test(out.charAt(p))) n++; p++; }
+    try { el.setSelectionRange(p, p); } catch (e) {}
+  }
+  form.addEventListener('input', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-group')) reformat(e.target); }, true);
+  els.forEach(function (el) { el.addEventListener('blur', function () { el.value = group(el.value); }); el.value = group(el.value); });
+})();
+
+/* Discover Privé: staged reveals (B&W photographs turn to colour, numerals fill, ring draws, closing heading lights up word by word) */
+(function () {
+  if (document.body.getAttribute('data-page') !== 'discover') return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var h = document.querySelector('.lit'), ws = [];
+  if (h) { var words = h.textContent.trim().split(/\s+/); h.innerHTML = words.map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' '); ws = q('.lit .w'); }
+  function lightUp() {
+    if (!h) return;
+    var r = h.getBoundingClientRect(), vh = window.innerHeight, p = (vh * .9 - r.top) / (vh * .55);
+    var n = calm ? ws.length : Math.max(0, Math.min(ws.length, Math.ceil(p * ws.length)));
+    ws.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+  }
+  if (calm || !('IntersectionObserver' in window)) {
+    q('.bw').forEach(function (e) { e.classList.add('color'); }); q('.steps3 li, .cyc-r').forEach(function (e) { e.classList.add('in'); }); ws.forEach(function (w) { w.classList.add('on'); });
+  } else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add(en.target.classList.contains('bw') ? 'color' : 'in'); io.unobserve(en.target); } }); }, { threshold: .3 });
+    q('.bw, .steps3 li, .cyc-r').forEach(function (e) { io.observe(e); });
+    window.addEventListener('scroll', lightUp, { passive: true }); window.addEventListener('resize', lightUp); lightUp();
+  }
+  function hl(n, on) { q('[data-n-line="' + n + '"], [data-n-target="' + n + '"]').forEach(function (e) { e.classList.toggle('hl', on); }); }
+  document.addEventListener('mouseover', function (e) { var t = e.target.closest('[data-n-line],[data-n-target]'); if (t) hl(t.getAttribute('data-n-line') || t.getAttribute('data-n-target'), true); });
+  document.addEventListener('mouseout', function (e) { var t = e.target.closest('[data-n-line],[data-n-target]'); if (t) hl(t.getAttribute('data-n-line') || t.getAttribute('data-n-target'), false); });
 })();

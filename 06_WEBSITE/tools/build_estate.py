@@ -30,6 +30,18 @@ SLOTS = {
     "em-07-band":  ("Wide view of a coastal residence at sunset.", "100vw"),
 }
 
+# Temporary stand-ins (04_ASSETS/placeholders/, never modified). Used ONLY while the slot has no master file in
+# 04_ASSETS/masters/estate-management/; once the real file appears, re-running the build picks it up automatically.
+PLACEHOLDERS_DIR = ROOT / "04_ASSETS" / "placeholders"
+PH_IMG = SITE / "assets" / "img" / "placeholders"
+PH_ALT = "Temporary placeholder image"
+PLACEHOLDER_FOR = {
+    "em-02-gia":   "home-01-mobile.jpg",       # portrait 3:5  <- 941x1672 (0.56)
+    "em-04-scene": "consultation-01.png",      # 16:9          <- 3344x1882 (1.78)
+    "em-05-team":  "gia-return.png",           # 16:9          <- 3348x1880 (1.78)
+    "em-07-band":  "members-04b-owns.png",     # wide 5:1      <- 2172x724 (3.0)
+}
+
 MARK_CSS = "/* ===== Estate Management"
 MARK_JS = "/* Film sections"
 
@@ -75,11 +87,32 @@ def make_responsive(name):
     return widths, w0, h0
 
 
+def make_placeholder(slot):
+    """Optimized derivative (WebP + JPG, max 2400 px) of the temporary image for a slot without a master."""
+    fn = PLACEHOLDER_FOR.get(slot)
+    src = PLACEHOLDERS_DIR / fn if fn else None
+    if not src or not src.exists():
+        return None
+    PH_IMG.mkdir(parents=True, exist_ok=True)
+    stem = src.stem
+    im = Image.open(src).convert("RGB")
+    if im.width > 2400:
+        im = im.resize((2400, round(im.height * 2400 / im.width)), Image.LANCZOS)
+    w0, h0 = im.size
+    widths = sorted({w for w in WIDTHS if w < w0} | {w0})
+    for w in widths:
+        r = im if w == w0 else im.resize((w, round(h0 * w / w0)), Image.LANCZOS)
+        r.save(PH_IMG / f"{stem}-{w}.webp", "WEBP", quality=80, method=6)
+        r.save(PH_IMG / f"{stem}-{w}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+    return widths, w0, h0, stem
+
+
 def picture(name, info, alt, sizes):
-    widths, w0, h0 = info
-    ss = lambda ext: ", ".join(f"assets/img/estate-management/{name}-{w}.{ext} {w}w" for w in widths)
+    widths, w0, h0 = info[:3]
+    base = f"assets/img/placeholders/{info[3]}" if len(info) > 3 else f"assets/img/estate-management/{name}"
+    ss = lambda ext: ", ".join(f"{base}-{w}.{ext} {w}w" for w in widths)
     return (f'<picture><source type="image/webp" srcset="{ss("webp")}" sizes="{sizes}">'
-            f'<img src="assets/img/estate-management/{name}-{widths[-1]}.jpg" srcset="{ss("jpg")}" sizes="{sizes}" '
+            f'<img src="{base}-{widths[-1]}.jpg" srcset="{ss("jpg")}" sizes="{sizes}" '
             f'width="{w0}" height="{h0}" alt="{alt}" loading="lazy" decoding="async"></picture>')
 
 
@@ -105,8 +138,14 @@ def main():
     found, missing = [], []
 
     infos = {n: make_responsive(n) for n in SLOTS}
-    for n, i in infos.items():
-        (found if i else missing).append(n)
+    temp = {}
+    for n, i in list(infos.items()):
+        if not i:
+            i = make_placeholder(n)
+            if i:
+                infos[n] = i
+                temp[n] = PLACEHOLDER_FOR[n]
+        (found if i and n not in temp else missing).append(n)
 
     mp4, poster_src = MASTERS / "em-01-hero-loop.mp4", MASTERS / "em-01-hero-poster.jpg"
     has_video = mp4.exists()
@@ -143,10 +182,12 @@ def main():
         if not info:
             return ""
         alt, sizes = SLOTS[name]
+        if name in temp:
+            alt = PH_ALT
         return picture(name, info, alt, sizes)
     html = re.sub(r'<img src="\.\./\.\./04_ASSETS/masters/estate-management/([a-z0-9-]+)\.(?:jpg|jpeg|png)" alt="" loading="lazy" onerror="this\.remove\(\)">', repl, html)
     for name, (alt, _) in SLOTS.items():
-        if alt and infos.get(name):
+        if (alt or name in temp) and infos.get(name):
             html = html.replace(f'data-media="{name}" aria-hidden="true"', f'data-media="{name}"')
 
     html = html.replace('<meta name="robots"', '<link rel="icon" href="data:,">\n<meta name="robots"', 1)
@@ -154,6 +195,7 @@ def main():
     (SITE / "estate-management.html").write_text(html, encoding="utf-8")
     print("found:", found)
     print("missing:", missing)
+    print("temporary placeholders:", temp)
 
 
 if __name__ == "__main__":

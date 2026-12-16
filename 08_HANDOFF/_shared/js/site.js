@@ -138,3 +138,26 @@
     window.addEventListener('scroll', paint, { passive: true }); window.addEventListener('resize', paint); paint();
   }
 })();
+
+
+/* Film sections (.film): expose scroll progress as --p, switch [data-at] steps, colour the black-and-white photographs, count up the giant figure */
+(function () {
+  var films = [].slice.call(document.querySelectorAll('.film'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function wide() { return window.innerWidth >= 1024 && !reduce; }
+  function upd() {
+    films.forEach(function (f) {
+      var steps = [].slice.call(f.querySelectorAll('[data-at]'));
+      if (!wide()) { steps.forEach(function (n) { n.classList.add('on'); }); f.style.removeProperty('--p'); return; }
+      var r = f.getBoundingClientRect(), tot = Math.max(1, r.height - window.innerHeight);
+      var p = Math.min(1, Math.max(0, -r.top / tot));
+      f.style.setProperty('--p', p.toFixed(4));
+      steps.forEach(function (n) { n.classList.toggle('on', p >= parseFloat(n.getAttribute('data-at'))); });
+    });
+  }
+  if (films.length) { window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd(); }
+  if ('IntersectionObserver' in window) {
+    var co = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('color'); co.unobserve(en.target); } }); }, { threshold: .35 });
+    document.querySelectorAll('.tone-bw').forEach(function (el) { co.observe(el); });
+  } else { document.querySelectorAll('.tone-bw').forEach(function (el) { el.classList.add('color'); }); }
+})();

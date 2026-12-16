@@ -255,7 +255,7 @@ for (const w of [1440, 390]) {
     const frames = sec === 'hero' ? [0, 6, 12, 18] : [null];
     for (const t of frames) {
       if (t !== null) { await P.ev(`(()=>{const v=document.querySelector('.hero-media video'); if(v){v.pause(); v.currentTime=${t};}})()`); await sleep(900); }
-      const bb = await P.ev(`(() => { const out=[]; document.querySelectorAll('${sel} h1,${sel} h2,${sel} p,${sel} .btn').forEach(e=>{const r=e.getBoundingClientRect(); out.push({x:Math.max(0,r.left),y:Math.max(0,r.top),w:Math.min(r.width,innerWidth),h:r.height,fs:parseFloat(getComputedStyle(e).fontSize)})}); return out; })()`);
+      const bb = await P.ev(`(() => { const out=[]; document.querySelectorAll('${sel} h1,${sel} h2,${sel} p,${sel} .btn').forEach(e=>{const r=e.getBoundingClientRect(); out.push({x:Math.max(0,r.left),y:Math.max(0,r.top),w:Math.min(r.width,innerWidth),h:r.height,fs:parseFloat(getComputedStyle(e).fontSize),tag:e.tagName})}); return out; })()`);
       const f = path.join(bgDir, `${sec}-${w}-${t ?? 0}.png`);
       await P.shot(f);
       boxes.push({ file: f, boxes: bb, sec, w, t });
@@ -273,6 +273,7 @@ def lin(v):
     return v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
 def lum(c): return .2126*lin(c[0]) + .7152*lin(c[1]) + .0722*lin(c[2])
 worst = 99; wd = ''
+res = {}
 for b in boxes:
     im = Image.open(b['file']).convert('RGB')
     for bx in b['boxes']:
@@ -281,14 +282,19 @@ for b in boxes:
         ls = sorted(lum(p) for p in crop.getdata())
         l = ls[int(len(ls) * .98)]  # brightest 2% of pixels behind the text
         r = (lum(CREAM) + .05) / (l + .05)
-        if r < worst: worst = r; wd = f"{b['sec']}@{b['w']}px t={b['t']} fs={bx['fs']}"
+        big = bx['tag'] in ('H1', 'H2')
+        need = 3 if big else 4.5
+        k = f"{b['sec']}@{b['w']} {'heading(>=3)' if big else 'text/btn(>=4.5)'}"
+        if k not in res or r < res[k][0]: res[k] = (r, b['t'], need)
+        if r / need < worst: worst = r / need; wd = f"{b['sec']}@{b['w']}px t={b['t']} {bx['tag']} fs={bx['fs']} ratio={r:.2f} need={need}"
+for k, (r, t, need) in sorted(res.items()): print(f"{k}: {r:.2f} (t={t}) {'ok' if r >= need else 'FAIL'}")
 print(round(worst, 2), wd)
 `;
 fs.writeFileSync(path.join(TMP, 'bgcontrast.py'), py);
 const { execFileSync } = await import('node:child_process');
 let bgRes = ''; try { bgRes = execFileSync('python', ['-I', path.join(TMP, 'bgcontrast.py'), path.join(bgDir, 'boxes.json')]).toString().trim(); } catch (e) { bgRes = 'ERR ' + e.message; }
-const worst = parseFloat(bgRes);
-add('7b Контраст текста на видео/фото (HOME-01, HOME-12)', isNaN(worst) ? 'NOT RUN' : worst >= 4.5 ? 'PASS' : 'FAIL', `худший случай (самые светлые 2% пикселей под текстом vs #FFFAF3; 1440 и 390 px; кадры видео 0/6/12/18 с): ${bgRes}`);
+const bgLines = bgRes.split('\n'); const bgLast = bgLines.pop(); const worst = parseFloat(bgLast);
+add('7b Контраст текста на видео/фото (HOME-01, HOME-12)', isNaN(worst) ? 'NOT RUN' : worst >= 1 ? 'PASS' : 'FAIL', `заголовки ≥3:1, текст и кнопки ≥4.5:1; худший случай (самые светлые 2% пикселей под текстом vs #FFFAF3; 1440 и 390 px; кадры видео 0/6/12/18 с; первое число — запас = контраст ÷ порог): ${bgLast}. По группам (минимум): ${bgLines.join(' | ')}`);
 
 /* ---------- 9. reduced motion: poster only ---------- */
 await P.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });

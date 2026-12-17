@@ -101,7 +101,7 @@
 
 /* Header: transparent over the first dark screen, dark backing once it leaves it */
 (function () {
-  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .own-hero, .mem-hero, .wlt-hero, .dbk-hero, .coll-hero, .est-hero, .par-hero, .gui-hero, .acc-hero');
+  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .own-hero, .mem-hero, .wlt-hero, .dbk-hero, .coll-hero, .est-hero, .par-hero, .gui-hero, .acc-hero, .con-hero');
   if (!h) return;
   function upd() {
     var lim = hero ? hero.getBoundingClientRect().bottom - h.offsetHeight : 0;
@@ -417,7 +417,7 @@
 
 /* Discover Privé: staged reveals (B&W photographs turn to colour, numerals fill, ring draws, closing heading lights up word by word) */
 (function () {
-  if (['discover', 'home', 'owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide', 'access'].indexOf(document.body.getAttribute('data-page')) < 0) return;
+  if (['discover', 'home', 'owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide', 'access', 'consultation'].indexOf(document.body.getAttribute('data-page')) < 0) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var hs = q('.lit'), ws = [];
@@ -434,7 +434,7 @@
     q('.bw').forEach(function (e) { e.classList.add('color'); }); q('.steps3 li, .cyc-r, .rv').forEach(function (e) { e.classList.add('in'); }); ws.forEach(function (w) { w.classList.add('on'); });
   } else {
     /* Property Owners and Members: every staged reveal replays each time its block comes back into view (reset happens while the block is fully off screen). Other pages keep play-once. */
-    var replay = ['owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide', 'access'].indexOf(document.body.getAttribute('data-page')) > -1;
+    var replay = ['owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide', 'access', 'consultation'].indexOf(document.body.getAttribute('data-page')) > -1;
     var stateCls = function (e) { return e.classList.contains('bw') ? 'color' : 'in'; };
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add(stateCls(en.target)); if (!replay) io.unobserve(en.target); } }); }, { threshold: .3 });
     q('.bw, .steps3 li, .cyc-r, .rv').forEach(function (e) { io.observe(e); });
@@ -572,4 +572,33 @@
   new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) run(); else if (seen) reset(); seen = true; });
   }, { threshold: 0.35 }).observe(hero);
+})();
+
+/* Private Consultation: hero lights come on on every visit, interest prefill, local form preview (nothing is sent) */
+(function () {
+  var hero = document.querySelector('.con-hero'), form = document.getElementById('consultation-form'); if (!hero || !form) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !('IntersectionObserver' in window)) { hero.classList.add('on'); }
+  else {
+    var seen = false, t;
+    new IntersectionObserver(function (es) { es.forEach(function (e) {
+      clearTimeout(t);
+      if (e.isIntersecting) { t = setTimeout(function () { hero.classList.add('on'); }, seen ? 60 : 250); seen = true; } else { hero.classList.remove('on'); }
+    }); }, { threshold: 0.4 }).observe(hero);
+  }
+  var map = { owner: 'Property owner', member: 'Member', 'estate-management': 'Estate Management', estate: 'Estate Management', partner: 'Partner Network', finance: 'Financial review', wealth: 'Financial review' };
+  var m = /[?&]interest=([^&#]+)/.exec(location.search), want = m && map[decodeURIComponent(m[1])];
+  if (want) Array.prototype.forEach.call(form.querySelectorAll('input[name=interest]'), function (r) { if (r.value === want) r.checked = true; });
+  var status = document.getElementById('form-status');
+  function bad(el, on, wrap) { var w = wrap || el.closest('.cf'); w.classList.toggle('bad', on); var e = document.getElementById(el.getAttribute('aria-describedby')); if (e) e.hidden = !on; el.setAttribute('aria-invalid', on ? 'true' : 'false'); }
+  ['cf-name', 'cf-contact'].forEach(function (id) { var el = document.getElementById(id); el.addEventListener('input', function () { if (el.value.trim()) bad(el, false); }); });
+  form.querySelector('input[name=consent]').addEventListener('change', function (e) { if (e.target.checked) bad(e.target, false, form.querySelector('.cf-consent')); });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var n = document.getElementById('cf-name'), c = document.getElementById('cf-contact'), k = form.querySelector('input[name=consent]'), first = null;
+    [n, c].forEach(function (el) { var b = !el.value.trim(); bad(el, b); if (b && !first) first = el; });
+    var kb = !k.checked; bad(k, kb, form.querySelector('.cf-consent')); if (kb && !first) first = k;
+    if (first) { first.focus(); return; }
+    status.classList.remove('flash'); void status.offsetWidth; status.classList.add('flash');
+  });
 })();

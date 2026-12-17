@@ -1,0 +1,39 @@
+# Private Consultation QA
+
+- PASS — Content: 3 section IDs
+- PASS — Content: JSON sentences verbatim
+- PASS — Content: CTA text
+- PASS — No horizontal overflow @320 (delta 0)
+- PASS — No clipped text @320
+- PASS — No horizontal overflow @390 (delta 0)
+- PASS — No clipped text @390
+- PASS — No horizontal overflow @768 (delta 0)
+- PASS — No clipped text @768
+- PASS — No horizontal overflow @1024 (delta 0)
+- PASS — No clipped text @1024
+- PASS — No horizontal overflow @1440 (delta 0)
+- PASS — No clipped text @1440
+- PASS — No horizontal overflow @1920 (delta 0)
+- PASS — No clipped text @1920
+- PASS — Fonts only Georgia/Arial (Arial,Georgia)
+- PASS — Hero starts dim, then lights on (5s) (brightness(0.426606) saturate(0.630069) -> none)
+- PASS — Hero replays on re-entry (off=true refilter=none)
+- PASS — Prefill ?interest=owner (Property owner)
+- PASS — Prefill ?interest=member (Member)
+- PASS — Prefill ?interest=estate-management (Estate Management)
+- PASS — Prefill ?interest=partner (Partner Network)
+- PASS — Prefill ?interest=finance (Financial review)
+- PASS — Prefill ?interest=wealth (Financial review)
+- PASS — Prefill ?interest=access
+- PASS — Empty submit focuses first field (name) (cf-name)
+- PASS — Errors visible + aria-describedby
+- PASS — Next error focus -> contact (cf-contact)
+- PASS — Next error focus -> consent (consent)
+- PASS — Space toggles consent
+- PASS — Valid preview: status flashes, no receipt, no navigation
+- PASS — Radios arrow-key group (fieldset+legend, 5 radios)
+- PASS — Labels linked (for/id)
+- PASS — Console/network errors
+- PASS — Reduced motion: plain photo (none)
+
+- NOT RUN: contrast tool, Safari/Firefox, screen reader, real devices, Lighthouse.

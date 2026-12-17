@@ -1,4 +1,4 @@
-﻿# Glonari Privé V2 — PROJECT_STATUS
+# Glonari Privé V2 — PROJECT_STATUS
 
 Обновлено: 15 декабря 2026 (17:45) · Чат 00 — Project Analysis
 
@@ -188,3 +188,11 @@
 **Проверки:** Content Audit PASS (3 секции ID, ACCESS-02 из двух блоков, порядок предложений верен); 6 ширин без переполнения PASS; шрифты только Georgia/Arial PASS; видео: автозапуск, без цикла, сброс при уходе, повтор при возврате, держит последний кадр PASS; replay reveals PASS; reduced-motion PASS; консоль/сеть 0 ошибок PASS; формы входа нет PASS. NOT RUN: контраст на кадрах видео, Safari/Firefox, скринридер, Lighthouse.
 **Открыто:** `consultation.html` ещё не собрана (обе кнопки ведут на `consultation.html?interest=access`); alt у фото пустые (декоративные) — утвердить; светлое ACCESS-03 вместо «dark closing» из брифа — по предложению заказчика, ждёт согласования (D-запись не добавлена).
 **Следующий шаг пользователя:** посмотреть site/access.html, затем commit через GitHub Desktop.
+
+---
+
+## Страница Private Consultation — сборка (18.12.2026, ветка main, коммитов нет)
+**Версия:** consultation-site-0.1 (из прототипа 08_HANDOFF/consultation). Файлы: `06_WEBSITE/site/consultation.html` (новый); `css/site.css` (добавлен только блок `con-*`); `js/site.js` (`consultation` в списках staged reveals/replay, `.con-hero` в селекторе прозрачной шапки, блок «Private Consultation» в конце); `assets/img/consultation/con-02-door.jpg` (новый; `con-01-hero.jpg` уже лежал утверждённый и не заменялся). Мастера уже в `04_ASSETS/masters/consultation/`. QA: `06_WEBSITE/tools/qa_consultation.mjs`, отчёт `07_QA/consultation-qa.md`, скриншоты `07_QA/screenshots/consultation/`.
+**Проверки (Node + Edge CDP):** 3 секции и предложения page-content.json дословно — PASS; 6 ширин (320–1920) без переполнения — PASS; шрифты Georgia/Arial — PASS; «зажигание» фона за 5 с и повтор при возврате — PASS; reduced-motion — PASS; предвыбор `?interest=` (owner, member, estate-management, partner, finance, wealth; `access` игнорируется) — PASS; форма с клавиатуры, фокус на первом пустом поле, aria-describedby, fieldset/legend — PASS; ничего не отправляется, квитанции нет — PASS; консоль/сеть без ошибок — PASS. NOT RUN: контраст инструментом, Safari/Firefox, скринридер, Lighthouse.
+**Открыто:** файла `CONSULTATION_ЗАДАНИЕ.md` в `08_HANDOFF/consultation/` нет (прочитан только CLAUDE_CODE_PROMPT.md) — таблица фото/видео не сверялась; подписи полей и сообщение «Required» — по прототипу; реальная отправка формы — этап Integrations.
+**Следующий шаг пользователя:** посмотреть site/consultation.html (и `?interest=member`), затем commit через GitHub Desktop.

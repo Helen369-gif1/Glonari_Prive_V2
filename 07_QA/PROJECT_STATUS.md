@@ -165,3 +165,11 @@
 - NOT RUN: ручной просмотр скриншотов на реальных устройствах, проверка контраста инструментом.
 - Не выполнялось: commit/push, изменение видимости. 08_HANDOFF не менялась.
 - Следующий шаг: утверждение пользователем страницы /gia.
+## Partner Network (/partner) — 2026-12-17
+- Создано: 06_WEBSITE/site/partner.html (из прототипа 08_HANDOFF/partner, первый экран с SVG-картой и CSS-анимацией оставлен как есть); блок par-* в css/site.css; правки js/site.js (partner в staged reveals/replay, .par-hero в прозрачной шапке).
+- Фото par-*.jpg → assets/img/partner/; PNG-мастера уже лежали в 04_ASSETS/masters/partner/.
+- Проверки (Playwright, Chromium): Content Audit 6 секций (PARTNER-01…06, тексты сверены с page-content.json) — PASS; ширины 320/375/768/1024/1440/1920 без переполнения — PASS; шрифты только Georgia/Arial — PASS; консоль без ошибок — PASS; replay — секции проявляются при скролле. NOT RUN: контраст-аудит, ручная сверка с референсами.
+- Файл PARTNER_ЗАДАНИЕ.md в 08_HANDOFF/partner отсутствует — выполнено по CLAUDE_CODE_PROMPT.md.
+- Открыто: consultation.html не существует (CTA → consultation.html?interest=partner).
+- Ничего не закоммичено. Следующий шаг: визуальная проверка /partner, затем commit в GitHub Desktop.
+- Partner (обновление): 4 фото в assets/img/partner/ пересобраны из новых PNG-мастеров 04_ASSETS/masters/partner/ (JPG q82, 1400/1400/2000/2400 px). Ничего не закоммичено.

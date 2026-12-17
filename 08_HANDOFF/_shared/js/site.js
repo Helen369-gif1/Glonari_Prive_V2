@@ -92,7 +92,7 @@
 
 /* Header: transparent over the first dark screen, dark backing once it leaves it */
 (function () {
-  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .dis-hero');
+  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .dis-hero, .own-hero');
   if (!h) return;
   function upd() {
     var lim = hero ? hero.getBoundingClientRect().bottom - h.offsetHeight : 0;
@@ -360,7 +360,7 @@
 
 /* Discover Privé: staged reveals (B&W photographs turn to colour, numerals fill, ring draws, closing heading lights up word by word) */
 (function () {
-  if (['discover', 'home'].indexOf(document.body.getAttribute('data-page')) < 0) return;
+  if (['discover', 'home', 'owner'].indexOf(document.body.getAttribute('data-page')) < 0) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var hs = q('.lit'), ws = [];
@@ -374,10 +374,17 @@
     });
   }
   if (calm || !('IntersectionObserver' in window)) {
-    q('.bw').forEach(function (e) { e.classList.add('color'); }); q('.steps3 li, .cyc-r').forEach(function (e) { e.classList.add('in'); }); ws.forEach(function (w) { w.classList.add('on'); });
+    q('.bw').forEach(function (e) { e.classList.add('color'); }); q('.steps3 li, .cyc-r, .rv').forEach(function (e) { e.classList.add('in'); }); ws.forEach(function (w) { w.classList.add('on'); });
   } else {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add(en.target.classList.contains('bw') ? 'color' : 'in'); io.unobserve(en.target); } }); }, { threshold: .3 });
-    q('.bw, .steps3 li, .cyc-r').forEach(function (e) { io.observe(e); });
+    /* Property Owners only: every staged reveal replays each time its block comes back into view (reset happens while the block is fully off screen). Other pages keep play-once. */
+    var replay = document.body.getAttribute('data-page') === 'owner';
+    var stateCls = function (e) { return e.classList.contains('bw') ? 'color' : 'in'; };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add(stateCls(en.target)); if (!replay) io.unobserve(en.target); } }); }, { threshold: .3 });
+    q('.bw, .steps3 li, .cyc-r, .rv').forEach(function (e) { io.observe(e); });
+    if (replay) {
+      var out = new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting) en.target.classList.remove(stateCls(en.target)); }); }, { threshold: 0 });
+      q('.bw, .cyc-r, .rv').forEach(function (e) { out.observe(e); });
+    }
     if (hs.length) { window.addEventListener('scroll', lightUp, { passive: true }); window.addEventListener('resize', lightUp); lightUp(); }
   }
   function hl(n, on) { q('[data-n-line="' + n + '"], [data-n-target="' + n + '"]').forEach(function (e) { e.classList.toggle('hl', on); }); }

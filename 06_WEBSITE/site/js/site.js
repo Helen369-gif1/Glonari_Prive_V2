@@ -27,6 +27,15 @@
     launch.addEventListener('click', function () { setOpen(panel.hidden); });
     $('.gia-close', panel).addEventListener('click', function () { setOpen(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+    /* Members: buttons in the page copy open Gia with the chosen question (opens on request only) */
+    document.querySelectorAll('[data-gia-ask]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        setOpen(true);
+        var me = document.createElement('p'); me.className = 'gia-msg me'; me.textContent = b.textContent;
+        var re = document.createElement('p'); re.className = 'gia-msg'; re.textContent = panel.getAttribute('data-status');
+        chat.append(me, re);
+      });
+    });
     panel.querySelectorAll('[data-q]').forEach(function (b) {
       b.addEventListener('click', function () {
         var me = document.createElement('p'); me.className = 'gia-msg me'; me.textContent = b.textContent;
@@ -92,7 +101,7 @@
 
 /* Header: transparent over the first dark screen, dark backing once it leaves it */
 (function () {
-  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .own-hero');
+  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .own-hero, .mem-hero');
   if (!h) return;
   function upd() {
     var lim = hero ? hero.getBoundingClientRect().bottom - h.offsetHeight : 0;
@@ -394,7 +403,7 @@
 
 /* Discover Privé: staged reveals (B&W photographs turn to colour, numerals fill, ring draws, closing heading lights up word by word) */
 (function () {
-  if (['discover', 'home', 'owner'].indexOf(document.body.getAttribute('data-page')) < 0) return;
+  if (['discover', 'home', 'owner', 'member'].indexOf(document.body.getAttribute('data-page')) < 0) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var hs = q('.lit'), ws = [];
@@ -410,8 +419,8 @@
   if (calm || !('IntersectionObserver' in window)) {
     q('.bw').forEach(function (e) { e.classList.add('color'); }); q('.steps3 li, .cyc-r, .rv').forEach(function (e) { e.classList.add('in'); }); ws.forEach(function (w) { w.classList.add('on'); });
   } else {
-    /* Property Owners only: every staged reveal replays each time its block comes back into view (reset happens while the block is fully off screen). Other pages keep play-once. */
-    var replay = document.body.getAttribute('data-page') === 'owner';
+    /* Property Owners and Members: every staged reveal replays each time its block comes back into view (reset happens while the block is fully off screen). Other pages keep play-once. */
+    var replay = ['owner', 'member'].indexOf(document.body.getAttribute('data-page')) > -1;
     var stateCls = function (e) { return e.classList.contains('bw') ? 'color' : 'in'; };
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add(stateCls(en.target)); if (!replay) io.unobserve(en.target); } }); }, { threshold: .3 });
     q('.bw, .steps3 li, .cyc-r, .rv').forEach(function (e) { io.observe(e); });

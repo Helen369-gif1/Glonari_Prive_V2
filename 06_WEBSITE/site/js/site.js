@@ -160,6 +160,20 @@
   }
 })();
 
+/* Hero video [data-play-once]: no loop; plays once each time it enters the viewport, rewinds when it leaves */
+(function () {
+  var v = document.querySelector('video[data-play-once]');
+  if (!v) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.preload = 'none'; return; }
+  if (!('IntersectionObserver' in window)) { v.play().catch(function () {}); return; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (en.isIntersecting) { v.currentTime = 0; v.play().catch(function () {}); }
+      else { v.pause(); v.currentTime = 0; }
+    });
+  }, { threshold: 0.5 }).observe(v);
+})();
+
 /* Film sections (.film): expose scroll progress as --p, switch [data-at] steps, colour the black-and-white photographs, count up the giant figure */
 (function () {
   var films = [].slice.call(document.querySelectorAll('.film'));

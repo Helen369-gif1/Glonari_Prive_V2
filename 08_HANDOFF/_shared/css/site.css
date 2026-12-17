@@ -1371,3 +1371,55 @@ thead .fx-c0 { background: var(--ivory); }
 @media (min-width: 1024px) { .dbk-gia-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(48px, 7vw, 112px); } .dbk-gia-ph { order: 0; margin-left: auto; width: 100%; } }
 .dbk-gia-copy h2 { max-width: 700px; }
 @media (max-width: 767px) { .dbk-hero .eyebrow::before, .dbk-hero .eyebrow::after { display: none; } .dbk-hero .eyebrow { line-height: 1.5; } }
+
+/* ============ The Private Estates Collection (coll-*) ============ */
+.coll-big, .copy p.coll-big { font: 400 clamp(22px, 2.1vw, 28px)/1.35 var(--font-heading); max-width: 720px; }
+.coll-warn { font: italic 400 20px/1.45 var(--font-heading); }
+/* 01 slideshow hero (reuses .sl-bgs/.sl-bg/.sl-ctl from the Digital Banker block) */
+.coll-hero { position: relative; min-height: clamp(680px, 100svh, 940px); display: flex; align-items: center; overflow: hidden; padding: calc(var(--header-h) + 24px) 0 120px; background: #0a1017; }
+.coll-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(10,16,23,.92) 0%, rgba(10,16,23,.78) 34%, rgba(10,16,23,.35) 62%, rgba(10,16,23,0) 100%), linear-gradient(0deg, rgba(10,16,23,.55) 0%, rgba(10,16,23,0) 30%); }
+.coll-hero-in { position: relative; z-index: 2; }
+.coll-hero-copy { max-width: 620px; }
+.coll-hero .eyebrow { display: flex; align-items: center; gap: 14px; margin: 0 0 26px; font: 700 13px/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--rose-light); }
+.coll-hero .eyebrow::before { content: ""; width: 40px; height: 1px; background: var(--rose-light); }
+.coll-hero h1 { font-size: clamp(44px, 5.8vw, 88px); line-height: 1.03; margin: 0 0 30px; text-shadow: 0 2px 28px rgba(0,0,0,.4); }
+.coll-lead { font: 400 clamp(21px, 1.9vw, 26px)/1.4 var(--font-heading); margin: 0 0 18px; max-width: 540px; color: var(--cream); text-shadow: 0 1px 16px rgba(0,0,0,.45); }
+.coll-lead2 { margin: 0; padding-top: 18px; border-top: 1px solid rgba(255,250,243,.4); max-width: 540px; font: italic 400 19px/1.5 var(--font-heading); color: var(--cream); }
+.coll-hero .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
+.coll-cap { position: absolute; z-index: 3; right: var(--gut, 5%); bottom: 22px; font-size: 12px; color: var(--cream); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+@media (max-width: 999px) { .coll-hero { display: block; min-height: 0; padding-bottom: 120px; } .coll-hero::after { background: linear-gradient(180deg, rgba(10,16,23,.78) 0%, rgba(10,16,23,.7) 60%, rgba(10,16,23,.85) 100%); } .coll-cap { display: none; } }
+/* 02 gallery */
+.coll-gal-head { display: grid; grid-template-columns: 1fr; gap: 24px 64px; margin-bottom: clamp(48px, 6vw, 80px); align-items: end; }
+@media (min-width: 900px) { .coll-gal-head { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+.coll-gal-head h2 { margin: 0; } .coll-gal-head .coll-big { margin: 0; font-size: clamp(20px, 1.7vw, 24px); }
+.coll-grid { display: grid; grid-template-columns: 1fr; gap: 56px; }
+.coll-k { margin: 0; } .coll-k .kp { position: relative; }
+.coll-k .kp .ph { position: relative; z-index: 1; width: 100%; } .coll-k .kp img { transition: transform 900ms ease; } .coll-k:hover .kp img { transform: scale(1.03); }
+.coll-k .kp::before { content: ""; position: absolute; z-index: 0; inset: 14px -14px -14px 14px; border: 1px solid var(--line); background: var(--ivory); }
+.coll-k figcaption { margin-top: 30px; display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-items: baseline; }
+.coll-k .kn { font: 400 40px/1 var(--font-body); letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 1.2px var(--rose); grid-row: 1 / span 2; }
+.coll-k .kt { font: 400 clamp(24px, 2.2vw, 30px)/1.15 var(--font-heading); } .coll-k small { font-size: 13px; color: var(--muted); }
+.coll-k.k1 .ph, .coll-k.k4 .ph { aspect-ratio: 7 / 5; } .coll-k.k4 .ph { aspect-ratio: 8 / 5; } .coll-k.k2 .ph { aspect-ratio: 4 / 5; } .coll-k.k3 .ph { aspect-ratio: 3 / 4; }
+.coll-k .ph img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .coll-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 clamp(32px, 4vw, 64px); }
+  .coll-k.k1 { grid-column: 1 / 8; } .coll-k.k2 { grid-column: 8 / 13; margin-top: 96px; }
+  .coll-k.k3 { grid-column: 1 / 5; margin-top: -90px; } .coll-k.k4 { grid-column: 5 / 13; margin-top: 168px; }
+}
+@media (max-width: 899px) { .coll-k.k2 { width: 82%; margin-left: auto; } .coll-k.k3 { width: 70%; } }
+.coll-gal-foot { display: grid; grid-template-columns: 1fr; gap: 20px 64px; margin-top: clamp(72px, 8vw, 112px); padding-top: 24px; border-top: 2px solid var(--ink); }
+@media (min-width: 900px) { .coll-gal-foot { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.coll-gal-foot p { margin: 0; } .coll-gal-foot .coll-warn { font-size: 24px; }
+/* 03 */
+.coll-split h2 { max-width: 880px; margin-bottom: 48px; font-size: clamp(36px, 4.6vw, 64px); }
+.coll-cols { display: grid; grid-template-columns: 1fr; gap: 28px 80px; border-top: 2px solid var(--ink); padding-top: 32px; }
+@media (min-width: 900px) { .coll-cols { grid-template-columns: 1fr 1fr; } .coll-cols > div { border-left: 1px solid var(--line); padding-left: 64px; } }
+.coll-cols .coll-big { margin: 0; } .coll-cols p { margin-bottom: 18px; } .coll-cols .coll-warn { margin-top: 24px; } .coll-cols .actions { margin-top: 28px; }
+/* 04 closing */
+.coll-close { position: relative; padding-block: clamp(96px, 16vh, 180px); overflow: hidden; }
+.coll-close-photo { position: absolute; inset: 0; } .coll-close-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.coll-close::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(10,16,23,.92), rgba(10,16,23,.7) 60%, rgba(10,16,23,.5)); }
+.coll-close .container { position: relative; z-index: 2; }
+.coll-close h2 { margin: 0; font-size: clamp(44px, 7vw, 104px); line-height: 1.04; max-width: 1000px; }
+.coll-close .close-b { margin-top: 36px; max-width: 640px; } .coll-close .close-b p { font-size: 19px; color: var(--cream); }
+@media (max-width: 767px) { .coll-close::before { background: rgba(10,16,23,.8); } }

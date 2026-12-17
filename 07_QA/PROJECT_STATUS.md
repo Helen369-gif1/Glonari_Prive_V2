@@ -137,3 +137,12 @@
 - Открыто: см. D-020. Следующий шаг: пользователь просматривает страницу и решает пп. 1–3 из D-020.
 - 17.12.2026 (позже): D-021 — подписи и цифры Digital Banker оставлены как есть, фото временные. Открыто только: несобранные страницы collection/guide/partner/access/gia/consultation.
 - 17.12.2026: слайдшоу Digital Banker — автолистание каждые 5 с (было 7); работает и при prefers-reduced-motion (смена без анимации, кнопка паузы доступна); фокус мышью больше не останавливает показ, только клавиатурный фокус. Изменён `js/site.js`. Отклонение от исходного задания (там при reduced-motion автолистания не было) — по запросу пользователя.
+
+
+## Страница The Private Estates Collection — сборка (17.12.2026, ветка main, коммитов нет)
+- Создано: `06_WEBSITE/site/collection.html` (из прототипа 08_HANDOFF/collection, пути переписаны: css/, js/, assets/, assets/img/collection/, home.html → index.html).
+- Изменено: `css/site.css` (добавлен блок `coll-*`), `js/site.js` (`.coll-hero` в прозрачной шапке, staged reveals, replay, слайд-шоу `.dbk-hero, .coll-hero`).
+- Фото: 9 файлов `col-*.jpg` → `assets/img/collection/` и `04_ASSETS/masters/collection/`.
+- CTA «Introduce a Home» → `consultation.html?interest=collection` (страницы consultation.html, gia.html, guide.html и др. пока нет).
+- Проверки: Content Audit 4 секции — PASS (заголовки, абзацы, CTA дословно; абзацы в JSON склеены, в HTML разделены); шрифты только Georgia/Arial — PASS; переполнение по ширине на 496/742/998/1414/1894 px — PASS (Edge headless не уменьшает окно ниже ~500 px, 360/390 — NOT RUN); битые изображения 0 — PASS; replay анимаций и консоль — NOT RUN (нет интерактивного браузера), логика идентична Digital Banker.
+- Следующий шаг: пользователю открыть страницу в браузере, проверить слайд-шоу, replay и мобильные ширины; затем утверждение.

@@ -101,7 +101,7 @@
 
 /* Header: transparent over the first dark screen, dark backing once it leaves it */
 (function () {
-  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .own-hero, .mem-hero, .wlt-hero, .dbk-hero');
+  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .own-hero, .mem-hero, .wlt-hero, .dbk-hero, .coll-hero');
   if (!h) return;
   function upd() {
     var lim = hero ? hero.getBoundingClientRect().bottom - h.offsetHeight : 0;
@@ -417,7 +417,7 @@
 
 /* Discover Privé: staged reveals (B&W photographs turn to colour, numerals fill, ring draws, closing heading lights up word by word) */
 (function () {
-  if (['discover', 'home', 'owner', 'member', 'wealth', 'digital-banker'].indexOf(document.body.getAttribute('data-page')) < 0) return;
+  if (['discover', 'home', 'owner', 'member', 'wealth', 'digital-banker', 'collection'].indexOf(document.body.getAttribute('data-page')) < 0) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var hs = q('.lit'), ws = [];
@@ -434,7 +434,7 @@
     q('.bw').forEach(function (e) { e.classList.add('color'); }); q('.steps3 li, .cyc-r, .rv').forEach(function (e) { e.classList.add('in'); }); ws.forEach(function (w) { w.classList.add('on'); });
   } else {
     /* Property Owners and Members: every staged reveal replays each time its block comes back into view (reset happens while the block is fully off screen). Other pages keep play-once. */
-    var replay = ['owner', 'member', 'wealth', 'digital-banker'].indexOf(document.body.getAttribute('data-page')) > -1;
+    var replay = ['owner', 'member', 'wealth', 'digital-banker', 'collection'].indexOf(document.body.getAttribute('data-page')) > -1;
     var stateCls = function (e) { return e.classList.contains('bw') ? 'color' : 'in'; };
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add(stateCls(en.target)); if (!replay) io.unobserve(en.target); } }); }, { threshold: .3 });
     q('.bw, .steps3 li, .cyc-r, .rv').forEach(function (e) { io.observe(e); });
@@ -452,9 +452,9 @@
 
 /* Slideshow (Digital Banker first screen): auto-advance, pause, previous/next, dots */
 (function () {
-  var root = document.querySelector('.dbk-hero'); if (!root) return;
+  var root = document.querySelector('.dbk-hero, .coll-hero'); if (!root) return;
   var bgs = root.querySelectorAll('.sl-bg'), ts = root.querySelectorAll('.sl-t'), ws = root.querySelectorAll('.sl-w'), dots = root.querySelectorAll('.sl-dots i');
-  var n = ts.length, i = 0, timer = null, paused = false, userPaused = false;
+  var n = bgs.length, i = 0, timer = null, paused = false, userPaused = false;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(k) { i = (k + n) % n; [bgs, ts, ws, dots].forEach(function (L) { Array.prototype.forEach.call(L, function (e, x) { e.classList.toggle('on', x === i); }); }); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }

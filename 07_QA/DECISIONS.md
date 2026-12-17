@@ -50,3 +50,18 @@ Light theme with two dark zones (DISCOVER-01, DISCOVER-06). Devices taken from t
 
 ## D-018 (2026-12-16) Approvals and Estate Management fee section
 Estate Management (v0.2 composition) and Financial Experience (v0.3) approved by the user. Estate Management section 06 (fee) reworked at the user's request: the 8.5% figure is now a modest Arial numeral (48–72 px) above the heading, the two paragraphs sit beside it on ruled lines, no oversized type, no images. Text unchanged (Content Audit 7 sections, 0 diffs). Estate Management is now v0.3.
+
+## D-019 (2026-12-17) Your Wealth: подписи и цифры карточки Global Reserve
+**Источник:** 08_HANDOFF/wealth/WEALTH_ЗАДАНИЕ.md §4, пп. 1–2. **ID:** WEALTH-02…06.
+**Решение:** подписи вне page-content.json («Structural illustration, not an offer», «Conceptual build-up, no values shown», «Illustrative cycle, not a guarantee of growth», подписи колонок NAV+, «Illustrative imagery») остаются. Цифры карточки Global Reserve утверждены: 80,000 долей, $100.00, $8,000,000, долг $0, чистый капитал $8.0M, дата «Dec 31, 2026 · illustrative date».
+**Согласование:** пользователь, 17.12.2026. Пп. 3 (замена фото) и 5 (digital-banker.html) остаются открытыми.
+
+## D-020 (2026-12-17) Digital Banker & Global Reserve: страница собрана, решения ожидают согласования
+**Источник:** 08_HANDOFF/digital-banker/DIGITAL-BANKER_ЗАДАНИЕ.md §4. **ID:** DIGITAL-BANKER-01…05.
+**Сделано:** `06_WEBSITE/site/digital-banker.html`; в общем `site.js` принят блок слайдшоу и `digital-banker` в staged reveals/replay, `.dbk-hero` в селекторе шапки; в `site.css` добавлен блок `dbk-*`.
+**Ожидают решения заказчика/пользователя:** (1) подписи вне page-content.json («Home experience», «Indicative valuation», «Illustrative example · not live data», «Illustrative imagery» и др.); (2) цифры карточек и графика (80,000 долей, $100.00, $8,000,000, долг $0, дата Dec 31, 2026 illustrative); (3) замена временных фото; (5) страницы collection/guide/partner/access/gia/consultation ещё не собраны.
+
+## D-021 (2026-12-17) Digital Banker: подписи, цифры, фото
+**Источник:** 08_HANDOFF/digital-banker/DIGITAL-BANKER_ЗАДАНИЕ.md §4, пп. 1–3. **ID:** DIGITAL-BANKER-01…05.
+**Решение:** подписи вне page-content.json и цифры карточек и графика (80,000 долей, $100.00, $8,000,000, долг $0, Dec 31, 2026 · illustrative date) оставлены как есть. Временные фото остаются до отдельного решения.
+**Согласование:** пользователь, 17.12.2026. Цифры заказчиком отдельно не утверждены; остаются иллюстративными. Закрывает пп. 1–3 из D-020; п. 5 (несобранные страницы) открыт.

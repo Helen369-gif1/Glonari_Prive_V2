@@ -123,3 +123,17 @@
 **Решения заказчика (не утверждены, не выдавать за утверждённые):** подписи схем и инструмента; числа карточки Global Reserve (80,000 акций, $100.00, $8,000,000, дата Dec 31, 2026); тёмная MEMBER-10; стрелки MEMBER-12 как оформление; разбиение фразы MEMBER-11; публикация цифр на /finance (P-05).
 **Не собраны страницы-цели ссылок:** consultation (CTA), digital-banker, collection, wealth, guide, partner, access, gia.
 **Следующий шаг пользователя:** открыть `site/member.html` (Live Server), ответить на пункты выше, при желании положить фото в masters и сказать «пересобери Members»; commit через GitHub Desktop.
+
+## Страница Your Wealth — сборка (17.12.2026, ветка main, коммитов нет)
+**Файлы:** `06_WEBSITE/site/wealth.html` (новый, из 08_HANDOFF/wealth v0.1); `css/site.css` (добавлен только блок `wlt-*`); `js/site.js` (3 правки: `wealth` в staged reveals и replay, `.wlt-hero` в селекторе шапки); фото `assets/img/wealth/wlt-*.jpg`; мастера `04_ASSETS/masters/wealth/` (пока временные кадры).
+**Проверки (Chromium/Playwright):** Content Audit PASS (все видимые тексты `wealth` из page-content.json на месте дословно; служебные поля JSON не выводятся; WEALTH-02 body разбит на три блока); переполнение по ширине 320/375/768/1024/1440/1920 PASS; шрифты только Georgia/Arial PASS; консоль без ошибок PASS. Replay анимаций, клавиатура, контраст, reduced-motion: NOT RUN (вручную).
+**Открытые решения:** замена временных фото; страница digital-banker.html не собрана. Подписи и цифры Global Reserve утверждены (D-019).
+**Следующий шаг пользователя:** открыть `site/wealth.html` (Live Server), ответить на пункты выше.
+
+## Обновление 17.12.2026 — Digital Banker (`/digital-banker`)
+- Ветка: main, ничего не закоммичено. Собрана `06_WEBSITE/site/digital-banker.html`; фото в `06_WEBSITE/site/assets/img/digital-banker/`, мастера в `04_ASSETS/masters/digital-banker/`.
+- Изменены: `css/site.css` (блок dbk-*), `js/site.js` (слайдшоу, replay, шапка). CTA → `member.html`, Explore Financing → `finance.html?mode=financing`.
+- Проверки: Content Audit 5/5 секций PASS (все предложения тела присутствуют); ширины 320/375/768/1024/1440/1920 без горизонтального переполнения PASS; шрифты только Georgia/Arial PASS; консоль и запросы без ошибок PASS; replay `.bw`/`.rv` PASS; слайдшоу (кнопка «вперёд», 3 текста в DOM) PASS; reduced-motion не листает сам PASS. Контраст, клавиатура целиком, сравнение с макетом пиксель-в-пиксель — NOT RUN.
+- Открыто: см. D-020. Следующий шаг: пользователь просматривает страницу и решает пп. 1–3 из D-020.
+- 17.12.2026 (позже): D-021 — подписи и цифры Digital Banker оставлены как есть, фото временные. Открыто только: несобранные страницы collection/guide/partner/access/gia/consultation.
+- 17.12.2026: слайдшоу Digital Banker — автолистание каждые 5 с (было 7); работает и при prefers-reduced-motion (смена без анимации, кнопка паузы доступна); фокус мышью больше не останавливает показ, только клавиатурный фокус. Изменён `js/site.js`. Отклонение от исходного задания (там при reduced-motion автолистания не было) — по запросу пользователя.

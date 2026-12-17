@@ -101,7 +101,7 @@
 
 /* Header: transparent over the first dark screen, dark backing once it leaves it */
 (function () {
-  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .dis-hero, .own-hero, .mem-hero');
+  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .dis-hero, .own-hero, .mem-hero, .wlt-hero, .dbk-hero');
   if (!h) return;
   function upd() {
     var lim = hero ? hero.getBoundingClientRect().bottom - h.offsetHeight : 0;
@@ -148,6 +148,17 @@
   }
 })();
 
+/* Hero video: with prefers-reduced-motion show the poster only */
+(function () {
+  var v = document.querySelector('.hero-media video');
+  if (v && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    v.removeAttribute('autoplay'); v.pause(); v.preload = 'none';
+  }
+  /* Mobile poster (max-width 767px): the video itself is unchanged */
+  if (v && v.dataset.posterMobile && window.matchMedia && matchMedia('(max-width: 767px)').matches) {
+    v.poster = v.dataset.posterMobile;
+  }
+})();
 
 /* Film sections (.film): expose scroll progress as --p, switch [data-at] steps, colour the black-and-white photographs, count up the giant figure */
 (function () {
@@ -176,8 +187,8 @@
   var form = document.getElementById('calc-form');
   if (!form || !window.PriveCalc) return;
   var res = document.getElementById('results'), det = document.getElementById('detail'), spec = document.getElementById('specimen');
-  var fmt = function (n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }); };
-  var fmt2 = function (n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var fmt = function (n) { return (Math.round(n) || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }); };
+  var fmt2 = function (n) { return (Math.round(n * 100) / 100 || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var num = function (n) { return Math.round(n).toLocaleString('en-US'); };
   var short = function (n) { return n === 0 ? '$0' : n >= 1e6 ? '$' + +(n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? '$' + +(n / 1e3).toFixed(0) + 'K' : '$' + n; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -209,10 +220,10 @@
 
   function inputs() {
     var x = {}, bad = false;
-    Object.keys(form.elements).forEach(function (k) { var el = form.elements[k]; if (!el || !el.name) return; var v = Number(el.value); if (el.value === '' || !isFinite(v)) bad = true; x[el.name] = v / (pct.indexOf(el.name) > -1 ? 100 : 1); });
+    Object.keys(form.elements).forEach(function (k) { var el = form.elements[k]; if (!el || !el.name) return; var v = Number(String(el.value).replace(/,/g, '')); if (el.value === '' || !isFinite(v)) bad = true; x[el.name] = v / (pct.indexOf(el.name) > -1 ? 100 : 1); });
     return { x: x, bad: bad };
   }
-  function F(n) { return form.elements[n].value; }
+  function F(n) { return String(form.elements[n].value).replace(/,/g, ''); }
 
   /* --- one comparison chart: five approaches, one scale from zero --- */
   function niceMax(m) {
@@ -326,7 +337,7 @@
     if (mode === 'owner') {
       var rowsO = [{ name: 'Traditional ending net wealth', v: z.owner.traditionalNet, c: 't' }, { name: 'Hypothetical ending GPA value', v: z.owner.gpaNet, c: 'p' }];
       var top = niceMax(Math.max(z.owner.traditionalNet, z.owner.gpaNet));
-      res.innerHTML = '<h3>Debt-free owner comparison</h3>' + hz + '<div class="fx-kpis k4"><div class="fx-kpi"><small>Traditional monthly expense</small><strong>' + fmt(z.owner.monthlyCost) + '</strong></div>'
+      res.innerHTML = '<h3>Debt-free owner comparison</h3>' + hz + '<div class="fx-kpis k4"><div class="fx-kpi"><small>Traditional monthly expense</small><strong>' + fmt2(z.owner.monthlyCost) + '</strong></div>'
         + '<div class="fx-kpi"><small>Traditional ending net wealth</small><strong>' + fmt(z.owner.traditionalNet) + '</strong></div><div class="fx-kpi"><small>Initial GPA shares</small><strong>' + num(z.owner.shares) + '</strong></div>'
         + '<div class="fx-kpi acc"><small>Hypothetical ending GPA value</small><strong>' + fmt(z.owner.gpaNet) + '</strong></div></div>'
         + '<div class="fx-bars" role="img" aria-label="Traditional ending net wealth and hypothetical ending GPA value on one scale from zero">' + rowsO.map(function (r) { return '<div class="fx-brow"><span class="fx-bn">' + r.name + '</span><span class="fx-trk"><span class="fx-fill ' + r.c + '" style="width:' + (r.v / top * 100).toFixed(2) + '%"></span></span><b class="fx-bv">' + fmt(r.v) + '</b></div>'; }).join('') + '</div>'
@@ -336,7 +347,7 @@
     var rows = mode === 'financing' ? z.rows.slice(0, 2).concat(z.rows.slice(5)) : z.rows.slice(0, 5);
     if (!selName || !rows.some(function (r) { return r.name === selName; })) selName = rows[rows.length - 1].name;
     res.innerHTML = '<h3>' + (mode === 'financing' ? 'Global Reserve and financing comparison' : 'Member comparison') + '</h3>' + hz
-      + '<div class="fx-kpis"><div class="fx-kpi"><small>Starting Home fee per month</small><strong>' + fmt(z.initialFee) + '</strong></div><div class="fx-kpi"><small>Equal starting wealth</small><strong>' + fmt(z.startWealth) + '</strong></div><div class="fx-kpi acc"><small>Hypothetical ending GPA price</small><strong>' + fmt(z.priceEnd) + '</strong></div></div>'
+      + '<div class="fx-kpis"><div class="fx-kpi"><small>Starting Home fee per month</small><strong>' + fmt2(z.initialFee) + '</strong></div><div class="fx-kpi"><small>Equal starting wealth</small><strong>' + fmt(z.startWealth) + '</strong></div><div class="fx-kpi acc"><small>Hypothetical ending GPA price</small><strong>' + fmt(z.priceEnd) + '</strong></div></div>'
       + assumptions(x, z) + chart(rows, z);
     det.innerHTML = '<details class="fx-det" open><summary>Detailed financial comparison</summary>' + ledger(rows) + '</details>'
       + '<details class="fx-det" open><summary>Monthly detail</summary><div id="fx-monthly">' + monthly(rows) + '</div></details>';
@@ -366,10 +377,33 @@
   document.addEventListener('mouseout', function (e) { var t = e.target.closest('[data-n-line],[data-n-target]'); if (t) hl(t.getAttribute('data-n-line') || t.getAttribute('data-n-target'), false); });
   calc();
 })();
+/* Financial Experience: thousands separators in dollar fields (US format). Display only; the calculator receives plain numbers. */
+(function () {
+  var form = document.getElementById('calc-form');
+  if (!form) return;
+  var els = [].slice.call(form.querySelectorAll('input[data-group]'));
+  function group(raw) {
+    var s = raw.replace(/[^0-9.]/g, ''), i = s.indexOf('.');
+    var ip = i < 0 ? s : s.slice(0, i), fp = i < 0 ? '' : '.' + s.slice(i + 1).replace(/\./g, '');
+    ip = ip.replace(/^0+(?=\d)/, '');
+    return ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + fp;
+  }
+  function reformat(el) {
+    var before = el.value, pos = el.selectionStart == null ? before.length : el.selectionStart;
+    var keep = before.slice(0, pos).replace(/[^0-9.]/g, '').length, out = group(before);
+    if (out === before) return;
+    el.value = out;
+    var n = 0, p = 0;
+    while (p < out.length && n < keep) { if (/[0-9.]/.test(out.charAt(p))) n++; p++; }
+    try { el.setSelectionRange(p, p); } catch (e) {}
+  }
+  form.addEventListener('input', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-group')) reformat(e.target); }, true);
+  els.forEach(function (el) { el.addEventListener('blur', function () { el.value = group(el.value); }); el.value = group(el.value); });
+})();
 
 /* Discover Privé: staged reveals (B&W photographs turn to colour, numerals fill, ring draws, closing heading lights up word by word) */
 (function () {
-  if (['discover', 'home', 'owner', 'member'].indexOf(document.body.getAttribute('data-page')) < 0) return;
+  if (['discover', 'home', 'owner', 'member', 'wealth', 'digital-banker'].indexOf(document.body.getAttribute('data-page')) < 0) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var hs = q('.lit'), ws = [];
@@ -386,7 +420,7 @@
     q('.bw').forEach(function (e) { e.classList.add('color'); }); q('.steps3 li, .cyc-r, .rv').forEach(function (e) { e.classList.add('in'); }); ws.forEach(function (w) { w.classList.add('on'); });
   } else {
     /* Property Owners and Members: every staged reveal replays each time its block comes back into view (reset happens while the block is fully off screen). Other pages keep play-once. */
-    var replay = ['owner', 'member'].indexOf(document.body.getAttribute('data-page')) > -1;
+    var replay = ['owner', 'member', 'wealth', 'digital-banker'].indexOf(document.body.getAttribute('data-page')) > -1;
     var stateCls = function (e) { return e.classList.contains('bw') ? 'color' : 'in'; };
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add(stateCls(en.target)); if (!replay) io.unobserve(en.target); } }); }, { threshold: .3 });
     q('.bw, .steps3 li, .cyc-r, .rv').forEach(function (e) { io.observe(e); });
@@ -399,4 +433,24 @@
   function hl(n, on) { q('[data-n-line="' + n + '"], [data-n-target="' + n + '"]').forEach(function (e) { e.classList.toggle('hl', on); }); }
   document.addEventListener('mouseover', function (e) { var t = e.target.closest('[data-n-line],[data-n-target]'); if (t) hl(t.getAttribute('data-n-line') || t.getAttribute('data-n-target'), true); });
   document.addEventListener('mouseout', function (e) { var t = e.target.closest('[data-n-line],[data-n-target]'); if (t) hl(t.getAttribute('data-n-line') || t.getAttribute('data-n-target'), false); });
+})();
+
+
+/* Slideshow (Digital Banker first screen): auto-advance, pause, previous/next, dots */
+(function () {
+  var root = document.querySelector('.dbk-hero'); if (!root) return;
+  var bgs = root.querySelectorAll('.sl-bg'), ts = root.querySelectorAll('.sl-t'), ws = root.querySelectorAll('.sl-w'), dots = root.querySelectorAll('.sl-dots i');
+  var n = ts.length, i = 0, timer = null, paused = false, userPaused = false;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(k) { i = (k + n) % n; [bgs, ts, ws, dots].forEach(function (L) { Array.prototype.forEach.call(L, function (e, x) { e.classList.toggle('on', x === i); }); }); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() { stop(); if (!calm && !paused && !userPaused) timer = setInterval(function () { show(i + 1); }, 7000); }
+  var pb = root.querySelector('.sl-pause');
+  root.querySelector('.sl-prev').addEventListener('click', function () { show(i - 1); start(); });
+  root.querySelector('.sl-next').addEventListener('click', function () { show(i + 1); start(); });
+  pb.addEventListener('click', function () { userPaused = !userPaused; pb.classList.toggle('paused', userPaused); pb.setAttribute('aria-pressed', userPaused ? 'true' : 'false'); pb.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow'); start(); });
+  Array.prototype.forEach.call(dots, function (d, x) { d.addEventListener('click', function () { show(x); start(); }); d.style.cursor = 'pointer'; });
+  root.addEventListener('focusin', function () { paused = true; stop(); }); root.addEventListener('focusout', function () { paused = false; start(); });
+  if (calm) { userPaused = true; pb.classList.add('paused'); pb.setAttribute('aria-pressed', 'true'); pb.setAttribute('aria-label', 'Play slideshow'); }
+  show(0); start();
 })();

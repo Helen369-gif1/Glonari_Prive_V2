@@ -173,3 +173,10 @@
 - Открыто: consultation.html не существует (CTA → consultation.html?interest=partner).
 - Ничего не закоммичено. Следующий шаг: визуальная проверка /partner, затем commit в GitHub Desktop.
 - Partner (обновление): 4 фото в assets/img/partner/ пересобраны из новых PNG-мастеров 04_ASSETS/masters/partner/ (JPG q82, 1400/1400/2000/2400 px). Ничего не закоммичено.
+## Experience Guide (/guide) — 2026-12-17
+- Создано: 06_WEBSITE/site/guide.html (из прототипа 08_HANDOFF/guide, тексты не менялись), генератор 06_WEBSITE/tools/build_guide.py, проверки 06_WEBSITE/tools/qa_guide.mjs; блок gui-* в css/site.css; правки js/site.js (шапка, staged reveals/replay, поиск/фильтры/аккордеон).
+- Фото: assets/img/guide/gui-03-closing.jpg пересобрано из мастера 04_ASSETS/masters/guide/gui-03-closing.png (JPG q82, 1086x1448), а не из временного файла.
+- Проверки (Node + Edge CDP, отчёт 07_QA/guide-qa.md, скриншоты 07_QA/screenshots/guide/): 3 секции и тексты page-content.json — PASS; 28 записей (вопрос, ответ, тема, строка «Topic · ID · v2.0 · 11 Dec 2026») — PASS; ссылки по related_route — PASS; ширины 320/390/768/1024/1440/1920 без переполнения — PASS; поиск, подсветка, автораскрытие до 5, фильтр тем, #PRV-WEB-G13, клавиша «/» — PASS; reduced-motion — PASS; шрифты Georgia/Arial — PASS; консоль и сеть без ошибок — PASS.
+- NOT RUN: контраст инструментом, реальные устройства.
+- Открыто: consultation.html и access.html не существуют (ссылки «Explore related page →» на них); служебные строки «questions» и «No matching question. Try another word or ask Gia.» нужно подтвердить у заказчика; поле status («Pending publication review») на странице скрыто.
+- Ничего не закоммичено. Следующий шаг: визуальная проверка /guide, затем commit в GitHub Desktop.

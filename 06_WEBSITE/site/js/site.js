@@ -101,7 +101,7 @@
 
 /* Header: transparent over the first dark screen, dark backing once it leaves it */
 (function () {
-  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .own-hero, .mem-hero, .wlt-hero, .dbk-hero, .coll-hero, .est-hero, .par-hero, .gui-hero');
+  var h = document.querySelector('.site-header'), hero = document.querySelector('.hero, .own-hero, .mem-hero, .wlt-hero, .dbk-hero, .coll-hero, .est-hero, .par-hero, .gui-hero, .acc-hero');
   if (!h) return;
   function upd() {
     var lim = hero ? hero.getBoundingClientRect().bottom - h.offsetHeight : 0;
@@ -417,7 +417,7 @@
 
 /* Discover Privé: staged reveals (B&W photographs turn to colour, numerals fill, ring draws, closing heading lights up word by word) */
 (function () {
-  if (['discover', 'home', 'owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide'].indexOf(document.body.getAttribute('data-page')) < 0) return;
+  if (['discover', 'home', 'owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide', 'access'].indexOf(document.body.getAttribute('data-page')) < 0) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var hs = q('.lit'), ws = [];
@@ -434,7 +434,7 @@
     q('.bw').forEach(function (e) { e.classList.add('color'); }); q('.steps3 li, .cyc-r, .rv').forEach(function (e) { e.classList.add('in'); }); ws.forEach(function (w) { w.classList.add('on'); });
   } else {
     /* Property Owners and Members: every staged reveal replays each time its block comes back into view (reset happens while the block is fully off screen). Other pages keep play-once. */
-    var replay = ['owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide'].indexOf(document.body.getAttribute('data-page')) > -1;
+    var replay = ['owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide', 'access'].indexOf(document.body.getAttribute('data-page')) > -1;
     var stateCls = function (e) { return e.classList.contains('bw') ? 'color' : 'in'; };
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add(stateCls(en.target)); if (!replay) io.unobserve(en.target); } }); }, { threshold: .3 });
     q('.bw, .steps3 li, .cyc-r, .rv').forEach(function (e) { io.observe(e); });
@@ -554,4 +554,22 @@
     if (a && a.classList && a.classList.contains('art')) { input.value = ''; topic = ''; run(); toggle(a, true); a.classList.add('flash'); setTimeout(function () { a.scrollIntoView({ block: 'center' }); }, 60); }
   }
   window.addEventListener('hashchange', fromHash); fromHash();
+})();
+
+/* Private Access: hero. Each time the hero comes into view the brown door leaves open first (CSS), then the video plays once and holds its last frame. Reduced motion: no leaves, static last frame. */
+(function () {
+  var v = document.querySelector('.acc-vid'); if (!v) return;
+  var door = v.closest('.acc-door'), hero = v.closest('.acc-hero') || v, timers = [], seen = false;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); v.setAttribute('poster', 'assets/img/access/acc-01-door-end.jpg'); return; }
+  var clear = function () { timers.forEach(clearTimeout); timers = []; };
+  var reset = function () { clear(); v.pause(); try { v.currentTime = 0; } catch (e) {} door.classList.remove('opened'); };
+  var run = function () {
+    reset(); void door.offsetWidth;
+    timers.push(setTimeout(function () { door.classList.add('opened'); }, 500));
+    timers.push(setTimeout(function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }, 1700));
+  };
+  if (!('IntersectionObserver' in window)) { door.classList.add('opened'); v.play(); return; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) run(); else if (seen) reset(); seen = true; });
+  }, { threshold: 0.35 }).observe(hero);
 })();

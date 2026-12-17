@@ -180,3 +180,11 @@
 - NOT RUN: контраст инструментом, реальные устройства.
 - Открыто: consultation.html и access.html не существуют (ссылки «Explore related page →» на них); служебные строки «questions» и «No matching question. Try another word or ask Gia.» нужно подтвердить у заказчика; поле status («Pending publication review») на странице скрыто.
 - Ничего не закоммичено. Следующий шаг: визуальная проверка /guide, затем commit в GitHub Desktop.
+
+---
+
+## Страница Private Access — сборка (17.12.2026, ветка main, коммитов нет)
+**Версия:** access-site-0.1 (из прототипа 08_HANDOFF/access). Файлы: `06_WEBSITE/site/access.html` (новый); `css/site.css` (добавлен только блок `acc-*`); `js/site.js` (`access` в списках staged reveals/replay, `.acc-hero` в селекторе прозрачной шапки, модуль двери-видео; путь постера для reduced-motion переписан на `assets/img/access/`); `assets/img/access/*` (видео, постер, последний кадр, фото 02/03 в JPG из мастеров). Мастера: `04_ASSETS/masters/access/` (фото PNG, видео и кадры скопированы из handoff). Генератор `06_WEBSITE/tools/build_access.py` (идемпотентный, сверяет текст с page-content.json), проверки `06_WEBSITE/tools/qa_access.mjs`. Отчёты: `07_QA/access-qa.md`, `07_QA/content-audit/access.md`, скриншоты `07_QA/screenshots/access/`.
+**Проверки:** Content Audit PASS (3 секции ID, ACCESS-02 из двух блоков, порядок предложений верен); 6 ширин без переполнения PASS; шрифты только Georgia/Arial PASS; видео: автозапуск, без цикла, сброс при уходе, повтор при возврате, держит последний кадр PASS; replay reveals PASS; reduced-motion PASS; консоль/сеть 0 ошибок PASS; формы входа нет PASS. NOT RUN: контраст на кадрах видео, Safari/Firefox, скринридер, Lighthouse.
+**Открыто:** `consultation.html` ещё не собрана (обе кнопки ведут на `consultation.html?interest=access`); alt у фото пустые (декоративные) — утвердить; светлое ACCESS-03 вместо «dark closing» из брифа — по предложению заказчика, ждёт согласования (D-запись не добавлена).
+**Следующий шаг пользователя:** посмотреть site/access.html, затем commit через GitHub Desktop.

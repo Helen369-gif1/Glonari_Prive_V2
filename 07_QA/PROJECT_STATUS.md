@@ -146,3 +146,14 @@
 - CTA «Introduce a Home» → `consultation.html?interest=collection` (страницы consultation.html, gia.html, guide.html и др. пока нет).
 - Проверки: Content Audit 4 секции — PASS (заголовки, абзацы, CTA дословно; абзацы в JSON склеены, в HTML разделены); шрифты только Georgia/Arial — PASS; переполнение по ширине на 496/742/998/1414/1894 px — PASS (Edge headless не уменьшает окно ниже ~500 px, 360/390 — NOT RUN); битые изображения 0 — PASS; replay анимаций и консоль — NOT RUN (нет интерактивного браузера), логика идентична Digital Banker.
 - Следующий шаг: пользователю открыть страницу в браузере, проверить слайд-шоу, replay и мобильные ширины; затем утверждение.
+
+
+## Individual Estate (`/collection/estate`) — 17.12.2026, ветка main
+- Собрана `06_WEBSITE/site/estate.html` из прототипа `08_HANDOFF/estate/estate.html`; тексты дословно по `page-content.json` (id `estate`).
+- В `site.css` добавлен блок `est-*`; в `site.js` — `estate` в staged reveals/replay, `.est-hero` в прозрачной шапке, модуль переключателя видов. Слайд-шоу-модуль не тронут.
+- Фото `est-*.jpg` → `06_WEBSITE/site/assets/img/estate/`; копии в `04_ASSETS/masters/estate/` (PNG-мастера, уже лежавшие там, не менялись).
+- CTA «Request a Private Viewing» → `consultation.html?interest=estate` (страницы пока нет). Кнопки Gia открывают панель с вопросом «What are the property-specific terms and service scope?».
+- Проверки (PASS, `06_WEBSITE/tools/qa_estate_individual.mjs`, отчёт `07_QA/estate-individual-qa.md`): Content Audit 4 секции, ширины 320/375/768/1024/1440/1920 без переполнения, reveal+replay, переключатель видов (мышь, Enter/Space), шрифты только Georgia/Arial, консоль и сеть без ошибок.
+- Не выполнялось: ручная визуальная сверка с референсами, контраст-аудит (NOT RUN). Файл `ESTATE_ЗАДАНИЕ.md` в `08_HANDOFF/estate/` отсутствует.
+- Открыто: страница `consultation.html` не существует; доступ Conditional — серверная проверка при публикации не реализована (в странице нет закрытых данных, только иллюстративные заглушки).
+- Ничего не закоммичено. Следующий шаг: проверить страницу визуально, затем commit в GitHub Desktop.

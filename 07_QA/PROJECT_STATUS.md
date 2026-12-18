@@ -221,3 +221,5 @@
 ## Обновление 18.12.2026 — HOME-10
 Ветка main. HOME-10 переделана (D-026): статичная мозаика из 4 фото, ч/б → цвет по прокрутке, новые фото. Изменены: index.html (#home-10), css/site.css, js/site.js, tools/qa_home.mjs, DECISIONS.md, ASSET_REGISTER.md, добавлены home-10-* в assets/img/home и masters/home/sunny-homes. Проверки: qa_home.mjs — PASS 1–6, 8, 9; пункт 7 (статический контраст) падал только на подписях мозаики (сравнение с фоном секции, не с фото) — эти строки убраны из статической проверки, контраст подписей на фото НЕ измерен (NOT RUN). qa_home_hero.mjs: 2 FAIL по контрасту HOME-01 (hero, не затронут). Скриншоты: 07_QA/screenshots/home-collection/. Не проверено: Safari, Firefox, реальный телефон. Следующий шаг: пользователь смотрит HOME-10 и решает про commit.
 
+
+**18.12.2026 — WEALTH-01:** картинка первого экрана заменена на видео wlt-01-hero.mp4 (копия home-01-hero-loop.mp4), poster сохранён; изменены wealth.html, css/site.css, js/site.js. Без commit.

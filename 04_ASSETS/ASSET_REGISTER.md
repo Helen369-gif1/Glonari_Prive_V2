@@ -98,3 +98,8 @@ HOME-09 Gia: замены нет, образ утверждён (`gia-01.png` в
 ## Замена HOME-10 (18.12.2026)
 Фото HOME-10 (coastal, urban, waterfront, retreat) заменены на Sunny_Homes с разрешения пользователя. Оригиналы: `04_ASSETS/masters/home/sunny-homes/home-10-*-sunny-master.webp`. Производные: coastal/retreat 800/1200/1600/2048 (2048×1365), urban 800/1200/1600 (1600×1999), waterfront 800/1122 (1122×1402), jpg + webp. Старые `*-2400`, `*-1376`, `urban-1122` не используются, не удалены. Решение D-026.
 
+
+## WEALTH-01: видео (18.12.2026)
+| Файл | Описание |
+|---|---|
+| `06_WEBSITE/site/assets/video/wealth/wlt-01-hero.mp4` | Копия `home-01-hero-loop.mp4`, 1344x768, 23 с, 4.4 МБ. Poster: `assets/img/wealth/wlt-01-hero.jpg` |

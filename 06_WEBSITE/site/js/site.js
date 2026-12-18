@@ -125,7 +125,7 @@
 
 /* Hero video: with prefers-reduced-motion show the poster only */
 (function () {
-  var v = document.querySelector('.hero-media video');
+  var v = document.querySelector('.hero-media video, .wlt-hero-media video');
   if (v && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     v.removeAttribute('autoplay'); v.pause(); v.preload = 'none';
   }

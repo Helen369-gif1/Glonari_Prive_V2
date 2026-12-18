@@ -10,7 +10,7 @@
   --font-heading: Georgia, serif;
   --font-body: Arial, sans-serif;
   --content-max: 1240px; --grid-gap: 28px;
-  --chapter-space: 96px; --radius: 4px;
+  --chapter-space: 80px; --radius: 4px;
   --h1: clamp(42px, 5.7vw, 82px);
   --h2: clamp(33px, 3.9vw, 53px);
   --display: clamp(56px, 8.2vw, 116px);
@@ -329,7 +329,7 @@ html:not(.js) .scale-bar .a { width: 40%; } html:not(.js) .scale-bar .b { width:
 
 /* HOME-05 */
 .bignums { margin-top: 48px; }
-.stack { position: relative; padding-bottom: 72px; }
+.stack { position: relative; padding-bottom: 24px; }
 .stack .ph { width: 100%; }
 .stack .quick { position: relative; margin-top: -240px; margin-left: 0; width: min(100%, 520px); box-shadow: 0 24px 60px rgba(16,25,31,.18); }
 @media (max-width: 1023px) { .stack .quick { width: 100%; margin-top: -80px; } }
@@ -340,7 +340,7 @@ html:not(.js) .scale-bar .a { width: 40%; } html:not(.js) .scale-bar .b { width:
 .cycle-sticky { padding-block: 64px; }
 @media (min-width: 1024px) {
   .cycle { height: 320vh; }
-  .cycle-sticky { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding-top: var(--header-h); }
+  .cycle-sticky { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding-top: calc(var(--header-h) - 28px); }
   .cycle-sticky .grid { width: 100%; }
   .js .cycle .ring li { opacity: .22; transition: opacity 400ms; }
   .js .cycle .ring li.on { opacity: 1; }

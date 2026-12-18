@@ -196,3 +196,11 @@
 **Проверки (Node + Edge CDP):** 3 секции и предложения page-content.json дословно — PASS; 6 ширин (320–1920) без переполнения — PASS; шрифты Georgia/Arial — PASS; «зажигание» фона за 5 с и повтор при возврате — PASS; reduced-motion — PASS; предвыбор `?interest=` (owner, member, estate-management, partner, finance, wealth; `access` игнорируется) — PASS; форма с клавиатуры, фокус на первом пустом поле, aria-describedby, fieldset/legend — PASS; ничего не отправляется, квитанции нет — PASS; консоль/сеть без ошибок — PASS. NOT RUN: контраст инструментом, Safari/Firefox, скринридер, Lighthouse.
 **Открыто:** файла `CONSULTATION_ЗАДАНИЕ.md` в `08_HANDOFF/consultation/` нет (прочитан только CLAUDE_CODE_PROMPT.md) — таблица фото/видео не сверялась; подписи полей и сообщение «Required» — по прототипу; реальная отправка формы — этап Integrations.
 **Следующий шаг пользователя:** посмотреть site/consultation.html (и `?interest=member`), затем commit через GitHub Desktop.
+---
+
+## Private Workspaces (/private/member, /private/founding, /private/partner) — сборка (18.12.2026, ветка main, коммитов нет)
+**Файлы:** `06_WEBSITE/site/private-member.html`, `private-founding.html`, `private-partner.html` (из прототипов 08_HANDOFF/private, пути переписаны на css/, js/, assets/, index.html; `noindex, nofollow`, SVG встроен, фото нет); `css/site.css` (добавлен блок `prv-*`); `js/site.js` (`private` в оба списка, модуль подсветки бокового меню).
+**Первый экран:** тёмная полоса с линейным SVG — по заданию заказчика и прототипу (сначала по ошибке была сделана светлая, исправлено).
+**Проверки:** private-founding открыт в Chromium (Playwright), вёрстка, шрифты, пустые состояния, переключатель, боковое меню — визуально OK; тексты заголовков и пустых состояний трёх страниц сверены с design-reference/private-workspaces.html. NOT RUN: полный QA на 6 ширинах, контраст, клавиатура на всех трёх, Content Audit-отчёт.
+**Открыто:** файла `PRIVATE_ЗАДАНИЕ.md` нет — прочитан только CLAUDE_CODE_PROMPT.md; реальных URL `/private/...` на хостинге ещё нет (файлы `private-*.html`); доступ к закрытым кабинетам требует серверной проверки (пока только пустые состояния, без входа).
+**Следующий шаг пользователя:** посмотреть три страницы, затем commit через GitHub Desktop.

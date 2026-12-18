@@ -417,7 +417,7 @@
 
 /* Discover Privé: staged reveals (B&W photographs turn to colour, numerals fill, ring draws, closing heading lights up word by word) */
 (function () {
-  if (['discover', 'home', 'owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide', 'access', 'consultation'].indexOf(document.body.getAttribute('data-page')) < 0) return;
+  if (['discover', 'home', 'owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide', 'access', 'consultation', 'private'].indexOf(document.body.getAttribute('data-page')) < 0) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var hs = q('.lit'), ws = [];
@@ -434,7 +434,7 @@
     q('.bw').forEach(function (e) { e.classList.add('color'); }); q('.steps3 li, .cyc-r, .rv').forEach(function (e) { e.classList.add('in'); }); ws.forEach(function (w) { w.classList.add('on'); });
   } else {
     /* Property Owners and Members: every staged reveal replays each time its block comes back into view (reset happens while the block is fully off screen). Other pages keep play-once. */
-    var replay = ['owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide', 'access', 'consultation'].indexOf(document.body.getAttribute('data-page')) > -1;
+    var replay = ['owner', 'member', 'wealth', 'digital-banker', 'collection', 'estate', 'gia', 'partner', 'guide', 'access', 'consultation', 'private'].indexOf(document.body.getAttribute('data-page')) > -1;
     var stateCls = function (e) { return e.classList.contains('bw') ? 'color' : 'in'; };
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add(stateCls(en.target)); if (!replay) io.unobserve(en.target); } }); }, { threshold: .3 });
     q('.bw, .steps3 li, .cyc-r, .rv').forEach(function (e) { io.observe(e); });
@@ -601,4 +601,14 @@
     if (first) { first.focus(); return; }
     status.classList.remove('flash'); void status.offsetWidth; status.classList.add('flash');
   });
+})();
+
+/* Private Workspaces: current area highlighted in the side navigation */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.prv-nav a')); if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var cur = null;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cur = e.target.id; links.forEach(function (a) { a.classList.toggle('on', a === map[cur]); }); } }); }, { rootMargin: '-20% 0px -60% 0px' });
+  Array.prototype.forEach.call(document.querySelectorAll('.prv-a'), function (a) { io.observe(a); });
+  links[0].classList.add('on');
 })();

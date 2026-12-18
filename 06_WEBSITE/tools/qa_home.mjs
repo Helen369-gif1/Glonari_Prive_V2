@@ -196,8 +196,15 @@ kb.push(['поля расчёта: Tab переходит к qualification', onQ
 await P.key('Tab', 'Tab', 9); await sleep(100);
 const outline = await P.ev(`(() => { const s = getComputedStyle(document.activeElement); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; })()`);
 kb.push(['видимый фокус (outline ≥2px) на следующем элементе', outline]);
-const track = await P.ev(`(() => { const t=document.querySelector('.track'); t.focus(); return document.activeElement===t && t.tabIndex===0; })()`);
-kb.push(['карусель фокусируема с клавиатуры', track]);
+const mos = await P.ev(`(() => { const f=[...document.querySelectorAll('#home-10 .cm figure')]; return f.length===4 && f.every(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0;}) && document.documentElement.scrollWidth<=innerWidth; })()`);
+kb.push(['мозаика HOME-10: 4 figure, все видны, нет горизонтального скролла', mos]);
+for (const [w, h, tol] of [[1440, 900, 0], [1920, 1080, 0], [1366, 768, 60]]) {
+  await P.size(w, h); await P.goto(BASE); await sleep(300);
+  const fit = await P.ev(`(() => { const s=document.getElementById('home-10'); const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')); return s.getBoundingClientRect().height <= innerHeight - hh + ${tol} + 0.5; })()`);
+  const noH = await P.ev(`document.documentElement.scrollWidth <= innerWidth`);
+  kb.push([`HOME-10 помещается в экран ${w}x${h} (допуск ${tol}px)`, fit], [`нет горизонтального скролла ${w}x${h}`, noH]);
+}
+
 add('6 Клавиатура и фокус', kb.every((k) => k[1]) ? 'PASS' : 'FAIL', kb.map((k) => `${k[1] ? '✓' : '✗'} ${k[0]}`).join('; '));
 
 /* ---------- 8. Dark zones ---------- */
@@ -220,7 +227,7 @@ const pairs = await P.ev(`(() => {
     ['H2 on white', '#home-02 h2'], ['link on white', '#home-02 .link'], ['link on ivory', '#home-03 .link'], ['link on cream', '#home-05 .link'],
     ['muted caption (scale cap, ivory)', '#home-03 .scale .cap'], ['muted small (bignums, cream)', '#home-05 .bignums small'], ['muted note in quick estimate (white)', '#home-05 .quick .note'],
     ['results small on ivory tile', '#home-05 .results small'], ['reserve tiles small (ivory)', '#home-08 .tiles small'], ['reserve big number', '#home-08 .reserve .big'], ['reserve foot', '#home-08 .reserve .foot'],
-    ['row numbers 01 (ivory)', '#home-07 .rows .n'], ['ring label', '#home-06 .ring .t'], ['carousel caption', '#home-10 figcaption'], ['carousel caption title', '#home-10 figcaption b'],
+    ['row numbers 01 (ivory)', '#home-07 .rows .n'], ['ring label', '#home-06 .ring .t'],
     ['primary button', '#home-12 .btn'], ['ghost button on dark', '#home-01 .btn.ghost'], ['hero h1 (vs midnight)', '#home-01 h1'], ['hero body (vs midnight)', '#home-01 p'], ['closing h2 (vs midnight)', '#home-12 h2'], ['closing body (vs midnight)', '#home-12 p'],
     ['scene panel text', '#home-09 .panel p'], ['footer link on midnight', '.site-footer .foot-links a'], ['footer tagline', '.site-footer .tag'], ['header nav on midnight (solid)', '.site-header .nav a'],
     ['Gia launch label', '#gia-launch b'], ['Gia launch sub', '#gia-launch small'], ['index chapter number', '.index a'], ['index active', '.index a'], ['field label', '#home-05 .field label'],

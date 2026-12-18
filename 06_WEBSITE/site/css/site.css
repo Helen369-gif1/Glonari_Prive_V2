@@ -1801,7 +1801,7 @@ thead .fx-c0 { background: var(--ivory); }
   .hero-scroll .hs-body .btn { width: 100%; }
   .hero-scroll .hero-shade { background:
     linear-gradient(to bottom, rgba(16, 28, 37, .6) 0, rgba(16, 28, 37, .4) 16%, rgba(16, 28, 37, 0) 34%),
-    linear-gradient(to top, rgba(16, 28, 37, calc(.62 * var(--c))) 0%, rgba(16, 28, 37, calc(.36 * var(--c))) 40%, rgba(16, 28, 37, 0) 70%); }
+    linear-gradient(to top, rgba(16, 28, 37, calc(.94 * var(--c))) 0%, rgba(16, 28, 37, calc(.88 * var(--c))) 30%, rgba(16, 28, 37, calc(.72 * var(--c))) 48%, rgba(16, 28, 37, calc(.36 * var(--c))) 60%, rgba(16, 28, 37, 0) 70%); }
 }
 /* Scroll-driven mode: needs JS and normal motion; JS adds .hs-off if the video cannot load (then the static layout above applies). */
 @media (prefers-reduced-motion: no-preference) {

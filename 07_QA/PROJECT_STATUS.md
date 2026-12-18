@@ -204,3 +204,16 @@
 **Проверки:** private-founding открыт в Chromium (Playwright), вёрстка, шрифты, пустые состояния, переключатель, боковое меню — визуально OK; тексты заголовков и пустых состояний трёх страниц сверены с design-reference/private-workspaces.html. NOT RUN: полный QA на 6 ширинах, контраст, клавиатура на всех трёх, Content Audit-отчёт.
 **Открыто:** файла `PRIVATE_ЗАДАНИЕ.md` нет — прочитан только CLAUDE_CODE_PROMPT.md; реальных URL `/private/...` на хостинге ещё нет (файлы `private-*.html`); доступ к закрытым кабинетам требует серверной проверки (пока только пустые состояния, без входа).
 **Следующий шаг пользователя:** посмотреть три страницы, затем commit через GitHub Desktop.
+
+## HOME-01: scroll-hero (18.12.2026, ветка main, коммитов нет)
+**Сделано:** первый экран Home стал закреплённым экраном с видео, управляемым прокруткой (камера подходит к двери, дверь открывается, холл). Изменены: `06_WEBSITE/site/index.html` (только секция HOME-01), `css/site.css` (блок «HOME-01 scroll hero» в конце, базовый `.hero` не менялся), `js/site.js` (блок в конце), `06_WEBSITE/tools/qa_home.mjs` (только селекторы hero и кадры для контраста), новый `06_WEBSITE/tools/qa_home_hero.mjs`. Новые файлы в `site/assets/`: `video/home/home-01-hero-scroll.mp4`, `-mobile.mp4`, `img/home/home-01-scroll-poster{,-1280,-mobile}.jpg`. Оригинал видео лежит в `04_ASSETS/masters/home/` (не копировался в site/).
+**Предупреждение:** `build_home.py` перезапишет новый hero (D-022). Не запускать, пока не обновлён скрипт.
+**Проверки:** см. `07_QA/home-hero-qa.md` (qa_home_hero.mjs) и `07_QA/home-qa.md` (qa_home.mjs). Скриншоты: `07_QA/screenshots/home-hero/`.
+**Открыто:** (1) решить, обновлять ли `build_home.py` и `08_HANDOFF/home/home.html`; (2) оригиналы hero-loop/poster/mobile больше не нужны на Home — удалить решает пользователь; (3) проверка на реальных iPhone/Android не выполнялась.
+**Следующий шаг пользователя:** посмотреть главную на компьютере и телефоне, затем commit/push через GitHub Desktop (push в main сразу выкладывает сайт).
+
+## HOME-01 (правка) и HOME-02 (только текст) — 18.12.2026, ветка main, коммитов нет
+**Сделано:** HOME-01: заголовок выше, финальный текст крупнее и по центру слева, новая шкала прокрутки (D-024). HOME-02: без фото, две колонки, повторяющееся появление (D-025). Изменены: `06_WEBSITE/site/index.html` (только HOME-01 и HOME-02), `css/site.css` (блоки HOME-01 и HOME-02 в конце; удалены `.pin*`), `js/site.js` (шкала hero; удалён блок `[data-pin]`; новый блок HOME-02), `tools/qa_home.mjs` и `tools/qa_home_hero.mjs` (шкала p, HOME-02). Результаты: `07_QA/home-hero-qa.md`, `07_QA/home-qa.md`; скриншоты в `07_QA/screenshots/home-hero/`.
+**Предупреждение:** `build_home.py` перезапишет оба блока (D-022).
+**Открыто:** обновить `build_home.py`/`08_HANDOFF/home/home.html`; изображения home-02-owner/member остались в `site/assets/` и не используются; реальные телефоны не проверялись.
+**Следующий шаг пользователя:** посмотреть главную, затем commit/push (push в main сразу выкладывает сайт).

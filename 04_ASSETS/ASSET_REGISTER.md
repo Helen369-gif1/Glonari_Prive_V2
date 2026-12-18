@@ -81,3 +81,16 @@ HOME-09 Gia: замены нет, образ утверждён (`gia-01.png` в
 
 Без изменений: видео `home-01-hero-loop.mp4`, постер `home-01-hero-poster.jpg`, HOME-09 Gia (scene и portrait), home-05-lifestyle, home-08-band, home-10-waterfront. Мало пикселей остаётся: постер HOME-01 (1344 px), мобильный постер (941 px, на крупных телефонах мягкость). Замечания: на кадре HOME-02 member есть человек (женщина у окна); новые кадры HOME-10 retreat (зимний, снег) и HOME-12 closing (тёмный вечер) отличаются по сезону и настроению от остальных.
 Мобильный постер: у `<video>` HOME-01 атрибут `data-poster-mobile`; на ширине ≤767 px `site.js` ставит его как `poster`, само видео и его логика не менялись (`site/index.html`, `site/js/site.js`, `tools/build_home.py`).
+
+## HOME-01 scroll-hero (18.12.2026)
+| Файл (сайт) | Назначение | Размер | Замечание |
+|---|---|---|---|
+| `assets/video/home/home-01-hero-scroll.mp4` | видео, листается прокруткой (компьютер) | 1920×1080, 8 с, без звука, ~6,9 МБ | оригинал: `masters/home/TensorPix - Camera_entering_house_through_doors_9ceb2552.mp4` (в site/ не копировался) |
+| `assets/video/home/home-01-hero-scroll-mobile.mp4` | то же, телефон (≤767 px) | 1280×720, ~3,1 МБ | object-position 57% 50% |
+| `assets/img/home/home-01-scroll-poster.jpg` | постер, полный размер | см. файл | резерв |
+| `assets/img/home/home-01-scroll-poster-1280.jpg` | постер компьютер (`poster`, фон без JS/reduced-motion) | 1280 px | |
+| `assets/img/home/home-01-scroll-poster-mobile.jpg` | постер телефон | см. файл | |
+Не используются на Home после этой правки: `home-01-hero-loop.mp4`, `home-01-hero-poster.jpg`, `home-01-hero-mobile.jpg` (файлы не удалены; строки HOME-01 выше в этой таблице устарели).
+
+## HOME-02 без фото (18.12.2026)
+`home-02-owner` и `home-02-member` (все размеры .jpg/.webp в `site/assets/img/home/`, мастера в `masters/home/`) больше не используются на Home: HOME-02 теперь только текст (D-025). Файлы не удалены. Строки HOME-02 в таблицах выше устарели.

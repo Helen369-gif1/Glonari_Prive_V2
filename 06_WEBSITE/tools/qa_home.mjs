@@ -60,7 +60,7 @@ async function openPage() {
     if (d.method === 'Network.loadingFailed' && !d.params.canceled) errors.push('network failed: ' + d.params.errorText + ' ' + d.params.requestId);
     if (d.method === 'Network.responseReceived' && d.params.response.status >= 400) errors.push('http ' + d.params.response.status + ' ' + d.params.response.url);
   });
-  await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable'); await send('Network.enable');
+  await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable'); await send('Network.enable'); await send('Emulation.setFocusEmulationEnabled', { enabled: true }); /* keeps rAF/timers running in background tabs (scroll-driven hero) */
   const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
   const size = (w, h = 900) => send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
   const goto = async (url) => { await send('Page.navigate', { url }); await sleep(300); for (let i = 0; i < 80; i++) { if ((await ev('document.readyState')) === 'complete') break; await sleep(150); } await sleep(500); };
@@ -216,7 +216,7 @@ const pairs = await P.ev(`(() => {
   const bgOf = (el) => { const chain = []; for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c.a > 0) chain.push(c); if (c.a >= 1) break; } let base = { r:255,g:255,b:255,a:1 }; for (let i = chain.length-1; i>=0; i--) base = over(chain[i], base); return base; };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
   const T = [
-    ['body text on white (HOME-02)', '#home-02 .pin-texts p'], ['body text on ivory (HOME-03)', '#home-03 .copy p'], ['body on cream (HOME-05)', '#home-05 .copy p'],
+    ['body text on white (HOME-02)', '#home-02 .h2s-col p'], ['body text on ivory (HOME-03)', '#home-03 .copy p'], ['body on cream (HOME-05)', '#home-05 .copy p'],
     ['H2 on white', '#home-02 h2'], ['link on white', '#home-02 .link'], ['link on ivory', '#home-03 .link'], ['link on cream', '#home-05 .link'],
     ['muted caption (scale cap, ivory)', '#home-03 .scale .cap'], ['muted small (bignums, cream)', '#home-05 .bignums small'], ['muted note in quick estimate (white)', '#home-05 .quick .note'],
     ['results small on ivory tile', '#home-05 .results small'], ['reserve tiles small (ivory)', '#home-08 .tiles small'], ['reserve big number', '#home-08 .reserve .big'], ['reserve foot', '#home-08 .reserve .foot'],
@@ -248,13 +248,13 @@ add('7 Контраст (расчёт по computed styles)', bad.length === 0 ?
 const bgDir = path.join(TMP, 'bg'); fs.mkdirSync(bgDir);
 const boxes = [];
 for (const w of [1440, 390]) {
-  await P.size(w, w > 700 ? 900 : 800); await P.goto(BASE);
-  for (const [sec, sel] of [['hero', '#home-01 .hero-copy'], ['closing', '#home-12 .copy']]) {
-    await P.ev(`document.querySelector('${sel}').scrollIntoView({block:'center'}); document.querySelectorAll('${sel} h1,${sel} h2,${sel} p,${sel} .btn').forEach(e=>{e.style.visibility='hidden'}); document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));`);
+  await P.size(w, w > 700 ? 900 : 800); await P.goto(BASE); await P.send('Page.bringToFront'); /* background tab would pause rAF (scroll-driven hero) */
+  for (const [sec, sel] of [['hero', '#home-01 .hs-copy'], ['closing', '#home-12 .copy']]) {
+    await P.ev(`if ('${sel}' !== '#home-01 .hs-copy') document.querySelector('${sel}').scrollIntoView({block:'center'}); document.querySelectorAll('${sel} h1,${sel} h2,${sel} p,${sel} .btn').forEach(e=>{e.style.visibility='hidden'}); document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));`);
     await sleep(900);
-    const frames = sec === 'hero' ? [0, 6, 12, 18] : [null];
+    const frames = sec === 'hero' ? [0.9, 1] : [null]; /* hero: scroll progress p (scroll-driven video) */
     for (const t of frames) {
-      if (t !== null) { await P.ev(`(()=>{const v=document.querySelector('.hero-media video'); if(v){v.pause(); v.currentTime=${t};}})()`); await sleep(900); }
+      if (t !== null) { await P.ev(`(()=>{const s=document.querySelector('#home-01'),st=s.querySelector('.hs-stage'); window.scrollTo(0, s.getBoundingClientRect().top+pageYOffset+(s.offsetHeight-st.offsetHeight)*${t});})()`); await P.ev(`(async()=>{const v=document.querySelector('#home-01 video'),want=v.duration*Math.min(1,Math.max(0,(${t}-0.05)/0.71));for(let i=0;i<60;i++){if(!v.seeking&&Math.abs(v.currentTime-want)<0.1)break;await new Promise(r=>setTimeout(r,100));}})()`); await sleep(900); }
       const bb = await P.ev(`(() => { const out=[]; document.querySelectorAll('${sel} h1,${sel} h2,${sel} p,${sel} .btn').forEach(e=>{const r=e.getBoundingClientRect(); out.push({x:Math.max(0,r.left),y:Math.max(0,r.top),w:Math.min(r.width,innerWidth),h:r.height,fs:parseFloat(getComputedStyle(e).fontSize),tag:e.tagName})}); return out; })()`);
       const f = path.join(bgDir, `${sec}-${w}-${t ?? 0}.png`);
       await P.shot(f);
@@ -299,7 +299,7 @@ add('7b Контраст текста на видео/фото (HOME-01, HOME-12
 /* ---------- 9. reduced motion: poster only ---------- */
 await P.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 await P.size(1440); await P.goto(BASE); await sleep(800);
-const rm = await P.ev(`(() => { const v=document.querySelector('.hero-media video'); return { paused: v ? v.paused : null, autoplayAttr: v ? v.hasAttribute('autoplay') : null, ringAllOn: document.querySelectorAll('.cycle li[data-step].on').length, reveal: getComputedStyle(document.querySelector('.reveal')).opacity }; })()`);
+const rm = await P.ev(`(() => { const v=document.querySelector('#home-01 video'); return { paused: v ? (v.paused || getComputedStyle(v).display === 'none') : null, autoplayAttr: v ? v.hasAttribute('autoplay') : null, ringAllOn: document.querySelectorAll('.cycle li[data-step].on').length, reveal: getComputedStyle(document.querySelector('.reveal')).opacity }; })()`);
 add('9 prefers-reduced-motion', rm.paused && rm.ringAllOn === 6 && rm.reveal === '1' ? 'PASS' : 'FAIL', `видео на паузе: ${rm.paused}; этапов кольца видно: ${rm.ringAllOn}/6; reveal opacity ${rm.reveal}`);
 
 /* ---------- report ---------- */

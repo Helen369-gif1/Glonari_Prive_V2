@@ -1,6 +1,6 @@
 # Home — результаты проверок
 
-Дата: 2026-12-16 · Инструмент: `06_WEBSITE/tools/qa_home.mjs` (Node + Edge headless через CDP)
+Дата: 2026-12-18 · Инструмент: `06_WEBSITE/tools/qa_home.mjs` (Node + Edge headless через CDP)
 
 | Проверка | Статус | Детали |
 |---|---|---|
@@ -12,11 +12,11 @@
 | 6 Клавиатура и фокус | PASS | ✓ меню: Enter открывает; ✓ меню: Esc закрывает, фокус на кнопке; ✓ Gia: Enter открывает, фокус на «закрыть»; ✓ Gia: Esc закрывает, фокус возвращается на кнопку; ✓ поля расчёта: Tab переходит к qualification; ✓ поля расчёта: ввод с клавиатуры → $3,000,000 / $85,000; ✓ видимый фокус (outline ≥2px) на следующем элементе; ✓ карусель фокусируема с клавиатуры |
 | 8 Тёмных зон ровно две | PASS | найдено: HOME-01, HOME-12 (шапка и подвал не считаются) |
 | 7 Контраст (расчёт по computed styles) | PASS | 33/33 пар ≥ порога; мин. 4.7:1 |
-| 7b Контраст текста на видео/фото (HOME-01, HOME-12) | PASS | заголовки ≥3:1, текст и кнопки ≥4.5:1; худший случай (самые светлые 2% пикселей под текстом vs #FFFAF3; 1440 и 390 px; кадры видео 0/6/12/18 с; первое число — запас = контраст ÷ порог): 1.83 hero@390px t=12 P fs=17 ratio=8.24 need=4.5. По группам (минимум): closing@1440 heading(>=3): 20.22 (t=None) ok / closing@1440 text/btn(>=4.5): 20.22 (t=None) ok / closing@390 heading(>=3): 20.22 (t=None) ok / closing@390 text/btn(>=4.5): 20.22 (t=None) ok / hero@1440 heading(>=3): 6.88 (t=12) ok / hero@1440 text/btn(>=4.5): 10.52 (t=12) ok / hero@390 heading(>=3): 7.18 (t=12) ok / hero@390 text/btn(>=4.5): 8.24 (t=12) ok |
+| 7b Контраст текста на видео/фото (HOME-01, HOME-12) | PASS | заголовки ≥3:1, текст и кнопки ≥4.5:1; худший случай (самые светлые 2% пикселей под текстом vs #FFFAF3; 1440 и 390 px; кадры видео 0/6/12/18 с; первое число — запас = контраст ÷ порог): 2.12 hero@390px t=0.9 P fs=21 ratio=9.55 need=4.5. По группам (минимум): closing@1440 heading(>=3): 20.22 (t=None) ok / closing@1440 text/btn(>=4.5): 20.22 (t=None) ok / closing@390 heading(>=3): 20.22 (t=None) ok / closing@390 text/btn(>=4.5): 20.22 (t=None) ok / hero@1440 heading(>=3): 15.92 (t=0.9) ok / hero@1440 text/btn(>=4.5): 13.68 (t=0.9) ok / hero@390 heading(>=3): 7.90 (t=0.9) ok / hero@390 text/btn(>=4.5): 9.55 (t=0.9) ok |
 | 9 prefers-reduced-motion | PASS | видео на паузе: true; этапов кольца видно: 6/6; reveal opacity 1 |
 
 ## Контраст: все пары
-- body text on white (HOME-02): 17.78:1 (порог 4.5, 18px)
+- body text on white (HOME-02): 17.78:1 (порог 4.5, 22px)
 - body text on ivory (HOME-03): 15.54:1 (порог 4.5, 18px)
 - body on cream (HOME-05): 17.12:1 (порог 4.5, 18px)
 - H2 on white: 17.78:1 (порог 3, 53px)
@@ -35,9 +35,9 @@
 - carousel caption: 5.18:1 (порог 4.5, 14px)
 - carousel caption title: 17.12:1 (порог 3, 24px)
 - primary button: 4.84:1 (порог 4.5, 15px)
-- ghost button on dark: 16.64:1 (порог 4.5, 15px)
+- ghost button on dark: 16.64:1 (порог 4.5, 17px)
 - hero h1 (vs midnight): 16.64:1 (порог 3, 82px) — на фото: см. п. «текст на видео/фото»
-- hero body (vs midnight): 16.64:1 (порог 4.5, 20px) — на фото: см. п. «текст на видео/фото»
+- hero body (vs midnight): 16.64:1 (порог 3, 27px) — на фото: см. п. «текст на видео/фото»
 - closing h2 (vs midnight): 16.64:1 (порог 3, 53px) — на фото: см. п. «текст на видео/фото»
 - closing body (vs midnight): 16.64:1 (порог 4.5, 18px) — на фото: см. п. «текст на видео/фото»
 - scene panel text: 16.78:1 (порог 4.5, 18px)
@@ -46,6 +46,6 @@
 - header nav on midnight (solid): 16.64:1 (порог 4.5, 15px) — на фото: см. п. «текст на видео/фото»
 - Gia launch label: 17.78:1 (порог 4.5, 15px)
 - Gia launch sub: 5.38:1 (порог 4.5, 13px)
-- index chapter number: 5.38:1 (порог 4.5, 11px)
-- index active: 5.38:1 (порог 4.5, 11px)
+- index chapter number: 6.71:1 (порог 4.5, 11px)
+- index active: 6.71:1 (порог 4.5, 11px)
 - field label: 17.78:1 (порог 4.5, 14px)

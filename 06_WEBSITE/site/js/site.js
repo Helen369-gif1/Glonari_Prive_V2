@@ -111,22 +111,9 @@
   document.addEventListener('click', function () { setTimeout(upd, 0); }); upd();
 })();
 
-/* Home v0.7: pinned scene, scale bar, scroll-driven ring */
+/* Home v0.7: scale bar, scroll-driven ring */
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var pin = document.querySelector('[data-pin]');
-  if (pin && 'IntersectionObserver' in window) {
-    var arts = pin.querySelectorAll('[data-pin-i]'), photos = pin.querySelectorAll('.pin-photos .ph');
-    var po = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var i = Number(en.target.getAttribute('data-pin-i'));
-        arts.forEach(function (a, k) { a.classList.toggle('on', k === i); });
-        photos.forEach(function (p, k) { p.classList.toggle('on', k === i); });
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    arts.forEach(function (a) { po.observe(a); });
-  }
   var sc = document.querySelector('.scale');
   if (sc && 'IntersectionObserver' in window) {
     var so = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { sc.classList.add('in'); so.disconnect(); } }); }, { threshold: .4 });
@@ -611,4 +598,56 @@
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cur = e.target.id; links.forEach(function (a) { a.classList.toggle('on', a === map[cur]); }); } }); }, { rootMargin: '-20% 0px -60% 0px' });
   Array.prototype.forEach.call(document.querySelectorAll('.prv-a'), function (a) { io.observe(a); });
   links[0].classList.add('on');
+})();
+
+/* HOME-01 scroll hero: the video is scrubbed by scroll (no playback). Video p 0.05-0.76; title leaves 0.06-0.18; copy arrives 0.70-0.82 and stays to 1.0. Static layout without JS, with reduced motion, or if the video fails. */
+(function () {
+  var sec = document.querySelector('.hero-scroll'); if (!sec) return;
+  var v = sec.querySelector('.hs-video'), stage = sec.querySelector('.hs-stage'); if (!v || !stage) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var clamp = function (x) { return Math.min(1, Math.max(0, x)); };
+  var small = window.matchMedia && matchMedia('(max-width: 767px)').matches;
+  var off = function () { sec.classList.add('hs-off'); };
+  v.addEventListener('error', off);
+  v.poster = (small && v.dataset.posterMobile) || v.poster;
+  v.src = small ? v.dataset.srcMobile : v.dataset.srcDesktop;
+  var target = 0, cur = 0, running = false, ready = false;
+  function progress() {
+    var r = sec.getBoundingClientRect(), tot = Math.max(1, r.height - stage.offsetHeight);
+    return clamp(-r.top / tot);
+  }
+  function frame() {
+    cur += (target - cur) * 0.12;
+    if (Math.abs(target - cur) < 0.0005) cur = target;
+    if (ready && !v.seeking && Math.abs(v.currentTime - cur) > 1 / 48) v.currentTime = cur;
+    if (cur !== target || (ready && Math.abs(v.currentTime - cur) > 1 / 48)) requestAnimationFrame(frame); else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  function upd() {
+    var p = progress(), t = clamp((p - 0.06) / 0.12), c = clamp((p - 0.70) / 0.12);
+    sec.style.setProperty('--t', t.toFixed(3)); sec.style.setProperty('--c', c.toFixed(3));
+    sec.classList.toggle('hs-copy-on', c > 0.5);
+    sec.classList.toggle('hs-hint-off', p > 0.05);
+    if (ready) { target = v.duration * clamp((p - 0.05) / 0.71); kick(); }
+  }
+  v.addEventListener('loadedmetadata', function () {
+    ready = true; v.pause(); v.classList.add('ready'); cur = target = v.duration * clamp((progress() - 0.05) / 0.71); v.currentTime = cur; upd();
+  });
+  window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
+  /* A link in the hidden copy got keyboard focus: bring the copy into view */
+  sec.querySelector('.hs-copy').addEventListener('focusin', function (e) {
+    if (!e.target.closest('a') || sec.classList.contains('hs-off') || progress() >= 0.7) return;
+    var r = sec.getBoundingClientRect(), tot = Math.max(1, r.height - stage.offsetHeight);
+    window.scrollTo({ top: window.pageYOffset + r.top + tot * 0.8, behavior: 'auto' });
+  });
+  v.load(); upd();
+})();
+
+/* HOME-02: columns fade in; replays every time the block comes back into view */
+(function () {
+  var cols = document.querySelector('.h2s-cols'); if (!cols) return;
+  if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { cols.classList.add('in'); return; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (en) { en.target.classList.toggle('in', en.isIntersecting); });
+  }, { threshold: 0.25 }).observe(cols);
 })();

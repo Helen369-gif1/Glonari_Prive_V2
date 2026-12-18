@@ -1,6 +1,6 @@
 # Content Audit — Home (/)
 
-Дата: 2026-12-16 · Источник: `page-content.json` (страница home, 12 секций) · Страница: `06_WEBSITE/site/index.html`
+Дата: 2026-12-18 · Источник: `page-content.json` (страница home, 12 секций) · Страница: `06_WEBSITE/site/index.html`
 Инструмент: `06_WEBSITE/tools/qa_home.mjs` (Node + Edge через CDP; Playwright не установлен).
 Цели ссылок: JSON `/owner` ↔ `owner.html` (страницы пока не собраны).
 

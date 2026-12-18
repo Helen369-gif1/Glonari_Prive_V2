@@ -1798,16 +1798,15 @@ thead .fx-c0 { background: var(--ivory); }
 .hero-scroll .hs-body .actions { justify-content: flex-start; }
 .hero-scroll .hs-hint { display: none; }
 .hero-scroll .hero-shade { background:
-  linear-gradient(to bottom, rgba(16, 28, 37, .78) 0, rgba(16, 28, 37, .5) 13%, rgba(16, 28, 37, 0) 34%),
-  linear-gradient(to right, rgba(16, 28, 37, calc(.78 + .08 * var(--c))) 0%, rgba(16, 28, 37, calc(.6 + .2 * var(--c))) 45%, rgba(16, 28, 37, 0) 72%),
-  linear-gradient(to top, rgba(16, 28, 37, calc(.5 + .25 * var(--c))) 0%, rgba(16, 28, 37, 0) 58%); }
+  linear-gradient(to bottom, rgba(16, 28, 37, .5) 0, rgba(16, 28, 37, .22) 10%, rgba(16, 28, 37, 0) 22%),
+  radial-gradient(ellipse 52% 60% at 14% 46%, rgba(16, 28, 37, calc(.5 + .1 * var(--c))) 0%, rgba(16, 28, 37, calc(.32 + .1 * var(--c))) 45%, rgba(16, 28, 37, 0) 100%); }
 @media (max-width: 767px) {
   .hero-scroll .hs-media { background-image: url("../assets/img/home/home-01-scroll-poster-mobile.jpg"); background-position: 57% 50%; }
   .hero-scroll .hs-copy { padding-block: 32px 64px; }
   .hero-scroll .hs-body .btn { width: 100%; }
   .hero-scroll .hero-shade { background:
-    linear-gradient(to bottom, rgba(16, 28, 37, .82) 0, rgba(16, 28, 37, .72) 20%, rgba(16, 28, 37, 0) 44%),
-    linear-gradient(to top, rgba(16, 28, 37, calc(.74 + .2 * var(--c))) 0%, rgba(16, 28, 37, calc(.56 + .26 * var(--c))) 50%, rgba(16, 28, 37, 0) 92%); }
+    linear-gradient(to bottom, rgba(16, 28, 37, .6) 0, rgba(16, 28, 37, .4) 16%, rgba(16, 28, 37, 0) 34%),
+    linear-gradient(to top, rgba(16, 28, 37, calc(.62 * var(--c))) 0%, rgba(16, 28, 37, calc(.36 * var(--c))) 40%, rgba(16, 28, 37, 0) 70%); }
 }
 /* Scroll-driven mode: needs JS and normal motion; JS adds .hs-off if the video cannot load (then the static layout above applies). */
 @media (prefers-reduced-motion: no-preference) {
@@ -1858,15 +1857,14 @@ thead .fx-c0 { background: var(--ivory); }
 }
 @media (min-width: 768px) and (max-width: 1279px) {
   .hero-scroll .hero-shade { background:
-    linear-gradient(to bottom, rgba(16, 28, 37, 0) 12%, rgba(16, 28, 37, calc(.86 * var(--c))) 28%, rgba(16, 28, 37, calc(.86 * var(--c))) 74%, rgba(16, 28, 37, 0) 92%),
-    linear-gradient(to bottom, rgba(16, 28, 37, .78) 0, rgba(16, 28, 37, .5) 13%, rgba(16, 28, 37, 0) 34%),
-    linear-gradient(to right, rgba(16, 28, 37, calc(.78 + .08 * var(--c))) 0%, rgba(16, 28, 37, calc(.6 + .2 * var(--c))) 45%, rgba(16, 28, 37, 0) 72%),
-    linear-gradient(to top, rgba(16, 28, 37, calc(.5 + .25 * var(--c))) 0%, rgba(16, 28, 37, 0) 58%); }
+    linear-gradient(to bottom, rgba(16, 28, 37, .5) 0, rgba(16, 28, 37, .2) 12%, rgba(16, 28, 37, 0) 24%),
+    linear-gradient(to bottom, rgba(16, 28, 37, 0) 16%, rgba(16, 28, 37, calc(.5 * var(--c))) 34%, rgba(16, 28, 37, calc(.5 * var(--c))) 66%, rgba(16, 28, 37, 0) 86%),
+    linear-gradient(to right, rgba(16, 28, 37, calc(.6 * var(--c))) 0%, rgba(16, 28, 37, calc(.45 * var(--c))) 50%, rgba(16, 28, 37, 0) 85%),
+    radial-gradient(ellipse 70% 60% at 16% 40%, rgba(16, 28, 37, .4) 0%, rgba(16, 28, 37, 0) 100%); }
 }
 @media (min-width: 1280px) {
   .hero-scroll .hero-shade { background:
-    linear-gradient(to right, rgba(16, 28, 37, calc(.84 * var(--c))) 0%, rgba(16, 28, 37, calc(.78 * var(--c))) 50%, rgba(16, 28, 37, 0) 76%),
-    linear-gradient(to bottom, rgba(16, 28, 37, .78) 0, rgba(16, 28, 37, .5) 13%, rgba(16, 28, 37, 0) 34%),
-    linear-gradient(to right, rgba(16, 28, 37, calc(.78 + .08 * var(--c))) 0%, rgba(16, 28, 37, calc(.6 + .2 * var(--c))) 45%, rgba(16, 28, 37, 0) 72%),
-    linear-gradient(to top, rgba(16, 28, 37, calc(.5 + .25 * var(--c))) 0%, rgba(16, 28, 37, 0) 58%); }
+    linear-gradient(to bottom, rgba(16, 28, 37, .5) 0, rgba(16, 28, 37, .2) 10%, rgba(16, 28, 37, 0) 22%),
+    linear-gradient(to right, rgba(16, 28, 37, calc(.62 * var(--c))) 0%, rgba(16, 28, 37, calc(.5 * var(--c))) 38%, rgba(16, 28, 37, calc(.2 * var(--c))) 58%, rgba(16, 28, 37, 0) 74%),
+    radial-gradient(ellipse 46% 52% at 16% 48%, rgba(16, 28, 37, calc(.42 + .16 * var(--c))) 0%, rgba(16, 28, 37, calc(.26 + .14 * var(--c))) 50%, rgba(16, 28, 37, 0) 100%); }
 }

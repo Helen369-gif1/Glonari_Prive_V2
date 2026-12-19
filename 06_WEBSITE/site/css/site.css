@@ -1643,7 +1643,6 @@ thead .fx-c0 { background: var(--ivory); }
 .acc-frame { position: absolute; inset: -16px; border: 1px solid rgba(214,170,130,.55); border-radius: 999px 999px 0 0; }
 .acc-arch { position: absolute; inset: 0; overflow: hidden; border-radius: 999px 999px 0 0; background: #1a120c; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
 .acc-arch .acc-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.acc-glow { }
 @keyframes accGlow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 .acc-arch .lf { position: absolute; top: 0; bottom: 0; width: 50.4%; background: linear-gradient(90deg, #2c2018, #46342a 60%, #2c2018); box-shadow: inset 0 0 0 1px rgba(224,184,140,.35); backface-visibility: hidden; opacity: 0; }
 .acc-arch .lf::before { content: ""; position: absolute; inset: 7% 12% 5%; border: 1px solid rgba(224,184,140,.28); border-radius: 999px 999px 0 0; }

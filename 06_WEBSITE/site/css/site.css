@@ -656,6 +656,14 @@ thead .fx-c0 { background: var(--ivory); }
 .dis-hero { position: relative; min-height: clamp(640px, 100svh, 980px); background: #0a1017; display: flex; align-items: flex-start; overflow: hidden; padding: 0; }
 .dis-photo { position: absolute; left: 0; right: 0; bottom: 0; }
 .dis-photo img { width: 100%; height: auto; display: block; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 38%); mask-image: linear-gradient(to bottom, transparent 0, #000 38%); }
+/* DISCOVER-01 valley mist: two soft alpha layers drift against each other and slowly swell */
+.dis-photo { overflow: hidden; }
+.dis-photo .mist { position: absolute; inset: 25% 0 auto 0; height: 32%; overflow: hidden; pointer-events: none; }
+.dis-photo .ms { position: absolute; top: 0; left: 0; width: 200%; height: 100%; background: repeat-x 0 0 / 50% 100%; will-change: transform, opacity; animation: mist-drift 110s linear infinite, mist-swell 16s ease-in-out infinite alternate; }
+.dis-photo .ms.m1 { background-image: url("../assets/img/fx/mist-1.webp"); }
+.dis-photo .ms.m2 { background-image: url("../assets/img/fx/mist-2.webp"); animation-duration: 170s, 23s; animation-direction: reverse, alternate-reverse; top: 8%; height: 92%; }
+@keyframes mist-drift { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes mist-swell { from { opacity: .65; margin-top: -1.5%; } to { opacity: 1; margin-top: 1.5%; } }
 .dis-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,16,23,.88) 0%, rgba(10,16,23,.55) 42%, rgba(10,16,23,0) 75%), linear-gradient(to top, rgba(10,16,23,.55) 0, rgba(10,16,23,0) 30%); pointer-events: none; }
 .dis-hero-in { position: relative; z-index: 2; padding-top: calc(var(--header-h) + clamp(40px, 8vh, 96px)); }
 .dis-hero .eyebrow { display: flex; align-items: center; gap: 16px; margin: 0 0 28px; font: 700 13px/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--rose-light); }

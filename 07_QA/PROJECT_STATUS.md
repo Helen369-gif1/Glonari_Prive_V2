@@ -223,3 +223,9 @@
 
 
 **18.12.2026 — WEALTH-01:** картинка первого экрана заменена на видео wlt-01-hero.mp4 (копия home-01-hero-loop.mp4), poster сохранён; изменены wealth.html, css/site.css, js/site.js. Без commit.
+
+**19.12.2026 — WEALTH:** все фото и видео страницы приняты как постоянные (D-027). Файлы уже лежали в `site/assets/img/wealth/`, `site/assets/video/wealth/`, `04_ASSETS/masters/wealth/`; перемещать нечего. Обновлены DECISIONS.md, ASSET_REGISTER.md, PROJECT_STATUS.md. Без commit.
+
+**19.12.2026 — DISCOVER:** фото приняты как постоянные (D-028): `disc-*` перенесены в `site/assets/img/discover/`, пути в discover.html обновлены, мастера в `04_ASSETS/masters/discover/`. Видео на странице нет. Браузерная проверка не запускалась (проверено только наличие файлов по путям). Без commit.
+
+**19.12.2026 — все страницы:** временные фото Member, Owner, Finance, Estate Management приняты как постоянные (D-029), перенесены из `placeholders/` в папки страниц, пути в HTML обновлены, все ссылки на изображения проверены на наличие файлов. Браузерная проверка не запускалась (NOT RUN). Без commit.

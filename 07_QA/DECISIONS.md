@@ -92,3 +92,18 @@ Estate Management (v0.2 composition) and Financial Experience (v0.3) approved by
 **Решение:** карусель (.carousel/.track/.slide/.ctrl/.car-btn) удалена из HTML, CSS и JS. Вместо неё мозаика из 4 фото (`#home-10 .cm`), помещающаяся в один экран; порядок в DOM: coastal, urban, waterfront, retreat. Фото чёрно-белые в нижней части экрана и плавно становятся цветными к середине (JS задаёт `--bw` по прокрутке, работает в обе стороны); при reduced-motion и без JS — цветные. Появление плиток повторяется при каждом возвращении. Фото заменены на Sunny_Homes (alt обновлены), тексты и подписи не менялись. Старые файлы `*-2400`, `*-1376`, `urban-1122` не используются, но не удалены.
 **Согласование:** пользователь, 18.12.2026.
 
+
+## D-027 (2026-12-19) Wealth: временные фото и видео приняты как постоянные
+**Источник:** решение пользователя от 19.12.2026. **ID:** WEALTH-01, -02, -05, -07.
+**Решение:** `wlt-01-hero.jpg` (poster), `wlt-01-hero.mp4`, `wlt-02-photo.jpg`, `wlt-05-band.jpg`, `wlt-07-closing.jpg` больше не временные. Расположение: сайт `06_WEBSITE/site/assets/img/wealth/` и `assets/video/wealth/`, мастера фото `04_ASSETS/masters/wealth/` (файлы там уже лежали, побайтно совпадают). Файлы не перемещались, `wealth.html` не менялся.
+**Согласование:** пользователь, 19.12.2026.
+
+## D-028 (2026-12-19) Discover Privé: временные фото приняты как постоянные
+**Источник:** решение пользователя от 19.12.2026. **ID:** DISC-01, -02 (owner, member), -03, -04.
+**Решение:** производные `disc-*` перенесены из `assets/img/placeholders/` в `06_WEBSITE/site/assets/img/discover/`; пути в `discover.html` обновлены. Мастера скопированы из `08_HANDOFF/discover/media/` в `04_ASSETS/masters/discover/` (теперь `build_discover.py` берёт их как постоянные). Видео на странице нет.
+**Согласование:** пользователь, 19.12.2026.
+
+## D-029 (2026-12-19) Member, Owner, Finance, Estate Management: временные фото приняты как постоянные
+**Источник:** решение пользователя от 19.12.2026 (все страницы, кроме Home, Wealth, Discover). **ID:** MEMBER-01…13, OWNER-01…09, FINANCE-01, EM-02, EM-07.
+**Решение:** используемые производные перенесены из `assets/img/placeholders/` в папки страниц: `assets/img/member/` (mem-*), `owner/` (own-*), `finance/` (fin-01-image-*), `estate-management/` (home-01-mobile-*, members-04b-owns-*). Пути в HTML обновлены. Мастера: `04_ASSETS/masters/member|owner|finance/` (из 08_HANDOFF/*/media), для estate-management скопированы из `04_ASSETS/placeholders/` как `em-02-gia.jpg`, `em-07-band.png`. У двух изображений estate-management alt «Temporary placeholder image» заменён на пустой (декоративные, как на остальных страницах). Остальные страницы (access, collection, consultation, digital-banker, estate, gia, guide, partner) временных файлов в `placeholders/` не используют. Видео уже лежали в `assets/video/<страница>/`. `/finance` остаётся Controlled: `assets/img/finance` входит в CONTROLLED_GLOBS export_public.py. Не используются, не удалены: `placeholders/fin-01-hero-*`, `fin-02-band-*`, `fin-03-photo-*`, `mem-05-gia-*`.
+**Согласование:** пользователь, 19.12.2026.

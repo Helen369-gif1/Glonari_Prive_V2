@@ -103,3 +103,18 @@ HOME-09 Gia: замены нет, образ утверждён (`gia-01.png` в
 | Файл | Описание |
 |---|---|
 | `06_WEBSITE/site/assets/video/wealth/wlt-01-hero.mp4` | Копия `home-01-hero-loop.mp4`, 1344x768, 23 с, 4.4 МБ. Poster: `assets/img/wealth/wlt-01-hero.jpg` |
+
+## WEALTH: фото приняты как постоянные (19.12.2026, D-027)
+| Файл (сайт) | Мастер | Статус |
+|---|---|---|
+| `assets/img/wealth/wlt-01-hero.jpg` (poster) | `masters/wealth/wlt-01-hero.jpg` | постоянный |
+| `assets/img/wealth/wlt-02-photo.jpg` | `masters/wealth/wlt-02-photo.jpg` | постоянный |
+| `assets/img/wealth/wlt-05-band.jpg` | `masters/wealth/wlt-05-band.jpg` | постоянный |
+| `assets/img/wealth/wlt-07-closing.jpg` | `masters/wealth/wlt-07-closing.jpg` | постоянный |
+| `assets/video/wealth/wlt-01-hero.mp4` | копия `masters/home/home-01-hero-loop.mp4` | постоянный |
+
+## DISCOVER: фото приняты как постоянные (19.12.2026, D-028)
+Производные `disc-01-hero`, `disc-02-owner`, `disc-02-member`, `disc-03-band`, `disc-04-photo` (jpg + webp): `06_WEBSITE/site/assets/img/discover/`. Мастера: `04_ASSETS/masters/discover/`. Строки о `placeholders/disc-*` выше устарели. Видео нет.
+
+## Все страницы: временные фото приняты как постоянные (19.12.2026, D-029)
+Member → `site/assets/img/member/`, Owner → `owner/`, Finance (Controlled) → `finance/`, Estate Management → `estate-management/` (`home-01-mobile-*`, `members-04b-owns-*`). Мастера: `masters/member|owner|finance|estate-management/`. `assets/img/placeholders/` на сайте больше не используется. Строки о `placeholders/` выше устарели.
